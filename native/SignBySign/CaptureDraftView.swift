@@ -205,7 +205,7 @@ struct CaptureDraftView: View {
             Picker("capture.manualCategory", selection: $manualDraft.category) {
                 Text("capture.categoryUndecided").tag(SignCategory?.none)
                 ForEach(SignCategory.allCases, id: \.self) { category in
-                    Text(LocalizedStringKey("category.\(String(describing: category))"))
+                    Text(LocalizedStringKey("category." + category.rawValue))
                         .tag(Optional(category))
                 }
             }

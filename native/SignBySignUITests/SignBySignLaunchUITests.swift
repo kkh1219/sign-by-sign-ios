@@ -488,6 +488,11 @@ final class SignBySignLaunchUITests: XCTestCase {
                       app.debugDescription)
         XCTAssertTrue(app.textFields["capture.manualKorean"].exists, app.debugDescription)
         XCTAssertTrue(app.textFields["capture.manualMeaning"].exists, app.debugDescription)
+        app.buttons["capture.manualCategory"].tap()
+        XCTAssertTrue(app.buttons["Transport"].waitForExistence(timeout: 5),
+                      app.debugDescription)
+        app.buttons["Transport"].tap()
+        XCTAssertTrue(app.buttons["capture.manualCategory"].label.contains("Transport"))
         XCTAssertTrue(app.buttons["capture.analyze"].exists)
         app.buttons["capture.discard"].tap()
         XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
