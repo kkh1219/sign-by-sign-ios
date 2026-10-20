@@ -82,6 +82,7 @@ struct HomeView: View {
                             .font(SignType.caption)
                             .foregroundStyle(theme.secondaryText.color)
                             .disabled(isSaving)
+                            .accessibilityIdentifier("home.chooseNewPractice")
                     }
                 }
                 .padding(.horizontal, SignMetrics.horizontalInset)

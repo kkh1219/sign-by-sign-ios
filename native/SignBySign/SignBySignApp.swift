@@ -31,7 +31,9 @@ struct SignBySignApp: App {
                            onboardingPhotoURL: composition.onboardingPhotoURL,
                            homeHeroPhotoURL: composition.homeHeroPhotoURL,
                            loadHomeOverview: composition.loadHomeOverview,
-                           selectHomeScope: composition.selectHomeScope)
+                           selectHomeScope: composition.selectHomeScope,
+                           prepareStudySession: composition.prepareStudySession,
+                           startStudySession: composition.startStudySession)
             }
         }
     }
@@ -45,6 +47,8 @@ private struct LaunchView: View {
     let homeHeroPhotoURL: URL?
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
+    let prepareStudySession: PrepareStudySession
+    let startStudySession: StartStudySession
 
     @State private var destination: LaunchDestination?
     @State private var failureKey: String?
@@ -67,7 +71,8 @@ private struct LaunchView: View {
                     }
                 case .home:
                     AppShellView(theme: theme, homeHeroPhotoURL: homeHeroPhotoURL,
-                                 loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope)
+                                 loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope,
+                                 prepareStudySession: prepareStudySession, startStudySession: startStudySession)
                 }
             } else {
                 ProgressView()

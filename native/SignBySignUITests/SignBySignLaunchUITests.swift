@@ -110,6 +110,43 @@ final class SignBySignLaunchUITests: XCTestCase {
         attachScreenshot(of: app, named: "Home · all signs")
     }
 
+    func testCountPickerAndReplacementCancellation() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.focus.all"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        app.buttons["home.practice"].tap()
+        XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["sessionSetup.choice.10"].exists)
+        XCTAssertTrue(app.buttons["sessionSetup.choice.20"].exists)
+        XCTAssertTrue(app.buttons["sessionSetup.choice.21"].exists)
+        XCTAssertTrue(app.buttons["sessionSetup.choice.10"].isSelected)
+        app.buttons["sessionSetup.choice.20"].tap()
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertTrue(app.buttons["home.practice"].waitForExistence(timeout: 5))
+
+        app.buttons["home.practice"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.choice.10"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "1 / 10")
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertTrue(app.buttons["home.chooseNewPractice"].waitForExistence(timeout: 5))
+        app.buttons["home.chooseNewPractice"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.choice.20"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.choice.20"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.alerts["Start a new session?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Keep current session"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.choice.20"].isSelected)
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.resume"].label.contains("1 / 10"))
+    }
+
     func testDesignSystemWorksInBothThemes() {
         let app = XCUIApplication()
         app.launchArguments = ["-design-system-preview"]

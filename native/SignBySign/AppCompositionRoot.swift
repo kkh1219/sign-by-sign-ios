@@ -11,6 +11,8 @@ struct AppCompositionRoot {
     let homeHeroPhotoURL: URL?
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
+    let prepareStudySession: PrepareStudySession
+    let startStudySession: StartStudySession
     let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
@@ -32,6 +34,8 @@ struct AppCompositionRoot {
         self.homeHeroPhotoURL = homeHeroPhotoURL
         loadHomeOverview = LoadHomeOverview(catalog: catalog, learning: learning, preferences: preferences)
         selectHomeScope = SelectHomeScope(preferences: preferences)
+        prepareStudySession = PrepareStudySession(catalog: catalog, learning: learning, preferences: preferences)
+        startStudySession = StartStudySession(catalog: catalog, learning: learning, idGenerator: idGenerator)
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator

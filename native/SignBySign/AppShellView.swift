@@ -7,7 +7,13 @@ struct AppShellView: View {
     let homeHeroPhotoURL: URL?
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
+    let prepareStudySession: PrepareStudySession
+    let startStudySession: StartStudySession
     @State private var navigation = ShellNavigation()
+    @State private var preparedSession: PreparedStudySession?
+    @State private var activeSession: StudySession?
+    @State private var setupNotice: String?
+    @State private var isOpeningSetup = false
     @ScaledMetric(relativeTo: .caption) private var scaledTabSize = 11
 
     var body: some View {
@@ -23,6 +29,11 @@ struct AppShellView: View {
         }
         .background(SignScreenBackground(theme: theme))
         .foregroundStyle(theme.ink.color)
+        .alert("sessionSetup.notice.title", isPresented: Binding(
+            get: { setupNotice != nil }, set: { if !$0 { setupNotice = nil } }
+        )) {
+            Button("common.close", role: .cancel) { setupNotice = nil }
+        } message: { Text(LocalizedStringKey(setupNotice ?? "")) }
         .onAppear {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-shell-route-preview-card") {
@@ -39,7 +50,7 @@ struct AppShellView: View {
             if navigation.selectedTab == .learn {
                 HomeView(theme: theme, heroPhotoURL: homeHeroPhotoURL,
                          loadOverview: loadHomeOverview, selectScope: selectHomeScope,
-                         onPractice: { navigation.push(.countPicker) },
+                         onPractice: { openSetup(.general) },
                          onReview: { navigation.select(.review) },
                          onResume: { phase in navigation.push(phase == .explanation ? .explanation : .card) })
             } else {
@@ -47,7 +58,16 @@ struct AppShellView: View {
                 Text(title(for: navigation.currentScreen))
                     .font(SignType.title)
                     .accessibilityIdentifier("shell.screenTitle")
-                    Spacer()
+                if navigation.selectedTab == .review || navigation.selectedTab == .mySigns {
+                    SignPrimaryButton(navigation.selectedTab == .review
+                                      ? "sessionSetup.reviewAction" : "sessionSetup.personalAction",
+                                      theme: theme) {
+                        openSetup(navigation.selectedTab == .review ? .review : .personal)
+                    }
+                    .disabled(isOpeningSetup)
+                    .accessibilityIdentifier("shell.practiceCurrentTab")
+                }
+                Spacer()
                 }
                 .padding(.horizontal, SignMetrics.horizontalInset)
                 .padding(.top, 24)
@@ -57,6 +77,20 @@ struct AppShellView: View {
     }
 
     private var immersivePage: some View {
+        Group {
+            if navigation.currentScreen == .countPicker, let preparedSession {
+                SessionSetupView(theme: theme, setup: preparedSession, startSession: startStudySession,
+                                 onBack: { navigation.back() }, onStarted: { session in
+                    activeSession = session
+                    navigation.push(.card)
+                })
+            } else {
+                immersivePlaceholder
+            }
+        }
+    }
+
+    private var immersivePlaceholder: some View {
         VStack(spacing: 20) {
             HStack {
                 Button {
@@ -77,11 +111,34 @@ struct AppShellView: View {
             Text(title(for: navigation.currentScreen))
                 .font(SignType.title)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            if navigation.currentScreen == .card, let activeSession {
+                Text("\(activeSession.index + 1) / \(activeSession.cardIDs.count)")
+                    .accessibilityIdentifier("session.currentProgress")
+            }
             Spacer()
         }
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 15)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func openSetup(_ mode: SessionMode) {
+        guard !isOpeningSetup else { return }
+        isOpeningSetup = true
+        Task {
+            defer { isOpeningSetup = false }
+            do {
+                let prepared = try await prepareStudySession.execute(mode: mode)
+                guard !prepared.cardIDs.isEmpty else {
+                    setupNotice = "sessionSetup.empty"
+                    return
+                }
+                preparedSession = prepared
+                navigation.push(.countPicker)
+            } catch {
+                setupNotice = "sessionSetup.error.load"
+            }
+        }
     }
 
     private var closesToLearn: Bool {
