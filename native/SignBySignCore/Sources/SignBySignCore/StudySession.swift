@@ -2,12 +2,13 @@ import Foundation
 
 public enum SessionValidationError: Error, Equatable, Sendable {
     case emptyCards
+    case emptyCardID
     case duplicateCardID
     case invalidIndex
     case incompletePriorResponses
     case responseOutsideCompletedCards
     case currentCardNotAnswered
-    case autoplayOutsideCards
+    case autoplayOutsideAnsweredCards
     case invalidSummary
 }
 
@@ -44,6 +45,9 @@ public struct StudySession: Codable, Equatable, Sendable {
 
     public func validate() throws {
         guard !cardIDs.isEmpty else { throw SessionValidationError.emptyCards }
+        guard cardIDs.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+            throw SessionValidationError.emptyCardID
+        }
         guard Set(cardIDs).count == cardIDs.count else { throw SessionValidationError.duplicateCardID }
         guard cardIDs.indices.contains(index) else { throw SessionValidationError.invalidIndex }
         let prior = Set(cardIDs.prefix(index))
@@ -57,8 +61,8 @@ public struct StudySession: Codable, Equatable, Sendable {
         if phase == .explanation && responses[currentCardID] == nil {
             throw SessionValidationError.currentCardNotAnswered
         }
-        guard autoPlayedIDs.isSubset(of: Set(cardIDs)) else {
-            throw SessionValidationError.autoplayOutsideCards
+        guard autoPlayedIDs.isSubset(of: Set(responses.keys)) else {
+            throw SessionValidationError.autoplayOutsideAnsweredCards
         }
     }
 

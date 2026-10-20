@@ -47,8 +47,17 @@ private func sampleCard() -> SignCard {
     #expect(throws: SessionValidationError.duplicateCardID) {
         try StudySession(id: UUID(), mode: .general, cardIDs: ["a", "a"])
     }
+    #expect(throws: SessionValidationError.emptyCardID) {
+        try StudySession(id: UUID(), mode: .general, cardIDs: [" "])
+    }
     #expect(throws: SessionValidationError.invalidIndex) {
         try StudySession(id: UUID(), mode: .general, cardIDs: ["a"], index: 1)
+    }
+}
+
+@Test func sessionRejectsAutoplayForUnseenCard() {
+    #expect(throws: SessionValidationError.autoplayOutsideAnsweredCards) {
+        try StudySession(id: UUID(), mode: .general, cardIDs: ["a", "b"], autoPlayedIDs: ["b"])
     }
 }
 
