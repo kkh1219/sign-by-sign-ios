@@ -145,6 +145,13 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["shell.dismiss"].tap()
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["home.resume"].label.contains("1 / 10"))
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        app.buttons["home.resume"].tap()
+        XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "1 / 10")
     }
 
     func testDesignSystemWorksInBothThemes() {

@@ -52,7 +52,10 @@ struct AppShellView: View {
                          loadOverview: loadHomeOverview, selectScope: selectHomeScope,
                          onPractice: { openSetup(.general) },
                          onReview: { navigation.select(.review) },
-                         onResume: { phase in navigation.push(phase == .explanation ? .explanation : .card) })
+                         onResume: { session in
+                             activeSession = session
+                             navigation.push(session.phase == .explanation ? .explanation : .card)
+                         })
             } else {
                 VStack(alignment: .leading, spacing: 12) {
                 Text(title(for: navigation.currentScreen))

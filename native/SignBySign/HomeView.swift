@@ -9,7 +9,7 @@ struct HomeView: View {
     let selectScope: SelectHomeScope
     let onPractice: () -> Void
     let onReview: () -> Void
-    let onResume: (SessionPhase) -> Void
+    let onResume: (StudySession) -> Void
 
     @State private var overview: HomeOverview?
     @State private var errorKey: String?
@@ -32,7 +32,7 @@ struct HomeView: View {
                     hero(overview)
                     progress(overview)
                     if let session = overview.activeSession {
-                        Button { onResume(session.phase) } label: {
+                        Button { onResume(session) } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text("home.continueSession").font(SignType.label)
@@ -72,7 +72,7 @@ struct HomeView: View {
                 VStack(spacing: 8) {
                     SignPrimaryButton(overview.activeSession == nil ? "home.practice" : "home.continueSession",
                                       theme: theme) {
-                        if let session = overview.activeSession { onResume(session.phase) }
+                        if let session = overview.activeSession { onResume(session) }
                         else { onPractice() }
                     }
                     .accessibilityIdentifier("home.practice")
