@@ -262,8 +262,10 @@
     @media (max-height:730px) { .onboard-art { min-height:180px; height:35%; } .onboard-content { padding-top:15px; } .onboard-content h1 { font-size:25px; } .swipe-legend { margin-top:14px; } .card-intro { padding-top:10px; } .card-intro h1 { font-size:22px; } .card-stage { max-width:290px; width:calc(100% - 44px); align-self:center; margin:0 auto; } .card-stage .photo-canvas { aspect-ratio:4/4; } .card-hint { padding-top:14px; } }
     @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
   </style>
+  <script>try{if(JSON.parse(localStorage.getItem('sign-by-sign-prototype-v1')||'{}').theme==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
   <link rel="stylesheet" href="assets/peach-theme.css">
   <link rel="stylesheet" href="assets/capture.css">
+  <link rel="stylesheet" href="assets/dark-theme.css">
 </head>
 <body>
   <div class="showcase">
@@ -330,16 +332,22 @@
     ];
     const TYPECAST_AUDIO_READY = true;
     const STORAGE_KEY = 'sign-by-sign-prototype-v1';
-    const defaults = () => ({onboarded:false,group:'essential',category:'all',progress:{},session:null,autoAudio:false,lastSummary:null,personalCards:[]});
+    const defaults = () => ({onboarded:false,group:'essential',category:'all',theme:'light',progress:{},session:null,autoAudio:false,lastSummary:null,personalCards:[]});
     let data;
     try { data = {...defaults(),...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
     catch { data = defaults(); }
     if(!Array.isArray(data.personalCards)) data.personalCards=[];
+    if(data.theme!=='dark')data.theme='light';
+    const applyTheme = () => {
+      document.documentElement.dataset.theme=data.theme;
+      document.querySelector('meta[name="theme-color"]').content=data.theme==='dark'?'#17151e':'#fff9f6';
+    };
+    applyTheme();
     if(!GROUPS.some(group=>group.id===data.group))data.group='essential';
     if(!CATEGORIES.some(item=>item.id===data.category&&(item.id==='all'||item.group===data.group||data.group==='all')))data.category='all';
     data.personalCards.forEach(card=>{if(card?.source==='personal'&&!CATEGORIES.some(item=>item.id===card.cat))card.cat='personal';});
     CARDS.push(...data.personalCards.filter(card=>card&&typeof card.id==='string'&&typeof card.ko==='string'&&typeof card.imagePath==='string'));
-    const ui = {screen:data.onboarded ? (data.session?.phase === 'explanation' ? 'explanation' : data.session ? 'card' : 'home') : 'onboarding', modal:null, viewer:null, detailId:null, detailOrigin:'review', captureDraft:null, capturing:false, analyzing:false, translating:false, toast:null, audioError:false, gestureLock:false, zoomScale:1, zoomX:0, zoomY:0};
+    const ui = {screen:data.onboarded ? (data.session?.phase === 'explanation' ? 'explanation' : data.session ? 'card' : 'home') : 'onboarding', modal:null, viewer:null, setup:null, detailId:null, detailOrigin:'review', captureDraft:null, capturing:false, analyzing:false, translating:false, toast:null, audioError:false, gestureLock:false, zoomScale:1, zoomX:0, zoomY:0};
     const app = document.querySelector('#app');
     const announcer = document.querySelector('#announcer');
     const announce = message => { announcer.textContent=''; requestAnimationFrame(()=>{announcer.textContent=message;}); };
@@ -362,6 +370,8 @@
         home:'<path d="m3 11 9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
         cards:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8"/>',
         settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        moon:'<path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"/>',
+        sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
         camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3"/>',
         zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5m-10.5-13v5m-2.5-2.5h5"/>',
         sound:'<path d="M4 9v6h4l5 4V5L8 9zM17 9a5 5 0 0 1 0 6M20 6a9 9 0 0 1 0 12"/>',
@@ -384,13 +394,23 @@
     }
     function renderHome() {
       const total=CARDS.length, seen=seenCount(), active=!!data.session, cat=data.category, group=data.group;
-      const candidates=orderCards('general',cat,group), n=Math.min(10,candidates.length);
-      const done=scopedCards(cat,group).every(card=>!!selection(card));
+      const candidates=orderCards('general',cat,group);
       const pending=reviewCards().length;
-      const signWord=n===1?'sign':'signs', selectedCount=scopedCards(cat,group).length;
+      const selectedCount=candidates.length, signWord=selectedCount===1?'sign':'signs';
       const groupButtons=GROUPS.map(item=>`<button class="focus-option ${group===item.id?'selected':''}" data-action="group" data-group="${item.id}" aria-pressed="${group===item.id}"><span class="focus-option-icon" aria-hidden="true">${item.icon}</span><strong>${item.name}</strong><small>${scopedCards('all',item.id).length} signs</small></button>`).join('');
       const categoryButtons=CATEGORIES.filter(item=>item.id==='all'||item.group===group||(group==='all'&&(item.group!=='personal'||data.personalCards.length))).map(item=>`<button class="category-pill-button ${cat===item.id?'selected':''}" data-action="category" data-category="${item.id}" aria-pressed="${cat===item.id}"><span class="pill-icon" aria-hidden="true">${item.icon}</span>${item.name}</button>`).join('');
-      return `<section class="screen"><div class="screen-scroll"><div class="home-head"><div class="wordmark"><span class="brand-mark">가</span> sign by sign</div><h1 class="home-title">Read the city,<br>one sign at a time.</h1><p class="home-sub">Travel signs, sorted by what you need first.</p></div><div class="focus-card"><div class="focus-copy"><div class="focus-label">Quick practice · ${n} ${signWord}</div><h2>See it outside.<br>Know it inside.</h2><p>Look at Korean street signs, then learn what they mean.</p></div><div class="focus-sign" aria-hidden="true"><img src="assets/signs/restroom.jpg" alt=""></div></div><div class="home-metrics"><strong>${seen}<small> / ${total}</small></strong><div class="metric-copy"><span>Signs explored</span><div class="progress-track" role="progressbar" aria-label="Signs explored" aria-valuenow="${seen}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?seen/total*100:0}%"></span></div></div>${pending?`<span class="metric-review">${pending} to review</span>`:''}</div>${active?`<button class="resume-card" data-action="resume"><span><strong>Continue your session</strong><small>Sign ${data.session.index+1} of ${data.session.cardIds.length}</small></span>${icon('chevron')}</button>`:''}<div class="section-head"><h3>Choose your travel focus</h3><span>${selectedCount} ${selectedCount===1?'sign':'signs'}</span></div><div class="focus-options" role="group" aria-label="Travel sign priority">${groupButtons}</div><p class="focus-description">${GROUPS.find(item=>item.id===group).description}</p><div class="category-pills" role="group" aria-label="Sign category">${categoryButtons}</div>${pending?`<button class="home-review" data-action="nav" data-screen="review"><span><strong>Review the signs you saved</strong><small>${pending} ready to revisit</small></span>${icon('chevron')}</button>`:''}</div><div class="home-actions"><button class="primary-btn" data-action="${active?'resume':'start-general'}">${active?'Continue session':done?`Practice ${n} ${signWord}`:`Start ${n} ${signWord}`} ${icon('arrow')}</button>${active?`<button class="ghost-btn" data-action="start-general">Start a new session</button>`:''}</div>${tabs('home')}</section>`;
+      return `<section class="screen"><div class="screen-scroll"><div class="home-head"><div class="home-topline"><div class="wordmark"><span class="brand-mark">가</span> sign by sign</div><button class="theme-toggle" data-action="toggle-theme" type="button" aria-label="Turn ${data.theme==='dark'?'off':'on'} dark mode" aria-pressed="${data.theme==='dark'}" title="${data.theme==='dark'?'Light mode':'Dark mode'}">${icon(data.theme==='dark'?'sun':'moon')}<span>${data.theme==='dark'?'Day':'Night'}</span></button></div><h1 class="home-title">Read the city,<br>one sign at a time.</h1><p class="home-sub">Travel signs, sorted by what you need first.</p></div><div class="focus-card"><div class="focus-copy"><div class="focus-label">Your travel deck · ${selectedCount} ${signWord}</div><h2>See it outside.<br>Know it inside.</h2><p>Look at Korean street signs, then learn what they mean.</p></div><div class="focus-sign" aria-hidden="true"><img src="assets/signs/restroom.jpg" alt=""></div></div><div class="home-metrics"><strong>${seen}<small> / ${total}</small></strong><div class="metric-copy"><span>Signs explored</span><div class="progress-track" role="progressbar" aria-label="Signs explored" aria-valuenow="${seen}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?seen/total*100:0}%"></span></div></div>${pending?`<span class="metric-review">${pending} to review</span>`:''}</div>${active?`<button class="resume-card" data-action="resume"><span><strong>Continue your session</strong><small>Sign ${data.session.index+1} of ${data.session.cardIds.length}</small></span>${icon('chevron')}</button>`:''}<div class="section-head"><h3>Choose your travel focus</h3><span>${selectedCount} ${selectedCount===1?'sign':'signs'}</span></div><div class="focus-options" role="group" aria-label="Travel sign priority">${groupButtons}</div><p class="focus-description">${GROUPS.find(item=>item.id===group).description}</p><div class="category-pills" role="group" aria-label="Sign category">${categoryButtons}</div>${pending?`<button class="home-review" data-action="nav" data-screen="review"><span><strong>Review the signs you saved</strong><small>${pending} ready to revisit</small></span>${icon('chevron')}</button>`:''}</div><div class="home-actions"><button class="primary-btn" data-action="${active?'resume':'start-general'}">${active?'Continue session':'Practice signs'} ${icon('arrow')}</button>${active?`<button class="ghost-btn" data-action="start-general">Choose a new practice</button>`:''}</div>${tabs('home')}</section>`;
+    }
+    function renderSessionSetup() {
+      const setup=ui.setup;
+      if(!setup){ui.screen='home';return renderHome();}
+      const total=orderCards(setup.mode,setup.cat).length;
+      const counts=[];
+      for(let count=10;count<total;count+=10)counts.push(count);
+      counts.push(total);
+      const title=setup.mode==='review'?'Review signs':setup.mode==='personal'?'My signs':'Practice signs';
+      const context=setup.mode==='review'?'Signs saved for review':setup.mode==='personal'?'Signs you collected':`${GROUPS.find(item=>item.id===data.group)?.name||'All signs'} · ${category(setup.cat).name}`;
+      return `<section class="screen setup-screen"><header class="topbar"><button class="icon-btn" data-action="back-setup" aria-label="Back">${icon('back')}</button><div class="top-center">${title}</div><span style="width:42px"></span></header><div class="screen-scroll setup-content"><div class="eyebrow">Set your pace</div><h1>How many signs<br>today?</h1><p>Choose a short round or practice the whole set. Your selected signs stay in the same learning order.</p><div class="setup-deck"><span>${escapeHtml(context)}</span><strong>${total} ${total===1?'sign':'signs'} available</strong></div><div class="setup-heading">Choose the number of signs</div><div class="setup-options" role="radiogroup" aria-label="Number of signs">${counts.map(count=>`<button class="setup-option ${setup.count===count?'selected':''}" data-action="setup-count" data-count="${count}" role="radio" aria-checked="${setup.count===count}"><span><strong>${count}</strong><small>${count===total?'All available signs':count===10?'Quick round':'Longer round'}</small></span><span class="setup-option-check" aria-hidden="true">${setup.count===count?icon('check'):''}</span></button>`).join('')}</div></div><div class="action-area"><button class="primary-btn" data-action="confirm-setup">Start ${setup.count} ${setup.count===1?'sign':'signs'} ${icon('arrow')}</button></div></section>`;
     }
     function renderCard() {
       const session=data.session, card=activeCard();
@@ -407,7 +427,7 @@
       const choice=selection(card), total=session?.cardIds.length||0, atEnd=!detail&&session.index===total-1;
       const title=detail?'Sign details':`Sign ${session.index+1} of ${total}`;
       const backLabel=ui.detailOrigin==='collection'?'Back to My signs':'Back to review';
-      return `<section class="screen">${topbar(title,detail?'back-detail':'close')}${detail?'':`<div class="explanation-head"><div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index+1}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(session.index+1)/total*100}%"></span></div></div>`}<div class="screen-scroll"><div class="explanation-body"><div class="result-chip ${choice==='unknown'?'review':''}">${detail?card.source==='personal'?'Your discovery':'Ready to revisit':choice==='unknown'?'Saved for review':'Nice, you knew it'}</div><div class="explanation-top"><button class="explanation-photo" data-action="zoom" aria-label="Enlarge sign photo">${photo(card)}</button><div class="explanation-meta"><div class="eyebrow">The sign says</div><h1 class="korean-word" lang="ko">${escapeHtml(card.ko)}</h1><button class="audio-btn" data-action="audio" data-id="${card.id}">${icon('sound')} Hear it</button></div></div>${ui.audioError?`<p class="inline-error">Audio isn't available. You can still read the sign.</p>`:''}<div class="meaning-card"><h3>Meaning</h3><strong>${escapeHtml(card.en)}</strong></div><div class="usage"><h3>Where you'll see it</h3><p>${escapeHtml(card.note)}</p></div>${detail?`<div class="choice-summary"><b>${card.source==='personal'?escapeHtml(card.place):'Marked for review'}</b></div>`:`<div class="choice-summary"><span>You chose: <b>${choice==='unknown'?"I don't know":"I know"}</b></span><button data-action="change-choice">Change choice</button></div>`}</div></div><div class="action-area"><button class="primary-btn" data-action="${detail?'back-detail':atEnd?'finish':'next'}">${detail?backLabel:atEnd?'Finish':'Next sign'} ${icon('arrow')}</button></div></section>`;
+      return `<section class="screen ${detail?'':'explanation-screen'}">${topbar(title,detail?'back-detail':'close')}${detail?'':`<div class="explanation-head"><div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index+1}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(session.index+1)/total*100}%"></span></div></div>`}<div class="screen-scroll"><div class="explanation-body"><div class="result-chip ${choice==='unknown'?'review':''}">${detail?card.source==='personal'?'Your discovery':'Ready to revisit':choice==='unknown'?'Saved for review':'Nice, you knew it'}</div><div class="explanation-top"><button class="explanation-photo" data-action="zoom" aria-label="Enlarge sign photo">${photo(card)}</button><div class="explanation-meta"><div class="eyebrow">The sign says</div><h1 class="korean-word" lang="ko">${escapeHtml(card.ko)}</h1><button class="audio-btn" data-action="audio" data-id="${card.id}">${icon('sound')} Hear it</button></div></div>${ui.audioError?`<p class="inline-error">Audio isn't available. You can still read the sign.</p>`:''}<div class="meaning-card"><h3>Meaning</h3><strong>${escapeHtml(card.en)}</strong></div><div class="usage"><h3>Where you'll see it</h3><p>${escapeHtml(card.note)}</p></div>${detail?`<div class="choice-summary"><b>${card.source==='personal'?escapeHtml(card.place):'Marked for review'}</b></div>`:`<div class="choice-summary"><span>You chose: <b>${choice==='unknown'?"I don't know":"I know"}</b></span><button data-action="change-choice">Change choice</button></div>`}</div></div><div class="action-area">${detail?'':`<div class="swipe-up-hint" aria-hidden="true"><span>↑</span> Swipe up for ${atEnd?'results':'next sign'}</div>`}<button class="primary-btn" data-action="${detail?'back-detail':atEnd?'finish':'next'}">${detail?backLabel:atEnd?'Finish':'Next sign'} ${icon('arrow')}</button></div></section>`;
     }
     function renderSummary() {
       const summary=data.lastSummary||{known:0,unknown:0,completed:0,unknownIds:[]};
@@ -450,9 +470,10 @@
       return '';
     }
     function render() {
-      const view={onboarding:renderOnboarding,home:renderHome,card:renderCard,explanation:renderExplanation,summary:renderSummary,review:renderReview,capture:renderCapture,captureDraft:renderCaptureDraft,collection:renderCollection,settings:renderSettings}[ui.screen]||renderHome;
+      const view={onboarding:renderOnboarding,home:renderHome,setup:renderSessionSetup,card:renderCard,explanation:renderExplanation,summary:renderSummary,review:renderReview,capture:renderCapture,captureDraft:renderCaptureDraft,collection:renderCollection,settings:renderSettings}[ui.screen]||renderHome;
       app.innerHTML=view()+renderViewer()+renderModal()+(ui.toast?`<div class="toast" role="status">${escapeHtml(ui.toast)}</div>`:'');
       if(ui.screen==='card') attachSwipe();
+      if(ui.screen==='explanation'&&!ui.detailId) attachExplanationSwipe();
       if(ui.viewer) {attachViewer();app.querySelector('.photo-viewer .icon-btn')?.focus({preventScroll:true});}
       else if(ui.modal) app.querySelector('[role="dialog"] button')?.focus({preventScroll:true});
     }
@@ -569,15 +590,23 @@
       ui.modal=null;render();showToast('Sign removed.');
       if(isNativeApp()) {try {const {deleteSignPhoto}=await import('./native-capture.js');await deleteSignPhoto(card.imagePath);} catch {}}
     }
-    function beginSession(mode,cat) {
-      const cardIds=orderCards(mode,cat).slice(0,10).map(card=>card.id);
+    function beginSession(mode,cat,count) {
+      const available=orderCards(mode,cat);
+      const limit=Number.isInteger(count)?Math.max(1,Math.min(count,available.length)):Math.min(10,available.length);
+      const cardIds=available.slice(0,limit).map(card=>card.id);
       if(!cardIds.length) { showToast('No signs available yet.'); return; }
       data.session={mode,category:cat,group:mode==='general'?data.group:null,cardIds,index:0,phase:'card',responses:{},autoPlayed:[]};
-      if(save()) { ui.screen='card';ui.detailId=null;ui.modal=null;render();focusHeading();announce('Practice started. Sign 1 of '+cardIds.length); }
+      if(save()) { ui.screen='card';ui.setup=null;ui.detailId=null;ui.modal=null;render();focusHeading();announce('Practice started. Sign 1 of '+cardIds.length); }
     }
-    function requestSession(mode,cat) {
-      if(data.session) { ui.modal={type:'replace',mode,cat};render(); }
-      else beginSession(mode,cat);
+    function openSessionSetup(mode,cat) {
+      const total=orderCards(mode,cat).length;
+      if(!total){showToast('No signs available yet.');return;}
+      ui.setup={mode,cat,origin:ui.screen,total,count:Math.min(10,total)};
+      ui.screen='setup';render();focusHeading();
+    }
+    function requestSession(mode,cat,count) {
+      if(data.session) { ui.modal={type:'replace',mode,cat,count};render(); }
+      else beginSession(mode,cat,count);
     }
     function choose(choice) {
       const session=data.session, card=activeCard();
@@ -647,10 +676,57 @@
     function closeCurrent() {
       if(ui.modal){ui.modal=null;render();return;}
       if(ui.viewer){ui.viewer=null;render();return;}
+      if(ui.screen==='setup'){navigate(ui.setup?.origin||'home');ui.setup=null;return;}
       if(ui.screen==='captureDraft'){discardCapture();return;}
       if(ui.screen==='explanation'&&ui.detailId){ui.detailId=null;navigate(ui.detailOrigin);return;}
       if(ui.screen==='card'||ui.screen==='explanation'||ui.screen==='summary'){navigate('home');return;}
       if(ui.screen!=='home') navigate('home');
+    }
+    function attachExplanationSwipe() {
+      const screen=app.querySelector('.explanation-screen');
+      const scroll=screen?.querySelector('.screen-scroll');
+      if(!screen||!scroll)return;
+      let start=null;
+      let advanced=false;
+      const interactive='button, a, input, select, textarea, [role="button"]';
+      const begin=(x,y,target)=>{
+        start=null;
+        if(ui.modal||ui.viewer||ui.screen!=='explanation'||ui.detailId||data.session?.phase!=='explanation')return;
+        if(target.closest(interactive)||!target.closest('.screen-scroll, .action-area'))return;
+        // A long explanation must scroll near its end; a small overflow should not add an extra gesture.
+        if(scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop>Math.max(100,scroll.clientHeight*.2))return;
+        start={x,y,time:performance.now()};
+      };
+      const end=(x,y)=>{
+        if(!start||advanced)return;
+        const dx=x-start.x,dy=y-start.y;
+        const duration=performance.now()-start.time;
+        start=null;
+        const distance=Math.max(90,Math.min(140,screen.clientHeight*.14));
+        if(dy>-distance||-dy<=Math.abs(dx)*1.35||duration>1100)return;
+        if(ui.modal||ui.viewer||ui.screen!=='explanation'||ui.detailId||data.session?.phase!=='explanation')return;
+        advanced=true;
+        if(data.session.index>=data.session.cardIds.length-1)finishSession();
+        else nextSign();
+      };
+      screen.addEventListener('touchstart',event=>{
+        if(event.touches.length!==1){start=null;return;}
+        const touch=event.touches[0];begin(touch.clientX,touch.clientY,event.target);
+      },{passive:true});
+      screen.addEventListener('touchend',event=>{
+        const touch=event.changedTouches[0];if(touch)end(touch.clientX,touch.clientY);
+      },{passive:true});
+      screen.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+      screen.addEventListener('pointerdown',event=>{
+        if(event.pointerType==='touch')return;
+        begin(event.clientX,event.clientY,event.target);
+        if(start)screen.setPointerCapture(event.pointerId);
+      });
+      screen.addEventListener('pointerup',event=>{
+        if(event.pointerType==='touch')return;
+        end(event.clientX,event.clientY);
+      });
+      screen.addEventListener('pointercancel',()=>{start=null;});
     }
     function attachSwipe() {
       const el=document.querySelector('#swipe-card');if(!el)return;
@@ -708,12 +784,16 @@
       if(action==='dismiss-modal'&&event.target!==target)return;
       if(action==='onboard'){data.onboarded=true;save();navigate('home');}
       else if(action==='nav') navigate(target.dataset.screen);
+      else if(action==='toggle-theme'){data.theme=data.theme==='dark'?'light':'dark';applyTheme();save();render();app.querySelector('.theme-toggle')?.focus({preventScroll:true});}
       else if(action==='category'){data.category=target.dataset.category;save();render();app.querySelector(`[data-category="${data.category}"]`)?.focus({preventScroll:true});}
       else if(action==='group'){data.group=target.dataset.group;data.category='all';save();render();app.querySelector(`[data-group="${data.group}"]`)?.focus({preventScroll:true});}
       else if(action==='resume'){ui.screen=data.session?.phase==='explanation'?'explanation':'card';render();focusHeading();}
-      else if(action==='start-general') requestSession('general',data.category);
-      else if(action==='start-review') requestSession('review','all');
-      else if(action==='start-personal') requestSession('personal','all');
+      else if(action==='start-general') openSessionSetup('general',data.category);
+      else if(action==='start-review') openSessionSetup('review','all');
+      else if(action==='start-personal') openSessionSetup('personal','all');
+      else if(action==='back-setup') closeCurrent();
+      else if(action==='setup-count'){ui.setup.count=Number(target.dataset.count);render();app.querySelector(`[data-count="${ui.setup.count}"]`)?.focus({preventScroll:true});}
+      else if(action==='confirm-setup') requestSession(ui.setup.mode,ui.setup.cat,ui.setup.count);
       else if(action==='take-photo') startCapture();
       else if(action==='cancel-capture') discardCapture();
       else if(action==='candidate'){ui.captureDraft.ko=ui.captureDraft.candidates[Number(target.dataset.index)]||'';ui.captureDraft.en='';render();if(isNativeApp())translateDraft();else analyzeBrowserDraft(ui.captureDraft.ko);}
@@ -722,7 +802,7 @@
       else if(action==='save-capture') saveCapture();
       else if(action==='delete-personal-dialog'){ui.modal={type:'delete-personal',id:target.dataset.id};render();}
       else if(action==='confirm-delete-personal') deletePersonalCard();
-      else if(action==='confirm-replace'){const {mode,cat}=ui.modal;ui.modal=null;beginSession(mode,cat);}
+      else if(action==='confirm-replace'){const {mode,cat,count}=ui.modal;ui.modal=null;beginSession(mode,cat,count);}
       else if(action==='choose') choose(target.dataset.choice);
       else if(action==='next') nextSign();
       else if(action==='finish') finishSession();
@@ -739,7 +819,7 @@
       else if(action==='audio') playAudio(findCard(target.dataset.id));
       else if(action==='auto-audio'){data.autoAudio=!data.autoAudio;save();render();}
       else if(action==='reset-dialog'){ui.modal={type:'reset'};render();}
-      else if(action==='confirm-reset'){const onboarded=data.onboarded,personalCards=data.personalCards;data=defaults();data.onboarded=onboarded;data.personalCards=personalCards;save();ui.modal=null;ui.screen='settings';showToast('Progress reset');}
+      else if(action==='confirm-reset'){const onboarded=data.onboarded,personalCards=data.personalCards,theme=data.theme;data=defaults();data.onboarded=onboarded;data.personalCards=personalCards;data.theme=theme;save();ui.modal=null;ui.screen='settings';showToast('Progress reset');}
       else if(action==='privacy'){ui.modal={type:'privacy'};render();}
     });
     app.addEventListener('input',event=>{
