@@ -23,17 +23,28 @@ private func sampleSnapshot() throws -> LearningSnapshot {
     )
 }
 
-private actor FailingStore: SnapshotDataStore {
+private final class FailingStore: SnapshotDataStore, @unchecked Sendable {
     enum Failure: Error { case writeDenied }
+    private let lock = NSLock()
     private var data: Data?
     private var shouldFail = false
 
-    func read() throws -> Data? { data }
+    func read() throws -> Data? {
+        lock.lock()
+        defer { lock.unlock() }
+        return data
+    }
     func writeAtomically(_ newData: Data) throws {
+        lock.lock()
+        defer { lock.unlock() }
         if shouldFail { throw Failure.writeDenied }
         data = newData
     }
-    func failNextWrite() { shouldFail = true }
+    func failNextWrite() {
+        lock.lock()
+        defer { lock.unlock() }
+        shouldFail = true
+    }
 }
 
 @Test func firstLaunchHasEmptySnapshotWithoutCreatingAFile() async throws {
@@ -66,7 +77,7 @@ private actor FailingStore: SnapshotDataStore {
     let repository = FileLearningRepository(store: store)
     let original = try sampleSnapshot()
     try await repository.replace(with: original)
-    await store.failNextWrite()
+    store.failNextWrite()
 
     await #expect(throws: FailingStore.Failure.writeDenied) {
         try await repository.replace(with: LearningSnapshot())
@@ -137,6 +148,17 @@ private actor FailingStore: SnapshotDataStore {
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     defaults.set(Data("bad".utf8), forKey: UserDefaultsPreferencesRepository.storageKey)
+    let repository = try UserDefaultsPreferencesRepository(suiteName: suite)
+    await #expect(throws: PersistenceError.corruptPreferences) {
+        try await repository.load()
+    }
+}
+
+@Test func wrongUserDefaultsValueTypeIsReportedAsCorrupt() async throws {
+    let suite = "SignBySignTests.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set("unexpected string", forKey: UserDefaultsPreferencesRepository.storageKey)
     let repository = try UserDefaultsPreferencesRepository(suiteName: suite)
     await #expect(throws: PersistenceError.corruptPreferences) {
         try await repository.load()

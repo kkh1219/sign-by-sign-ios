@@ -25,9 +25,10 @@ public actor UserDefaultsPreferencesRepository: PreferencesRepository {
     }
 
     public func load() throws -> AppPreferences {
-        guard let data = defaults.data(forKey: Self.storageKey) else {
+        guard let object = defaults.object(forKey: Self.storageKey) else {
             return AppPreferences(language: Self.initialLanguage(from: preferredLanguageTags()))
         }
+        guard let data = object as? Data else { throw PersistenceError.corruptPreferences }
         let header: EnvelopeHeader
         do {
             header = try JSONDecoder().decode(EnvelopeHeader.self, from: data)

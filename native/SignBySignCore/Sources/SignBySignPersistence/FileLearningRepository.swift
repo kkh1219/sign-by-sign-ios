@@ -10,18 +10,21 @@ public enum PersistenceError: Error, Equatable, Sendable {
 
 /// The adapter must either commit all bytes or leave the old file unchanged.
 public protocol SnapshotDataStore: Sendable {
-    func read() async throws -> Data?
-    func writeAtomically(_ data: Data) async throws
+    func read() throws -> Data?
+    func writeAtomically(_ data: Data) throws
 }
 
-public actor FileSnapshotDataStore: SnapshotDataStore {
+public struct FileSnapshotDataStore: SnapshotDataStore {
     private let url: URL
 
     public init(url: URL) { self.url = url }
 
     public func read() throws -> Data? {
-        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
-        return try Data(contentsOf: url)
+        do {
+            return try Data(contentsOf: url)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            return nil
+        }
     }
 
     public func writeAtomically(_ data: Data) throws {
@@ -42,17 +45,17 @@ public actor FileLearningRepository: LearningRepository {
     public init(store: any SnapshotDataStore) { self.store = store }
 
     public func load() async throws -> LearningSnapshot {
-        guard let data = try await store.read() else { return LearningSnapshot() }
+        guard let data = try store.read() else { return LearningSnapshot() }
         return try decode(data)
     }
 
     public func replace(with snapshot: LearningSnapshot) async throws {
         // A damaged or newer file must never be silently replaced by an empty or stale snapshot.
-        if let existing = try await store.read() { _ = try decode(existing) }
+        if let existing = try store.read() { _ = try decode(existing) }
         do {
             let data = try encoder.encode(Envelope(schemaVersion: Self.currentSchemaVersion, snapshot: snapshot))
             _ = try decode(data)
-            try await store.writeAtomically(data)
+            try store.writeAtomically(data)
         } catch let error as PersistenceError {
             throw error
         } catch is EncodingError {
