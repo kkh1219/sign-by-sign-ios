@@ -5,17 +5,20 @@ import SignBySignPersistence
 
 struct AppCompositionRoot {
     let loadInitialDestination: LoadInitialDestination
+    let loadAppearance: LoadAppearance
     let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
 
     init(
         onboardingStatus: any OnboardingStatusReading,
+        preferences: any PreferencesRepository,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
     ) {
         loadInitialDestination = LoadInitialDestination(status: onboardingStatus)
+        loadAppearance = LoadAppearance(preferences: preferences)
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator
@@ -30,6 +33,7 @@ struct AppCompositionRoot {
     ) {
         self.init(
             onboardingStatus: PersistedOnboardingStatus(learning: learning, preferences: preferences),
+            preferences: preferences,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
@@ -43,6 +47,7 @@ struct AppCompositionRoot {
         ).first else {
             return AppCompositionRoot(
                 onboardingStatus: UnavailableOnboardingStatus(),
+                preferences: UserDefaultsPreferencesRepository(),
                 catalog: BundledCatalogRepository.bundled(),
                 clock: clock, idGenerator: idGenerator
             )

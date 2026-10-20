@@ -1,6 +1,7 @@
 import SwiftUI
 import SignBySignCore
 import SignBySignPersistence
+import SignBySignDesignSystem
 
 @main
 struct SignBySignApp: App {
@@ -8,28 +9,37 @@ struct SignBySignApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LaunchView(loadInitialDestination: composition.loadInitialDestination)
+            if ProcessInfo.processInfo.arguments.contains("-design-system-preview") {
+                DesignSystemPreview()
+            } else {
+                LaunchView(loadInitialDestination: composition.loadInitialDestination,
+                           loadAppearance: composition.loadAppearance)
+            }
         }
     }
 }
 
 private struct LaunchView: View {
     let loadInitialDestination: LoadInitialDestination
+    let loadAppearance: LoadAppearance
 
     @State private var destination: LaunchDestination?
     @State private var failureKey: String?
     @State private var loadAttempt = 0
+    @State private var appearance: Appearance = .light
+
+    private var theme: SignTheme { SignTheme(appearance: appearance) }
 
     var body: some View {
         VStack(spacing: 16) {
             Text("brand.title")
-                .font(.largeTitle.bold())
+                .font(SignType.title)
                 .accessibilityIdentifier("brand.title")
 
             if let failureKey {
                 Text(LocalizedStringKey(failureKey))
                     .accessibilityIdentifier("launch.error")
-                Button("common.retry") {
+                SignSecondaryButton("common.retry", theme: theme) {
                     loadAttempt += 1
                 }
                 .accessibilityIdentifier("launch.retry")
@@ -42,11 +52,18 @@ private struct LaunchView: View {
             }
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(theme.ink.color)
+        .background(SignScreenBackground(theme: theme))
+        .preferredColorScheme(appearance == .dark ? .dark : .light)
         .task(id: loadAttempt) {
             destination = nil
             failureKey = nil
             do {
-                destination = try await loadInitialDestination.execute()
+                let loadedDestination = try await loadInitialDestination.execute()
+                let loadedAppearance = try await loadAppearance.execute()
+                appearance = loadedAppearance
+                destination = loadedDestination
             } catch PersistenceError.corruptSnapshot {
                 failureKey = "launch.error.corruptSnapshot"
             } catch PersistenceError.corruptPreferences {
