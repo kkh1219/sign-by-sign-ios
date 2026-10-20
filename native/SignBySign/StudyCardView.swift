@@ -73,6 +73,7 @@ struct StudyCardView: View {
                 }
                 .accessibilityLabel(Text("common.close"))
                 .accessibilityIdentifier("shell.dismiss")
+                .disabled(isAnswering)
                 Spacer()
                 Text(String(format: NSLocalizedString("study.signPosition", comment: ""),
                             locale: .current, Int64(session.index + 1), Int64(session.cardIDs.count)))
@@ -256,9 +257,17 @@ struct StudyCardView: View {
     }
 
     private func reload() async {
+        deck = nil
         loadFailed = false
-        do { deck = try await loadDeck.execute(session: session) }
-        catch { deck = nil; loadFailed = true }
+        audioFailed = false
+        do {
+            let loaded = try await loadDeck.execute(session: session)
+            guard !Task.isCancelled else { return }
+            deck = loaded
+        } catch {
+            guard !Task.isCancelled else { return }
+            loadFailed = true
+        }
     }
 
     private func groupTitle(_ focus: TravelFocus) -> LocalizedStringKey {
