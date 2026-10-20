@@ -4,6 +4,7 @@ import SignBySignDesignSystem
 
 #if DEBUG
 struct DesignSystemPreview: View {
+    @ScaledMetric(relativeTo: .caption) private var scaledTabFontSize = 11
     @State private var appearance: Appearance = ProcessInfo.processInfo.arguments.contains("-design-theme-dark") ? .dark : .light
     @State private var selectedChip = true
     @State private var progress = 0.4
@@ -95,11 +96,9 @@ struct DesignSystemPreview: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             HStack {
-                Label("Learn", systemImage: "house.fill")
-                Spacer()
-                Label("Review", systemImage: "heart")
+                tabItem("Learn", symbol: "house.fill")
+                tabItem("Review", symbol: "heart")
             }
-            .font(SignType.caption)
             .foregroundStyle(theme.tabInactive.color)
             .padding(.horizontal, SignMetrics.horizontalInset)
             .frame(minHeight: 50)
@@ -110,6 +109,18 @@ struct DesignSystemPreview: View {
         .background(SignScreenBackground(theme: theme))
         .preferredColorScheme(appearance == .dark ? .dark : .light)
         .accessibilityIdentifier(appearance == .dark ? "design.dark" : "design.light")
+    }
+
+    private func tabItem(_ title: String, symbol: String) -> some View {
+        VStack(spacing: 2) {
+            Image(systemName: symbol)
+                .font(.system(size: min(scaledTabFontSize + 5, 22)))
+            Text(title)
+                .font(.system(size: min(scaledTabFontSize, 16), weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity, minHeight: 50)
     }
 }
 

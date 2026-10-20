@@ -42,11 +42,11 @@ public struct SignPrimaryButton: View {
                 .frame(minHeight: SignMetrics.primaryButtonHeight)
                 .padding(.horizontal, 18)
                 .contentShape(Capsule())
+                .background(
+                    LinearGradient(colors: [theme.primaryStart.color, theme.primaryEnd.color],
+                                   startPoint: .leading, endPoint: .trailing), in: Capsule()
+                )
         }
-        .background(
-            LinearGradient(colors: [theme.primaryStart.color, theme.primaryEnd.color],
-                           startPoint: .leading, endPoint: .trailing), in: Capsule()
-        )
         .buttonStyle(SignPressStyle())
     }
 }
@@ -70,9 +70,9 @@ public struct SignSecondaryButton: View {
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: SignMetrics.minimumTapTarget)
                 .padding(.horizontal, 16)
+                .background(theme.secondaryFill.color, in: Capsule())
+                .overlay(Capsule().strokeBorder(theme.secondaryBorder.color, lineWidth: 1))
         }
-        .background(theme.secondaryFill.color, in: Capsule())
-        .overlay(Capsule().strokeBorder(theme.secondaryBorder.color, lineWidth: 1))
         .buttonStyle(SignPressStyle())
     }
 }
@@ -98,9 +98,9 @@ public struct SignChip: View {
                 .foregroundStyle(selected ? theme.selectedText.color : theme.ink.color)
                 .padding(.horizontal, 15)
                 .frame(minHeight: SignMetrics.minimumTapTarget)
+                .background(selected ? theme.selectedFill.color : theme.surface.color, in: Capsule())
+                .overlay(Capsule().strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
         }
-        .background(selected ? theme.selectedFill.color : theme.surface.color, in: Capsule())
-        .overlay(Capsule().strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
         .buttonStyle(SignPressStyle())
     }
 }
@@ -127,7 +127,7 @@ public struct SignRoundActionButton: View {
         switch kind {
         case .review: return "xmark"
         case .audio: return "speaker.wave.2.fill"
-        case .zoom: return "magnifyingglass.plus"
+        case .zoom: return "plus.magnifyingglass"
         case .known: return "heart.fill"
         }
     }
