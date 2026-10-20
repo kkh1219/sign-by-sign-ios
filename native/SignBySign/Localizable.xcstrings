@@ -142,7 +142,26 @@
     "settings.resetConfirm" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase history"}},"ja":{"stringUnit":{"state":"translated","value":"記録を消去"}}}},
     "settings.resetConfirmBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your answers, review list, current session and results will be erased. Saved signs and app settings will stay."}},"ja":{"stringUnit":{"state":"translated","value":"解答・復習リスト・学習途中の内容・結果を消去します。保存した看板とアプリ設定は残ります。"}}}},
     "settings.privacyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learning progress and saved signs are stored on this iPhone. You can erase your learning history in Settings."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録と保存した看板は、このiPhoneに保存されます。学習記録は設定から消去できます。"}}}},
-    "settings.privacyAnalysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis is not available in this version. This app does not upload sign photos for analysis."}},"ja":{"stringUnit":{"state":"translated","value":"このバージョンでは写真のAI解析は利用できません。看板の写真を解析のために送信することはありません。"}}}}
+    "settings.privacyAnalysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis is not available in this version. This app does not upload sign photos for analysis."}},"ja":{"stringUnit":{"state":"translated","value":"このバージョンでは写真のAI解析は利用できません。看板の写真を解析のために送信することはありません。"}}}},
+    "capture.eyebrow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your street discoveries"}},"ja":{"stringUnit":{"state":"translated","value":"街で見つけた韓国語"}}}},
+    "capture.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Collect a sign you found."}},"ja":{"stringUnit":{"state":"translated","value":"見つけた看板を集めよう。"}}}},
+    "capture.intro" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photograph a Korean sign to start making your own study card."}},"ja":{"stringUnit":{"state":"translated","value":"街で見かけた韓国語の看板を撮って、自分だけの学習カードにしましょう。"}}}},
+    "capture.heroTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"See it. Save it. Remember it."}},"ja":{"stringUnit":{"state":"translated","value":"見つけて、残して、覚える。"}}}},
+    "capture.heroBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your photo becomes the front of the card."}},"ja":{"stringUnit":{"state":"translated","value":"撮った写真がカードの表になります。"}}}},
+    "capture.stepPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Take or choose a photo"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮る・写真を選ぶ"}}}},
+    "capture.stepCheck" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check the suggested meaning"}},"ja":{"stringUnit":{"state":"translated","value":"提案された意味を確かめる"}}}},
+    "capture.stepSave" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Save and practice"}},"ja":{"stringUnit":{"state":"translated","value":"保存して学ぶ"}}}},
+    "capture.takePhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Take a sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮影"}}}},
+    "capture.choosePhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose from Photos"}},"ja":{"stringUnit":{"state":"translated","value":"写真から選ぶ"}}}},
+    "capture.cameraUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Camera isn't available here. Choose a photo from your library instead."}},"ja":{"stringUnit":{"state":"translated","value":"この端末ではカメラを使えません。写真から選んでください。"}}}},
+    "capture.cameraDenied" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Camera access is off. Allow it in iPhone Settings or choose a photo."}},"ja":{"stringUnit":{"state":"translated","value":"カメラの使用が許可されていません。iPhoneの設定で許可するか、写真を選んでください。"}}}},
+    "capture.openSettings" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Open iPhone Settings"}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneの設定を開く"}}}},
+    "capture.photoError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't open that photo. Please try another one."}},"ja":{"stringUnit":{"state":"translated","value":"写真を開けませんでした。別の写真でお試しください。"}}}},
+    "capture.previewTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check your photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を確認"}}}},
+    "capture.previewBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Make sure the Korean sign is easy to read."}},"ja":{"stringUnit":{"state":"translated","value":"看板の文字が読めるか確認しましょう。"}}}},
+    "capture.previewPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Selected Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"選んだ韓国語の看板写真"}}}},
+    "capture.previewNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis and saving will be available soon."}},"ja":{"stringUnit":{"state":"translated","value":"写真の読み取りと保存は、今後のアップデートで利用できます。"}}}},
+    "capture.discard" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Discard photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を破棄"}}}}
   },
   "version" : "1.0"
 }

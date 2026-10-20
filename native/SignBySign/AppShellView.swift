@@ -8,6 +8,7 @@ struct AppShellView: View {
     let loadAppSettings: LoadAppSettings
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
+    let beginCameraCapture: BeginCameraCapture
     let onSettingsChanged: (AppPreferences) -> Void
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
@@ -79,6 +80,8 @@ struct AppShellView: View {
                     navigation.push(.explanation)
                 }, onPractice: { openSetup(.review) },
                            onLearn: { navigation.select(.learn) })
+            } else if navigation.selectedTab == .capture {
+                CaptureView(theme: theme, beginCameraCapture: beginCameraCapture)
             } else if navigation.selectedTab == .settings {
                 SettingsView(theme: theme, loadSettings: loadAppSettings,
                              changeSettings: changeAppSettings, resetHistory: resetLearningHistory,

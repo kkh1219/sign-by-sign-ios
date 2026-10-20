@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignContent
 import SignBySignPersistence
 
+@MainActor
 struct AppCompositionRoot {
     let loadInitialDestination: LoadInitialDestination
     let loadAppearance: LoadAppearance
@@ -22,6 +23,7 @@ struct AppCompositionRoot {
     let loadAppSettings: LoadAppSettings
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
+    let beginCameraCapture: BeginCameraCapture
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
@@ -57,6 +59,7 @@ struct AppCompositionRoot {
         loadAppSettings = LoadAppSettings(preferences: preferences)
         changeAppSettings = ChangeAppSettings(preferences: preferences)
         resetLearningHistory = ResetLearningHistory(learning: learning)
+        beginCameraCapture = BeginCameraCapture(access: SystemCameraAccess())
         let bundled = (catalog as? BundledCatalogRepository) ?? .bundled()
         let support = FileManager.default.urls(for: .applicationSupportDirectory,
                                                 in: .userDomainMask).first

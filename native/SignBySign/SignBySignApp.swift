@@ -29,6 +29,7 @@ struct SignBySignApp: App {
                            loadAppSettings: composition.loadAppSettings,
                            changeAppSettings: composition.changeAppSettings,
                            resetLearningHistory: composition.resetLearningHistory,
+                           beginCameraCapture: composition.beginCameraCapture,
                            completeOnboarding: composition.completeOnboarding,
                            onboardingPhotoURL: composition.onboardingPhotoURL,
                            homeHeroPhotoURL: composition.homeHeroPhotoURL,
@@ -54,6 +55,7 @@ private struct LaunchView: View {
     let loadAppSettings: LoadAppSettings
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
+    let beginCameraCapture: BeginCameraCapture
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
     let homeHeroPhotoURL: URL?
@@ -95,6 +97,7 @@ private struct LaunchView: View {
                                  loadAppSettings: loadAppSettings,
                                  changeAppSettings: changeAppSettings,
                                  resetLearningHistory: resetLearningHistory,
+                                 beginCameraCapture: beginCameraCapture,
                                  onSettingsChanged: { updated in
                                      appearance = updated.appearance
                                      language = updated.language

@@ -409,6 +409,67 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertFalse(app.buttons["home.resume"].exists)
     }
 
+    func testCaptureExplainsStepsAndUnavailableCameraReturnsToPhotoChoice() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Take or choose a photo"].exists)
+        XCTAssertTrue(app.staticTexts["Check the suggested meaning"].exists)
+        XCTAssertTrue(app.staticTexts["Save and practice"].exists)
+        app.buttons["capture.takePhoto"].tap()
+        XCTAssertTrue(app.staticTexts["capture.error"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["capture.choosePhoto"].exists)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        app.buttons["tab.capture"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["capture.error"].exists)
+    }
+
+    func testCapturePhotoPickerPreviewCanBeDiscarded() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10), app.debugDescription)
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10),
+                      app.debugDescription)
+        XCTAssertTrue(app.images["capture.previewPhoto"].exists)
+        app.buttons["capture.discard"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["capture.previewTitle"].exists)
+    }
+
+    func testCancelingPhotoPickerReturnsToCaptureWithoutPreview() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        XCTAssertTrue(app.images.matching(identifier: "PXGGridLayout-Info")
+            .firstMatch.waitForExistence(timeout: 10))
+        let cancel = app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@",
+                                                     "Cancel", "취소")).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 5), app.debugDescription)
+        cancel.tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["capture.previewTitle"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
