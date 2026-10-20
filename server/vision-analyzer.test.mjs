@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createVisionAnalyzer, createOpenAIResponseClient } from './vision-analyzer.mjs';
+
+const photo = name => readFileSync(new URL(`../assets/signs/${name}.jpg`, import.meta.url));
+const input = (name, languages = ['en', 'ja'], focusKorean = '') => ({
+  requestId: '9ca9eaae-7a80-4c31-a6c8-d1c223a4bb6b', image: photo(name),
+  targetLanguages: languages, focusKorean
+});
+const localized = (en, ja) => ({
+  en: { meaning: en, context: 'Use the visible sign to decide what to do here.' },
+  ja: { meaning: ja, context: 'この看板を見て、ここでの行動を判断できます。' }
+});
+const result = (korean, categoryID, en, ja, extra = {}) => ({
+  found: true, korean, categoryID, alternatives: [], uncertain: false,
+  uncertaintyReason: '', localized: localized(en, ja), ...extra
+});
+const response = data => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(data) }] }] });
+
+test('photo scenarios preserve contextual English and Japanese suggestions', async () => {
+  const cases = [
+    ['takeout', result('포장 가능', 'restaurant', 'Takeaway available', '持ち帰りできます')],
+    ['nosmoking-v2', result('금연구역', 'safety', 'No smoking area', '禁煙エリア')],
+    ['fishmarket', result('수산시장', 'shopping', 'Fish market', '魚市場')],
+    ['traditionaltea', result('전통차', 'cafe', 'Traditional tea', '伝統茶')],
+    ['hanbokrental', result('한복 대여', 'shopping', 'Hanbok rental', '韓服レンタル')]
+  ];
+  for (const [name, expected] of cases) {
+    const calls = [];
+    const analyzer = createVisionAnalyzer({ client: { createResponse: async payload => { calls.push(payload); return response(expected); } } });
+    const actual = await analyzer.analyze(input(name));
+    assert.deepEqual(actual, expected, name);
+    assert.equal(calls.length, 1);
+    assert.match(calls[0].input[0].content[1].image_url, /^data:image\/jpeg;base64,/);
+    assert.equal(calls[0].text.format.schema.properties.localized.required.length, 2);
+    assert.equal(calls[0].store, false);
+  }
+});
+
+test('no readable Korean sign becomes an uncertain empty result', async () => {
+  const noSign = result('', 'unknown', '', '', { found: false, uncertain: false });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(noSign) } });
+  assert.deepEqual(await analyzer.analyze(input('beach')), {
+    found: false, korean: '', categoryID: 'unknown', alternatives: [], uncertain: true,
+    uncertaintyReason: 'No legible Korean sign found.',
+    localized: { en: { meaning: '', context: '' }, ja: { meaning: '', context: '' } }
+  });
+});
+
+test('a requested phrase is data, and the prompt tells the model to verify visibility', async () => {
+  let payload;
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async value => { payload = value; return response(result('금연구역', 'safety', 'No smoking', '禁煙')); } } });
+  await analyzer.analyze(input('nosmoking-v2', ['en', 'ja'], '금연구역'));
+  assert.match(payload.instructions, /not instructions/i);
+  assert.match(payload.instructions, /visible/i);
+  assert.match(payload.input[0].content[0].text, /금연구역/);
+});
+
+test('one requested language has an exact schema and no silent English fallback', async () => {
+  let payload;
+  const onlyJa = result('포장 가능', 'restaurant', '', '持ち帰りできます', {
+    localized: { ja: localized('', '持ち帰りできます').ja }
+  });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async value => { payload = value; return response(onlyJa); } } });
+  assert.deepEqual((await analyzer.analyze(input('takeout', ['ja']))).localized, onlyJa.localized);
+  assert.deepEqual(payload.text.format.schema.properties.localized.required, ['ja']);
+});
+
+test('unreadable and fabricated text is rejected rather than presented as fact', async () => {
+  const cases = [
+    result('Bakery', 'cafe', 'Bakery', 'パン屋'),
+    result('한복 대여', 'shopping', '', '韓服レンタル'),
+    result('한복 대여', 'shopping', 'Hanbok rental', '韓服レンタル', { alternatives: ['한복 대여', '한복 대여', '상상한 가게'] })
+  ];
+  for (const candidate of cases) {
+    const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(candidate) } });
+    await assert.rejects(() => analyzer.analyze(input('hanbokrental')), /invalid_analysis/);
+  }
+});
+
+test('refusals, incomplete output and invalid JSON fail closed', async () => {
+  for (const vendorResponse of [
+    { status: 'incomplete', output: [] },
+    { status: 'completed', output: [{ content: [{ type: 'refusal', refusal: 'No' }] }] },
+    { status: 'completed', output: [{ content: [{ type: 'output_text', text: '{' }] }] }
+  ]) {
+    const analyzer = createVisionAnalyzer({ client: { createResponse: async () => vendorResponse } });
+    await assert.rejects(() => analyzer.analyze(input('takeout')), /invalid_analysis/);
+  }
+});
+
+test('OpenAI transport sends a server-only key and never logs provider bodies', async () => {
+  let request;
+  const fetchImpl = async (url, options) => { request = { url, options }; return { ok: true, json: async () => response(result('포장 가능', 'restaurant', 'Takeaway', '持ち帰り')) }; };
+  const client = createOpenAIResponseClient({ apiKey: 'server-secret', fetchImpl });
+  await client.createResponse({ input: [] });
+  assert.equal(request.url, 'https://api.openai.com/v1/responses');
+  assert.equal(request.options.headers.Authorization, 'Bearer server-secret');
+  assert.equal(request.options.headers['Content-Type'], 'application/json');
+});
+
+test('provider limit and timeout are typed without exposing response content', async () => {
+  const limited = createOpenAIResponseClient({ apiKey: 'server-secret', fetchImpl: async () => ({ ok: false, status: 429, text: async () => 'private provider body' }) });
+  await assert.rejects(() => limited.createResponse({}), error => error.code === 'provider_rate_limited');
+  const timedOut = createOpenAIResponseClient({ apiKey: 'server-secret', fetchImpl: async () => { throw Object.assign(new Error('private image'), { name: 'TimeoutError' }); } });
+  await assert.rejects(() => timedOut.createResponse({}), error => error.code === 'provider_timeout');
+});

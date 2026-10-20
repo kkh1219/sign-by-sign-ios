@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createSignAnalysisServer } from './sign-analyses.mjs';
+import { AnalysisError } from './vision-analyzer.mjs';
 
 const token = 'test-only-gateway-token';
 const id = '9ca9eaae-7a80-4c31-a6c8-d1c223a4bb6b';
@@ -134,4 +135,17 @@ test('operational logs exclude photograph and personal text', async () => {
   assert.ok(joined.includes(id));
   assert.ok(!joined.includes('민감한'));
   assert.ok(!joined.includes('private photo'));
+});
+
+test('provider throttling and timeout use stable retryable error codes', async () => {
+  for (const [providerCode, status, publicCode] of [
+    ['provider_rate_limited', 429, 'analysis_rate_limited'],
+    ['provider_timeout', 504, 'analysis_timeout']
+  ]) {
+    await withServer({ analyzer: { analyze: async () => { throw new AnalysisError(providerCode); } } }, async base => {
+      const response = await post(base);
+      assert.equal(response.status, status);
+      assert.equal((await response.json()).error.code, publicCode);
+    });
+  }
 });

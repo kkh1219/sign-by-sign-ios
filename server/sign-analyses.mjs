@@ -10,6 +10,8 @@ const MESSAGES = {
   unauthorized: 'Authentication required.', rate_limited: 'Try again later.',
   invalid_request: 'Invalid analysis request.', unsupported_image: 'A JPEG photo is required.',
   image_too_large: 'Photo is too large.', analysis_unavailable: 'Analysis is temporarily unavailable.',
+  analysis_rate_limited: 'Analysis is busy. Try again later.',
+  analysis_timeout: 'Analysis timed out. Try again.',
   invalid_analysis: 'Analysis is temporarily unavailable.', analysis_failed: 'Analysis is temporarily unavailable.',
   not_found: 'Endpoint not found.', method_not_allowed: 'Method not allowed.'
 };
@@ -170,7 +172,11 @@ export function createSignAnalysisServer({ authToken, analyzer, logger = () => {
       if (!analyzer?.analyze) return error(503, 'analysis_unavailable');
       let result;
       try { result = await analyzer.analyze(input); }
-      catch { return error(502, 'analysis_failed'); }
+      catch (cause) {
+        if (cause?.code === 'provider_rate_limited') return error(429, 'analysis_rate_limited', 60);
+        if (cause?.code === 'provider_timeout') return error(504, 'analysis_timeout');
+        return error(502, 'analysis_failed');
+      }
       if (!validResult(result, input.targetLanguages)) return error(502, 'invalid_analysis');
       const localized = Object.fromEntries(input.targetLanguages.map(language => [language, {
         meaning: result.localized[language].meaning, context: result.localized[language].context

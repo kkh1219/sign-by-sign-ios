@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSignAnalysisServer } from './sign-analyses.mjs';
+import { createVisionAnalyzer, createOpenAIResponseClient } from './vision-analyzer.mjs';
 
 export function serverConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';
@@ -20,9 +21,18 @@ export function serverConfig(env = process.env) {
   } : null };
 }
 
+export function createConfiguredServer(env = process.env, { fetchImpl = fetch, logger = () => {} } = {}) {
+  const config = serverConfig(env);
+  const analyzer = env.AI_PROVIDER_API_KEY ? createVisionAnalyzer({
+    client: createOpenAIResponseClient({ apiKey: env.AI_PROVIDER_API_KEY, fetchImpl }),
+    model: env.AI_PROVIDER_MODEL || 'gpt-5.6-terra'
+  }) : undefined;
+  return createSignAnalysisServer({ ...config, analyzer, logger });
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const config = serverConfig();
-  const server = createSignAnalysisServer({ ...config, logger: line => process.stdout.write(`${line}\n`) });
+  const server = createConfiguredServer(process.env, { logger: line => process.stdout.write(`${line}\n`) });
   server.listen(config.port, config.host, () => {
     process.stdout.write(JSON.stringify({ event: 'server_started', port: config.port, tls: Boolean(config.tls) }) + '\n');
   });
