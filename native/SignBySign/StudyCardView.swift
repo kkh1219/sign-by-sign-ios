@@ -162,7 +162,7 @@ struct StudyCardView: View {
     private func photo(_ card: SignCard, current: Bool) -> some View {
         ZStack {
             theme.overlay.color
-            if let url = photoURL(card.photo), let image = UIImage(contentsOfFile: url.path) {
+            if let url = photoURL(card.photo), let image = StudyPhotoCache.image(at: url) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
@@ -272,5 +272,22 @@ struct StudyCardView: View {
         case .sights: "🏯"
         case .stay: "🛏️"
         }
+    }
+}
+
+private enum StudyPhotoCache {
+    static let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 32 * 1_024 * 1_024
+        return cache
+    }()
+
+    static func image(at url: URL) -> UIImage? {
+        let key = url.path as NSString
+        if let cached = images.object(forKey: key) { return cached }
+        guard let image = UIImage(contentsOfFile: url.path) else { return nil }
+        let pixels = image.size.width * image.scale * image.size.height * image.scale
+        images.setObject(image, forKey: key, cost: Int(pixels * 4))
+        return image
     }
 }
