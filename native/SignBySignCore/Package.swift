@@ -5,10 +5,13 @@ let package = Package(
     name: "SignBySignCore",
     platforms: [.iOS(.v16), .macOS(.v13)],
     products: [
-        .library(name: "SignBySignCore", targets: ["SignBySignCore"])
+        .library(name: "SignBySignCore", targets: ["SignBySignCore"]),
+        .library(name: "SignBySignPersistence", targets: ["SignBySignPersistence"])
     ],
     targets: [
         .target(name: "SignBySignCore"),
-        .testTarget(name: "SignBySignCoreTests", dependencies: ["SignBySignCore"])
+        .target(name: "SignBySignPersistence", dependencies: ["SignBySignCore"]),
+        .testTarget(name: "SignBySignCoreTests", dependencies: ["SignBySignCore"]),
+        .testTarget(name: "SignBySignPersistenceTests", dependencies: ["SignBySignCore", "SignBySignPersistence"])
     ]
 )

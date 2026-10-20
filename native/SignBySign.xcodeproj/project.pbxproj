@@ -10,6 +10,7 @@
 		A1000000000000000000000C = {isa = PBXBuildFile; fileRef = A10000000000000000000007; };
 		A1000000000000000000000D = {isa = PBXBuildFile; fileRef = A10000000000000000000008; };
 		A1000000000000000000000E = {isa = PBXBuildFile; productRef = A10000000000000000000023; };
+		A10000000000000000000024 = {isa = PBXBuildFile; productRef = A10000000000000000000025; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,7 +35,7 @@
 		A10000000000000000000010 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A1000000000000000000000E);
+			files = (A1000000000000000000000E, A10000000000000000000024);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A10000000000000000000013 = {
@@ -79,7 +80,7 @@
 			buildRules = ();
 			dependencies = ();
 			name = SignBySign;
-			packageProductDependencies = (A10000000000000000000023);
+			packageProductDependencies = (A10000000000000000000023, A10000000000000000000025);
 			productName = SignBySign;
 			productReference = A10000000000000000000009;
 			productType = "com.apple.product-type.application";
@@ -234,6 +235,7 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		A10000000000000000000023 = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000022; productName = SignBySignCore; };
+		A10000000000000000000025 = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000022; productName = SignBySignPersistence; };
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000001;

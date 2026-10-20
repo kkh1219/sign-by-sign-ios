@@ -1,8 +1,10 @@
-# Native iPhone app (Phases 1–2)
+# Native iPhone app (Phases 1–3)
 
 Open `SignBySign.xcodeproj` and select the shared `SignBySign` scheme. This SwiftUI project is separate from the existing Capacitor prototype. Its development bundle ID is `com.signbysign.native.dev`.
 
-`SignBySignCore` is a local Swift package. Phase 2 adds language-independent card, category, progress, session, summary, screen, and overlay models plus repository, clock, and ID ports. The app creates its dependencies in `AppCompositionRoot`; the onboarding status adapter is temporary until persisted settings arrive in Phase 3.
+`SignBySignCore` is a local Swift package. Phase 2 adds language-independent card, category, progress, session, summary, screen, and overlay models plus repository, clock, and ID ports. Phase 3 adds a separate `SignBySignPersistence` adapter target: a versioned learning snapshot under Application Support and settings in UserDefaults. `AppCompositionRoot` injects these adapters and the clock/ID services at launch.
+
+The learning file is `Application Support/SignBySign/learning.json` inside the app container. Its `schemaVersion` is currently 1. A corrupt or unsupported file is preserved and reported at startup; it is never silently replaced by an empty snapshot.
 
 ## Verify
 
