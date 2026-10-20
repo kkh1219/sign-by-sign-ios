@@ -303,7 +303,7 @@ struct StudyCardView: View {
     }
 }
 
-private enum StudyPhotoCache {
+enum StudyPhotoCache {
     static let images: NSCache<NSString, UIImage> = {
         let cache = NSCache<NSString, UIImage>()
         cache.totalCostLimit = 32 * 1_024 * 1_024

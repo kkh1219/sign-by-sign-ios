@@ -102,7 +102,7 @@ struct ExplanationView: View {
         Button(action: onZoom) {
             ZStack {
                 theme.overlay.color
-                if let url = photoURL(card.photo), let image = UIImage(contentsOfFile: url.path) {
+                if let url = photoURL(card.photo), let image = StudyPhotoCache.image(at: url) {
                     Image(uiImage: image).resizable().scaledToFit()
                 } else {
                     Text("study.photoUnavailable").foregroundStyle(.white)
@@ -261,6 +261,8 @@ struct ExplanationView: View {
     }
 
     private func autoPlay(card: SignCard, session: StudySession) async {
+        isBusy = true
+        defer { isBusy = false }
         do {
             if let updated = try await actions.claimAutoPlay(expected: session) {
                 onSessionChanged(updated)
