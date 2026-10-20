@@ -30,6 +30,7 @@
 		A10000000000000000000046 = {isa = PBXBuildFile; fileRef = A10000000000000000000047; };
 		A10000000000000000000048 = {isa = PBXBuildFile; fileRef = A10000000000000000000049; };
 		A1000000000000000000004A = {isa = PBXBuildFile; fileRef = A1000000000000000000004B; };
+		A1000000000000000000004C = {isa = PBXBuildFile; fileRef = A1000000000000000000004D; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,6 +66,8 @@
 		A10000000000000000000047 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
 		A10000000000000000000049 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemCameraAccess.swift; sourceTree = "<group>"; };
 		A1000000000000000000004B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemCameraPicker.swift; sourceTree = "<group>"; };
+		A1000000000000000000004E = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1000000000000000000004F = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,7 +93,7 @@
 		};
 		A10000000000000000000003 = {
 			isa = PBXGroup;
-			children = (A10000000000000000000006, A10000000000000000000007, A10000000000000000000026, A1000000000000000000002D, A1000000000000000000002F, A10000000000000000000031, A10000000000000000000033, A10000000000000000000035, A10000000000000000000037, A10000000000000000000039, A1000000000000000000003B, A1000000000000000000003D, A1000000000000000000003F, A10000000000000000000041, A10000000000000000000043, A10000000000000000000045, A10000000000000000000047, A10000000000000000000049, A1000000000000000000004B);
+			children = (A10000000000000000000006, A10000000000000000000007, A10000000000000000000026, A1000000000000000000002D, A1000000000000000000002F, A10000000000000000000031, A10000000000000000000033, A10000000000000000000035, A10000000000000000000037, A10000000000000000000039, A1000000000000000000003B, A1000000000000000000003D, A1000000000000000000003F, A10000000000000000000041, A10000000000000000000043, A10000000000000000000045, A10000000000000000000047, A10000000000000000000049, A1000000000000000000004B, A1000000000000000000004D);
 			path = SignBySign;
 			sourceTree = "<group>";
 		};
@@ -160,7 +163,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A10000000000000000000011 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000027); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000011 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000027, A1000000000000000000004C); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000014 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
@@ -172,6 +175,15 @@
 /* Begin PBXTargetDependency section */
 		A10000000000000000000018 = {isa = PBXTargetDependency; target = A10000000000000000000015; targetProxy = A10000000000000000000017; };
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A1000000000000000000004D = {
+			isa = PBXVariantGroup;
+			children = (A1000000000000000000004E, A1000000000000000000004F);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		A1000000000000000000001C = {
