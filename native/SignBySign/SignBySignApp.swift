@@ -17,6 +17,7 @@ private struct LaunchView: View {
 
     @State private var destination: LaunchDestination?
     @State private var failedToLoad = false
+    @State private var loadAttempt = 0
 
     var body: some View {
         VStack(spacing: 16) {
@@ -27,6 +28,10 @@ private struct LaunchView: View {
             if failedToLoad {
                 Text("Unable to open learning progress.")
                     .accessibilityIdentifier("launch.error")
+                Button("Try again") {
+                    loadAttempt += 1
+                }
+                .accessibilityIdentifier("launch.retry")
             } else if let destination {
                 Text(destination == .onboarding ? "Read the city, one sign at a time." : "Continue learning")
                     .accessibilityIdentifier("launch.destination")
@@ -36,7 +41,9 @@ private struct LaunchView: View {
             }
         }
         .padding()
-        .task {
+        .task(id: loadAttempt) {
+            destination = nil
+            failedToLoad = false
             do {
                 destination = try await loadInitialDestination.execute()
             } catch {

@@ -13,6 +13,16 @@ private struct FailingOnboardingStatus: OnboardingStatusReading {
     func hasCompletedOnboarding() async throws -> Bool { throw Failure.unavailable }
 }
 
+private actor RecoveringOnboardingStatus: OnboardingStatusReading {
+    private var attempts = 0
+
+    func hasCompletedOnboarding() async throws -> Bool {
+        attempts += 1
+        if attempts == 1 { throw FailingOnboardingStatus.Failure.unavailable }
+        return true
+    }
+}
+
 @Test func firstLaunchShowsOnboarding() async throws {
     let useCase = LoadInitialDestination(status: StubOnboardingStatus(completed: false))
 
@@ -31,4 +41,13 @@ private struct FailingOnboardingStatus: OnboardingStatusReading {
     await #expect(throws: FailingOnboardingStatus.Failure.unavailable) {
         try await useCase.execute()
     }
+}
+
+@Test func startupCanBeRetriedAfterAReadFailure() async throws {
+    let useCase = LoadInitialDestination(status: RecoveringOnboardingStatus())
+
+    await #expect(throws: FailingOnboardingStatus.Failure.unavailable) {
+        try await useCase.execute()
+    }
+    #expect(try await useCase.execute() == .home)
 }
