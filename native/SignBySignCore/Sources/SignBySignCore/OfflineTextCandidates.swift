@@ -27,11 +27,16 @@ public struct OfflineSignDraft: Equatable, Sendable {
     public var korean: String
     public var meaning: String
     public var category: SignCategory?
+    public var place: String
+    public var note: String
 
-    public init(korean: String = "", meaning: String = "", category: SignCategory? = nil) {
+    public init(korean: String = "", meaning: String = "", category: SignCategory? = nil,
+                place: String = "", note: String = "") {
         self.korean = korean
         self.meaning = meaning
         self.category = category
+        self.place = place
+        self.note = note
     }
 
     public static func fromOCR(_ text: String) -> OfflineSignDraft {

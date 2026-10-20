@@ -10,6 +10,7 @@ struct AppShellView: View {
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
+    let savePersonalSign: SavePersonalSign
     let signAnalysisFlow: SignAnalysisFlow
     let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
@@ -199,10 +200,14 @@ struct AppShellView: View {
                 CaptureDraftView(theme: theme, draft: captureDraft,
                                  analysisFlow: signAnalysisFlow,
                                  offlineTextCandidates: offlineTextCandidates,
+                                 savePersonalSign: savePersonalSign,
                                  discardDraft: { try await preparePersonalPhoto.discard($0) },
                                  onDiscarded: {
                     self.captureDraft = nil
                     navigation.back()
+                }, onSaved: { _ in
+                    self.captureDraft = nil
+                    navigation.select(.mySigns)
                 })
                 .id(captureDraft.fileName)
             } else {

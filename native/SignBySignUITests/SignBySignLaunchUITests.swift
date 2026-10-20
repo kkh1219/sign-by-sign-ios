@@ -396,7 +396,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
         app.buttons["tab.settings"].tap()
         app.buttons["settings.privacy"].tap()
-        XCTAssertTrue(app.staticTexts["Photo analysis is not available in this version. This app does not upload sign photos for analysis."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["If you agree to AI analysis, your sign photo is sent to our service and OpenAI. It is not stored on our server."].waitForExistence(timeout: 5))
         app.buttons["Close"].tap()
         app.buttons["settings.reset"].tap()
         app.alerts.buttons["Erase history"].tap()
@@ -496,6 +496,85 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["capture.analyze"].exists)
         app.buttons["capture.discard"].tap()
         XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+    }
+
+    func testManualSignSaveAppearsInMySignsAndSurvivesRelaunch() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["capture.enterManually"].tap()
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["capture.saveSign"].tap()
+        XCTAssertTrue(app.staticTexts["capture.saveError"].waitForExistence(timeout: 5))
+
+        let korean = app.textFields["capture.manualKorean"]
+        XCTAssertTrue(korean.exists)
+        korean.tap()
+        korean.typeText("출구")
+        let meaning = app.textFields["capture.manualMeaning"]
+        meaning.tap()
+        meaning.typeText("Exit")
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["capture.manualCategory"].tap()
+        app.buttons["Transport"].tap()
+        app.buttons["capture.saveSign"].tap()
+        XCTAssertTrue(app.staticTexts["mySigns.title"].waitForExistence(timeout: 10),
+                      app.debugDescription)
+        XCTAssertTrue(app.staticTexts["1 signs collected"].exists)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'"))
+            .firstMatch.exists)
+
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        app.buttons["tab.mySigns"].tap()
+        XCTAssertTrue(app.staticTexts["1 signs collected"].waitForExistence(timeout: 5))
+        app.buttons["tab.learn"].tap()
+        app.buttons["home.focus.all"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "22 signs")
+    }
+
+    func testAISuggestionCanBeEditedAndOtherLanguageRemainsAIDraft() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset", "-ui-testing-analysis-success"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+        app.scrollViews.firstMatch.swipeUp()
+        app.switches["capture.analysisConsent"].tap()
+        app.buttons["capture.analyze"].tap()
+        XCTAssertTrue(app.staticTexts["capture.analysisResult"].waitForExistence(timeout: 10))
+        app.scrollViews.firstMatch.swipeUp()
+        let meaning = app.textFields["capture.manualMeaning"]
+        XCTAssertEqual(meaning.value as? String, "Exit")
+        meaning.tap()
+        meaning.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "Way out")
+        app.buttons["capture.saveSign"].tap()
+        XCTAssertTrue(app.staticTexts["mySigns.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Way out"].exists)
+        app.buttons["tab.settings"].tap()
+        app.buttons["settings.language.ja"].tap()
+        app.buttons["tab.mySigns"].tap()
+        XCTAssertTrue(app.staticTexts["AIの下書き・利用前に確認"].waitForExistence(timeout: 5))
     }
 
     func testCancelingPhotoPickerReturnsToCaptureWithoutPreview() {

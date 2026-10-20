@@ -38,6 +38,17 @@ public actor FilePersonalPhotoStore: PersonalPhotoStoring {
         try files.moveItem(at: source, to: destination)
     }
 
+    public func restoreDraft(named name: String) throws {
+        try validate(name)
+        let source = photoURL(named: name)
+        let destination = draftURL(named: name)
+        guard files.fileExists(atPath: source.path) else { throw PhotoStoreError.missingDraft }
+        guard !files.fileExists(atPath: destination.path) else { throw PhotoStoreError.alreadyExists }
+        try files.createDirectory(at: destination.deletingLastPathComponent(),
+                                  withIntermediateDirectories: true)
+        try files.moveItem(at: source, to: destination)
+    }
+
     public func discardDraft(named name: String) throws {
         try validate(name)
         let url = draftURL(named: name)

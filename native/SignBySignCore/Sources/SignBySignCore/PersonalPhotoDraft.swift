@@ -12,6 +12,7 @@ public protocol PhotoNormalizing: Sendable {
 public protocol PersonalPhotoStoring: Sendable {
     func stage(_ data: Data, named name: String) async throws
     func commitDraft(named name: String) async throws
+    func restoreDraft(named name: String) async throws
     func discardDraft(named name: String) async throws
     func deletePhoto(named name: String) async throws
     func draftURL(named name: String) async -> URL

@@ -66,8 +66,12 @@ struct MySignsView: View {
                             .frame(maxHeight: 390)
                         Text(card.korean).font(SignType.title)
                         let language = AppLanguage(rawValue: locale.language.languageCode?.identifier ?? "en") ?? .en
-                        if let meaning = card.meaning(for: language) {
+                        if let meaning = card.meaning(for: language), meaning.status != .missing {
                             Text(meaning.meaning).font(SignType.heading)
+                            if meaning.status == .aiDraft {
+                                Text("mySigns.aiDraft").font(SignType.caption)
+                                    .foregroundStyle(theme.reviewIcon.color)
+                            }
                             if !meaning.context.isEmpty { Text(meaning.context).font(SignType.body) }
                         } else {
                             Text("mySigns.meaningPending")
@@ -76,6 +80,10 @@ struct MySignsView: View {
                         }
                         if let place = card.place(for: language) {
                             Label(place, systemImage: "mappin.circle")
+                        }
+                        if let note = card.notes?[language], !note.isEmpty {
+                            Text("mySigns.note").font(SignType.caption)
+                            Text(note).font(SignType.body)
                         }
                     }
                     .padding(SignMetrics.horizontalInset)
@@ -114,10 +122,17 @@ struct MySignsView: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(card.korean).font(SignType.label)
                 let language = AppLanguage(rawValue: locale.language.languageCode?.identifier ?? "en") ?? .en
-                Text(card.meaning(for: language)?.meaning ?? AppLocalization.string("mySigns.meaningPending", locale: locale))
+                let meaning = card.meaning(for: language)
+                Text(meaning?.status == .missing || meaning == nil
+                     ? AppLocalization.string("mySigns.meaningPending", locale: locale)
+                     : meaning!.meaning)
                     .font(SignType.caption)
                     .foregroundStyle(theme.muted.color)
                     .lineLimit(2)
+                if meaning?.status == .aiDraft {
+                    Text("mySigns.aiDraft").font(SignType.caption)
+                        .foregroundStyle(theme.reviewIcon.color)
+                }
             }
             Spacer()
             Image(systemName: "chevron.right").font(.caption)

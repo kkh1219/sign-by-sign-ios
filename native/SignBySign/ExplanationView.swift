@@ -135,14 +135,20 @@ struct ExplanationView: View {
                     Label(place, systemImage: "mappin.circle.fill")
                         .font(SignType.caption)
                 }
-                if let meaning = value.meaning {
+                if let meaning = value.meaning, meaning.status != .missing {
                     Text(meaning.meaning)
                         .font(SignType.heading)
                         .accessibilityIdentifier("explanation.meaning")
-                    Text(meaning.context)
-                        .font(SignType.body)
-                        .foregroundStyle(theme.muted.color)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if meaning.status == .aiDraft {
+                        Text("mySigns.aiDraft").font(SignType.caption)
+                            .foregroundStyle(theme.reviewIcon.color)
+                    }
+                    if !meaning.context.isEmpty {
+                        Text(meaning.context)
+                            .font(SignType.body)
+                            .foregroundStyle(theme.muted.color)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 } else {
                     Text("explanation.missingMeaning")
                         .font(SignType.body)

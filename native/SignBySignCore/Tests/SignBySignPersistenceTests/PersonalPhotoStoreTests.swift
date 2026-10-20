@@ -56,3 +56,73 @@ private let photoName = "00000000-0000-0000-0000-000000000123.jpg"
     }
     #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("photos/\(photoName)").path))
 }
+
+@Test func savePersonalSignPersistsPhotoAndAppearsInAllAndPersonalStudyAfterRelaunch() async throws {
+    let root = try photoRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let photos = FilePersonalPhotoStore(rootURL: root)
+    let learningURL = root.appendingPathComponent("learning.json")
+    let repository = FileLearningRepository(store: FileSnapshotDataStore(url: learningURL))
+    try await photos.stage(Data([1, 2, 3]), named: photoName)
+    let sut = SavePersonalSign(learning: repository, catalog: EmptyPersonalCatalog(),
+                               photos: photos, idGenerator: FixedPersonalID(), clock: FixedPersonalClock())
+    let card = try await sut.execute(
+        draft: PersonalPhotoDraft(fileName: photoName, previewData: Data([1, 2, 3])),
+        input: OfflineSignDraft(korean: "출구", meaning: "Exit", category: .transport,
+                                place: "Seoul", note: "By the gate"),
+        language: .en, analysis: nil
+    )
+    let reopened = FileLearningRepository(store: FileSnapshotDataStore(url: learningURL))
+    #expect(try await reopened.load().personalCards == [card])
+    #expect(try Data(contentsOf: await photos.photoURL(named: photoName)) == Data([1, 2, 3]))
+    let all = try await PrepareStudySession(catalog: EmptyPersonalCatalog(), learning: reopened,
+                                            preferences: FixedPersonalPreferences(focus: .allSigns))
+        .execute(mode: .general)
+    let personal = try await PrepareStudySession(catalog: EmptyPersonalCatalog(), learning: reopened,
+                                                 preferences: FixedPersonalPreferences(focus: .allSigns))
+        .execute(mode: .personal)
+    #expect(all.cardIDs == [card.id])
+    #expect(personal.cardIDs == [card.id])
+}
+
+@Test func failedMetadataWriteMovesCommittedPhotoBackToDraftForRetry() async throws {
+    let root = try photoRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let photos = FilePersonalPhotoStore(rootURL: root)
+    try await photos.stage(Data([4, 5]), named: photoName)
+    let repository = FileLearningRepository(store: FailingPersonalSnapshotStore())
+    let sut = SavePersonalSign(learning: repository, catalog: EmptyPersonalCatalog(),
+                               photos: photos, idGenerator: FixedPersonalID(), clock: FixedPersonalClock())
+    await #expect(throws: PersonalSignSaveError.metadataFailed) {
+        _ = try await sut.execute(
+            draft: PersonalPhotoDraft(fileName: photoName, previewData: Data([4, 5])),
+            input: OfflineSignDraft(korean: "출구", meaning: "Exit", category: .transport),
+            language: .en, analysis: nil
+        )
+    }
+    #expect(try Data(contentsOf: await photos.draftURL(named: photoName)) == Data([4, 5]))
+    #expect(!FileManager.default.fileExists(atPath: await photos.photoURL(named: photoName).path))
+}
+
+private struct EmptyPersonalCatalog: CatalogRepository {
+    func loadBundledCards() async throws -> [SignCard] { [] }
+}
+
+private struct FixedPersonalID: IDGenerator {
+    func newID() -> UUID { UUID(uuidString: "00000000-0000-0000-0000-000000000456")! }
+}
+
+private struct FixedPersonalClock: Clock {
+    func now() -> Date { Date(timeIntervalSince1970: 100) }
+}
+
+private struct FixedPersonalPreferences: PreferencesRepository {
+    let focus: TravelFocus
+    func load() -> AppPreferences { AppPreferences(selectedFocus: focus) }
+    func replace(with preferences: AppPreferences) {}
+}
+
+private struct FailingPersonalSnapshotStore: SnapshotDataStore {
+    func read() -> Data? { nil }
+    func writeAtomically(_ data: Data) throws { throw PersistenceError.storageUnavailable }
+}

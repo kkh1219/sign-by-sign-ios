@@ -86,6 +86,7 @@ private actor MemoryPhotoStorage: PersonalPhotoStoring {
     private var files: [String: Data] = [:]
     func stage(_ data: Data, named name: String) throws { files[name] = data }
     func commitDraft(named name: String) throws {}
+    func restoreDraft(named name: String) throws {}
     func discardDraft(named name: String) throws { files.removeValue(forKey: name) }
     func deletePhoto(named name: String) throws { files.removeValue(forKey: name) }
     func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }

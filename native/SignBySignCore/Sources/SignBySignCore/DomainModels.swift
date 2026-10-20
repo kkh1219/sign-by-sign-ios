@@ -64,13 +64,16 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
     public let audio: AudioReference
     public var meanings: [AppLanguage: LocalizedMeaning]
     public var places: [AppLanguage: String]?
+    public var notes: [AppLanguage: String]?
+    public let createdAt: Date?
     public let source: CardSource
     public let ordinal: Int?
 
     public init(
         id: CardID, korean: String, category: SignCategory, photo: PhotoReference,
         audio: AudioReference, meanings: [AppLanguage: LocalizedMeaning],
-        source: CardSource, ordinal: Int?, places: [AppLanguage: String]? = nil
+        source: CardSource, ordinal: Int?, places: [AppLanguage: String]? = nil,
+        notes: [AppLanguage: String]? = nil, createdAt: Date? = nil
     ) {
         self.id = id
         self.korean = korean
@@ -79,6 +82,8 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
         self.audio = audio
         self.meanings = meanings
         self.places = places
+        self.notes = notes
+        self.createdAt = createdAt
         self.source = source
         self.ordinal = ordinal
     }

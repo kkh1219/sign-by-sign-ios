@@ -27,6 +27,7 @@ struct AppCompositionRoot {
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
+    let savePersonalSign: SavePersonalSign
     let signAnalysisFlow: SignAnalysisFlow
     let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
@@ -81,10 +82,23 @@ struct AppCompositionRoot {
         preparePersonalPhoto = PreparePersonalPhoto(normalizer: UIImagePhotoNormalizer(),
                                                     storage: personalPhotoStorage,
                                                     idGenerator: idGenerator)
+        savePersonalSign = SavePersonalSign(learning: learning, catalog: catalog,
+                                            photos: personalPhotoStorage,
+                                            idGenerator: idGenerator, clock: clock)
         let endpointValue = Bundle.main.object(forInfoDictionaryKey: "SIGN_ANALYSIS_BASE_URL") as? String
         let endpoint = endpointValue.flatMap(URL.init(string:))
-        let analyzer: any SignAnalyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
+        let analyzer: any SignAnalyzer
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-ui-testing-analysis-success") {
+            analyzer = CannedSignAnalyzer()
+        } else {
+            analyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
+                ?? UnavailableSignAnalyzer()
+        }
+        #else
+        analyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
             ?? UnavailableSignAnalyzer()
+        #endif
         signAnalysisFlow = SignAnalysisFlow(analyzer: analyzer, idGenerator: idGenerator)
         offlineTextCandidates = LoadOfflineTextCandidates(recognizer: VisionKoreanTextRecognizer())
         mediaLocator = StudyMediaLocator(
@@ -162,6 +176,19 @@ private struct UnavailableSignAnalyzer: SignAnalyzer {
     }
 }
 
+#if DEBUG
+private struct CannedSignAnalyzer: SignAnalyzer {
+    func analyze(_ request: SignAnalysisRequest) async throws -> SignAnalysisResult {
+        SignAnalysisResult(
+            requestID: request.requestID, found: true, korean: "출구", category: .transport,
+            alternatives: ["입구"], uncertain: true, uncertaintyReason: "Small text",
+            localized: [.en: SignAnalysisMeaning(meaning: "Exit", context: "Leave here."),
+                        .ja: SignAnalysisMeaning(meaning: "出口", context: "ここから出られます。")]
+        )
+    }
+}
+#endif
+
 private struct UnavailableLearningRepository: LearningRepository {
     func load() async throws -> LearningSnapshot { throw PersistenceError.storageUnavailable }
     func replace(with snapshot: LearningSnapshot) async throws { throw PersistenceError.storageUnavailable }
@@ -176,6 +203,7 @@ private struct UnavailableOnboardingStatus: OnboardingStatusReading {
 private actor UnavailablePersonalPhotoStore: PersonalPhotoStoring {
     func stage(_ data: Data, named name: String) throws { throw PersistenceError.storageUnavailable }
     func commitDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
+    func restoreDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
     func discardDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
     func deletePhoto(named name: String) throws { throw PersistenceError.storageUnavailable }
     func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/dev/null") }
