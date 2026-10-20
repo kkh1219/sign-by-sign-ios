@@ -5,6 +5,10 @@ import SignBySignDesignSystem
 struct AppShellView: View {
     let theme: SignTheme
     let homeHeroPhotoURL: URL?
+    let loadAppSettings: LoadAppSettings
+    let changeAppSettings: ChangeAppSettings
+    let resetLearningHistory: ResetLearningHistory
+    let onSettingsChanged: (AppPreferences) -> Void
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
@@ -60,6 +64,7 @@ struct AppShellView: View {
             if navigation.selectedTab == .learn {
                 HomeView(theme: theme, heroPhotoURL: homeHeroPhotoURL,
                          loadOverview: loadHomeOverview, selectScope: selectHomeScope,
+                         changeSettings: changeAppSettings, onSettingsChanged: onSettingsChanged,
                          onPractice: { openSetup(.general) },
                          onReview: { navigation.select(.review) },
                          onResume: { session in
@@ -74,6 +79,16 @@ struct AppShellView: View {
                     navigation.push(.explanation)
                 }, onPractice: { openSetup(.review) },
                            onLearn: { navigation.select(.learn) })
+            } else if navigation.selectedTab == .settings {
+                SettingsView(theme: theme, loadSettings: loadAppSettings,
+                             changeSettings: changeAppSettings, resetHistory: resetLearningHistory,
+                             onSettingsChanged: onSettingsChanged,
+                             onHistoryReset: {
+                    activeSession = nil
+                    preparedSession = nil
+                    detailCardID = nil
+                    zoomCard = nil
+                })
             } else {
                 VStack(alignment: .leading, spacing: 12) {
                 Text(title(for: navigation.currentScreen))

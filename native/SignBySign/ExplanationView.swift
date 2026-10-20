@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct ExplanationView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let mode: ExplanationMode
     let load: LoadExplanation
@@ -71,7 +72,7 @@ struct ExplanationView: View {
         }
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 12)
-        .task(id: mode) { await reload() }
+        .task(id: "\(mode)-\(locale.identifier)") { await reload() }
         .confirmationDialog("explanation.changeChoice", isPresented: $showsChoice) {
             Button("explanation.choiceUnknown") { changeChoice(.unknown) }
             Button("explanation.choiceKnown") { changeChoice(.known) }

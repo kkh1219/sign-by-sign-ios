@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct SessionSetupView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let setup: PreparedStudySession
     let startSession: StartStudySession
@@ -120,7 +121,7 @@ struct SessionSetupView: View {
     }
 
     private func countText(_ count: Int, key: String) -> String {
-        String(format: NSLocalizedString(key, comment: ""), locale: .current, Int64(count))
+        AppLocalization.count(count, key: key, locale: locale)
     }
 
     private func start(replaceExisting: Bool) {

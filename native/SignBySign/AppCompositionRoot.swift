@@ -19,6 +19,9 @@ struct AppCompositionRoot {
     let explanationActions: ExplanationActions
     let loadCompletionOverview: LoadCompletionOverview
     let loadReviewOverview: LoadReviewOverview
+    let loadAppSettings: LoadAppSettings
+    let changeAppSettings: ChangeAppSettings
+    let resetLearningHistory: ResetLearningHistory
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
@@ -51,6 +54,9 @@ struct AppCompositionRoot {
         loadCompletionOverview = LoadCompletionOverview(catalog: catalog, learning: learning)
         loadReviewOverview = LoadReviewOverview(catalog: catalog, learning: learning,
                                                preferences: preferences)
+        loadAppSettings = LoadAppSettings(preferences: preferences)
+        changeAppSettings = ChangeAppSettings(preferences: preferences)
+        resetLearningHistory = ResetLearningHistory(learning: learning)
         let bundled = (catalog as? BundledCatalogRepository) ?? .bundled()
         let support = FileManager.default.urls(for: .applicationSupportDirectory,
                                                 in: .userDomainMask).first

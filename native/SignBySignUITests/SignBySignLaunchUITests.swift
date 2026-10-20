@@ -344,6 +344,71 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["I don't know"].exists)
     }
 
+    func testThemeAndLanguageChangeKeepActiveSession() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        XCTAssertTrue(app.buttons["home.themeToggle"].waitForExistence(timeout: 5))
+        app.buttons["home.themeToggle"].tap()
+        XCTAssertEqual(app.buttons["home.themeToggle"].label, "Day")
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        app.buttons["shell.dismiss"].tap()
+        app.buttons["tab.settings"].tap()
+        XCTAssertTrue(app.buttons["settings.theme.night"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings.theme.night"].isSelected)
+        app.buttons["settings.language.ja"].tap()
+        XCTAssertTrue(app.staticTexts["設定"].waitForExistence(timeout: 5))
+        app.buttons["tab.learn"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
+        app.buttons["home.resume"].tap()
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "8枚中1枚目")
+        app.buttons["shell.dismiss"].tap()
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["home.themeToggle"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["home.themeToggle"].label, "昼モード")
+        XCTAssertTrue(app.buttons["home.resume"].exists)
+    }
+
+    func testResetConfirmationKeepsSettingsAndPrivacyHasClose() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.advance"].waitForExistence(timeout: 5))
+        app.buttons["shell.dismiss"].tap()
+        app.buttons["tab.settings"].tap()
+        XCTAssertTrue(app.buttons["settings.reset"].waitForExistence(timeout: 5))
+        app.switches["settings.autoPlay"].tap()
+        app.buttons["settings.reset"].tap()
+        XCTAssertTrue(app.alerts["Erase learning history?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Cancel"].tap()
+        app.buttons["tab.review"].tap()
+        XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
+        app.buttons["tab.settings"].tap()
+        app.buttons["settings.privacy"].tap()
+        XCTAssertTrue(app.staticTexts["Photo analysis is not available in this version. This app does not upload sign photos for analysis."].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+        app.buttons["settings.reset"].tap()
+        app.alerts.buttons["Erase history"].tap()
+        XCTAssertTrue(app.staticTexts["settings.resetDone"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.switches["settings.autoPlay"].value as? String, "1")
+        app.buttons["tab.review"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing to review yet"].waitForExistence(timeout: 5))
+        app.buttons["tab.learn"].tap()
+        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/21")
+        XCTAssertFalse(app.buttons["home.resume"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]

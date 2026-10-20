@@ -125,7 +125,24 @@
     "zoom.photo" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Enlarged Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"拡大した韓国語の看板写真"}}}},
     "zoom.in" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom in"}},"ja":{"stringUnit":{"state":"translated","value":"拡大"}}}},
     "zoom.out" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom out"}},"ja":{"stringUnit":{"state":"translated","value":"縮小"}}}},
-    "zoom.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset zoom"}},"ja":{"stringUnit":{"state":"translated","value":"倍率を戻す"}}}}
+    "zoom.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset zoom"}},"ja":{"stringUnit":{"state":"translated","value":"倍率を戻す"}}}},
+    "home.day" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Day"}},"ja":{"stringUnit":{"state":"translated","value":"昼モード"}}}},
+    "home.night" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Night"}},"ja":{"stringUnit":{"state":"translated","value":"夜モード"}}}},
+    "settings.day" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Day"}},"ja":{"stringUnit":{"state":"translated","value":"昼モード"}}}},
+    "settings.night" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Night"}},"ja":{"stringUnit":{"state":"translated","value":"夜モード"}}}},
+    "settings.onDevice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your learning progress and saved signs are stored on this iPhone."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録と保存した看板は、このiPhoneに保存されます。"}}}},
+    "settings.privacy" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Privacy"}},"ja":{"stringUnit":{"state":"translated","value":"プライバシー"}}}},
+    "settings.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset learning history"}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去"}}}},
+    "settings.version" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Version"}},"ja":{"stringUnit":{"state":"translated","value":"バージョン"}}}},
+    "settings.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load settings. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"設定を読み込めませんでした。もう一度お試しください。"}}}},
+    "settings.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save that setting. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"設定を保存できませんでした。もう一度お試しください。"}}}},
+    "settings.resetError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't erase learning history. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去できませんでした。もう一度お試しください。"}}}},
+    "settings.resetDone" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learning history erased. Your saved signs are still here."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去しました。保存した看板は残っています。"}}}},
+    "settings.resetConfirmTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase learning history?"}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去しますか？"}}}},
+    "settings.resetConfirm" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase history"}},"ja":{"stringUnit":{"state":"translated","value":"記録を消去"}}}},
+    "settings.resetConfirmBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your answers, review list, current session and results will be erased. Saved signs and app settings will stay."}},"ja":{"stringUnit":{"state":"translated","value":"解答・復習リスト・学習途中の内容・結果を消去します。保存した看板とアプリ設定は残ります。"}}}},
+    "settings.privacyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learning progress and saved signs are stored on this iPhone. You can erase your learning history in Settings."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録と保存した看板は、このiPhoneに保存されます。学習記録は設定から消去できます。"}}}},
+    "settings.privacyAnalysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis is not available in this version. This app does not upload sign photos for analysis."}},"ja":{"stringUnit":{"state":"translated","value":"このバージョンでは写真のAI解析は利用できません。看板の写真を解析のために送信することはありません。"}}}}
   },
   "version" : "1.0"
 }

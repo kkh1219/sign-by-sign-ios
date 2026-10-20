@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct SummaryView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let loadOverview: LoadCompletionOverview
     let onHome: () -> Void
@@ -41,8 +42,8 @@ struct SummaryView: View {
                         Text("shell.summary")
                             .font(SignType.title)
                             .accessibilityIdentifier("summary.title")
-                        Text(String(format: NSLocalizedString("summary.completedCount", comment: ""),
-                                    locale: .current, Int64(overview.summary.completed)))
+                        Text(AppLocalization.count(overview.summary.completed,
+                                                   key: "summary.completedCount", locale: locale))
                             .font(SignType.body)
                             .foregroundStyle(theme.muted.color)
                         HStack(spacing: 10) {

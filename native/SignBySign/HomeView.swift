@@ -3,10 +3,13 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct HomeView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let heroPhotoURL: URL?
     let loadOverview: LoadHomeOverview
     let selectScope: SelectHomeScope
+    let changeSettings: ChangeAppSettings
+    let onSettingsChanged: (AppPreferences) -> Void
     let onPractice: () -> Void
     let onReview: () -> Void
     let onResume: (StudySession) -> Void
@@ -91,7 +94,7 @@ struct HomeView: View {
                 .background(theme.background.color)
             }
         }
-        .task(id: reloadVersion) { await reload() }
+        .task(id: "\(reloadVersion)-\(locale.identifier)") { await reload() }
     }
 
     private var brand: some View {
@@ -105,6 +108,17 @@ struct HomeView: View {
                             in: RoundedRectangle(cornerRadius: 10))
             Text("brand.title").font(SignType.label).accessibilityIdentifier("brand.title")
             Spacer()
+            Button(action: toggleAppearance) {
+                Label(theme.appearance == .dark ? "home.day" : "home.night",
+                      systemImage: theme.appearance == .dark ? "sun.max" : "moon.stars")
+                    .font(SignType.caption)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 44)
+                    .background(theme.secondaryFill.color, in: Capsule())
+            }
+            .buttonStyle(SignPressStyle())
+            .disabled(isSaving)
+            .accessibilityIdentifier("home.themeToggle")
         }
     }
 
@@ -279,6 +293,19 @@ struct HomeView: View {
         }
     }
 
+    private func toggleAppearance() {
+        guard !isSaving else { return }
+        isSaving = true
+        errorKey = nil
+        Task { @MainActor in
+            defer { isSaving = false }
+            do {
+                let next: Appearance = theme.appearance == .dark ? .light : .dark
+                onSettingsChanged(try await changeSettings.setAppearance(next))
+            } catch { errorKey = "home.error.save" }
+        }
+    }
+
     private func reload() async {
         do {
             overview = try await loadOverview.execute()
@@ -290,12 +317,12 @@ struct HomeView: View {
     }
 
     private func signCount(_ count: Int) -> String {
-        String(format: NSLocalizedString(count == 1 ? "home.signCount.one" : "home.signsCount", comment: ""),
-               locale: .current, Int64(count))
+        AppLocalization.count(count, key: count == 1 ? "home.signCount.one" : "home.signsCount",
+                              locale: locale)
     }
 
     private func reviewCount(_ count: Int) -> String {
-        String(format: NSLocalizedString("home.reviewCount", comment: ""), locale: .current, Int64(count))
+        AppLocalization.count(count, key: "home.reviewCount", locale: locale)
     }
 
     private func focusTitle(_ focus: TravelFocus) -> LocalizedStringKey {

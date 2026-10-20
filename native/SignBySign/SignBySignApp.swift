@@ -26,7 +26,9 @@ struct SignBySignApp: App {
                 DesignSystemPreview()
             } else {
                 LaunchView(loadInitialDestination: composition.loadInitialDestination,
-                           loadAppearance: composition.loadAppearance,
+                           loadAppSettings: composition.loadAppSettings,
+                           changeAppSettings: composition.changeAppSettings,
+                           resetLearningHistory: composition.resetLearningHistory,
                            completeOnboarding: composition.completeOnboarding,
                            onboardingPhotoURL: composition.onboardingPhotoURL,
                            homeHeroPhotoURL: composition.homeHeroPhotoURL,
@@ -49,7 +51,9 @@ struct SignBySignApp: App {
 
 private struct LaunchView: View {
     let loadInitialDestination: LoadInitialDestination
-    let loadAppearance: LoadAppearance
+    let loadAppSettings: LoadAppSettings
+    let changeAppSettings: ChangeAppSettings
+    let resetLearningHistory: ResetLearningHistory
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
     let homeHeroPhotoURL: URL?
@@ -70,6 +74,7 @@ private struct LaunchView: View {
     @State private var failureKey: String?
     @State private var loadAttempt = 0
     @State private var appearance: Appearance = .light
+    @State private var language: AppLanguage = .en
     @State private var isStarting = false
 
     private var theme: SignTheme { SignTheme(appearance: appearance) }
@@ -87,6 +92,13 @@ private struct LaunchView: View {
                     }
                 case .home:
                     AppShellView(theme: theme, homeHeroPhotoURL: homeHeroPhotoURL,
+                                 loadAppSettings: loadAppSettings,
+                                 changeAppSettings: changeAppSettings,
+                                 resetLearningHistory: resetLearningHistory,
+                                 onSettingsChanged: { updated in
+                                     appearance = updated.appearance
+                                     language = updated.language
+                                 },
                                  loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope,
                                  prepareStudySession: prepareStudySession, startStudySession: startStudySession,
                                  loadStudyDeck: loadStudyDeck, mediaLocator: mediaLocator,
@@ -105,14 +117,16 @@ private struct LaunchView: View {
             }
         }
         .preferredColorScheme(appearance == .dark ? .dark : .light)
+        .environment(\.locale, Locale(identifier: language.rawValue))
         .task(id: loadAttempt) {
             destination = nil
             failureKey = nil
             onboardingErrorKey = nil
             do {
                 let loadedDestination = try await loadInitialDestination.execute()
-                let loadedAppearance = try await loadAppearance.execute()
-                appearance = loadedAppearance
+                let settings = try await loadAppSettings.execute()
+                appearance = settings.appearance
+                language = settings.language
                 destination = loadedDestination
             } catch PersistenceError.corruptSnapshot {
                 failureKey = "launch.error.corruptSnapshot"

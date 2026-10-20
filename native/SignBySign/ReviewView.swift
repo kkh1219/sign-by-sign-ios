@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct ReviewView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let loadOverview: LoadReviewOverview
     let photoURL: (PhotoReference) -> URL?
@@ -37,8 +38,8 @@ struct ReviewView: View {
                     .padding(.horizontal, SignMetrics.horizontalInset)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    Text(String(format: NSLocalizedString("review.savedCount", comment: ""),
-                                locale: .current, Int64(overview.items.count)))
+                    Text(AppLocalization.count(overview.items.count, key: "review.savedCount",
+                                               locale: locale))
                         .font(SignType.body)
                         .foregroundStyle(theme.muted.color)
                         .padding(.horizontal, SignMetrics.horizontalInset)
@@ -67,7 +68,7 @@ struct ReviewView: View {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .task(id: reloadID) { await reload() }
+        .task(id: "\(reloadID)-\(locale.identifier)") { await reload() }
     }
 
     private func row(_ item: ReviewItem) -> some View {
@@ -84,7 +85,7 @@ struct ReviewView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(item.card.korean).font(SignType.label)
-                    Text(item.meaning?.meaning ?? String(localized: "review.missingMeaning"))
+                    Text(item.meaning?.meaning ?? AppLocalization.string("review.missingMeaning", locale: locale))
                         .font(SignType.caption)
                         .foregroundStyle(theme.muted.color)
                         .lineLimit(2)

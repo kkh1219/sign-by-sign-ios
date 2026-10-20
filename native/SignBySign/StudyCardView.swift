@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct StudyCardView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let session: StudySession
     let loadDeck: LoadStudyDeck
@@ -59,7 +60,7 @@ struct StudyCardView: View {
         }
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 12)
-        .task(id: "\(session.id)-\(session.index)") { await reload() }
+        .task(id: "\(session.id)-\(session.index)-\(locale.identifier)") { await reload() }
     }
 
     private var header: some View {
@@ -75,8 +76,8 @@ struct StudyCardView: View {
                 .accessibilityIdentifier("shell.dismiss")
                 .disabled(isAnswering)
                 Spacer()
-                Text(String(format: NSLocalizedString("study.signPosition", comment: ""),
-                            locale: .current, Int64(session.index + 1), Int64(session.cardIDs.count)))
+                Text(AppLocalization.position(session.index + 1, total: session.cardIDs.count,
+                                              key: "study.signPosition", locale: locale))
                     .font(SignType.label)
                     .accessibilityIdentifier("session.currentProgress")
                 Spacer()
