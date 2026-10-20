@@ -24,37 +24,91 @@ struct StudyMediaLocator {
 
 enum StudyAudioError: Error { case unavailable }
 
-final class NativePronunciationPlayer: NSObject, PronunciationPlaying {
+final class NativePronunciationPlayer: NSObject, PronunciationPlaying,
+                                       AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
     private let audioURL: (String) -> URL?
     private var player: AVAudioPlayer?
     private let synthesizer = AVSpeechSynthesizer()
+    private var currentSpeech: AVSpeechUtterance?
 
     init(audioURL: @escaping (String) -> URL?) {
         self.audioURL = audioURL
+        super.init()
+        synthesizer.delegate = self
     }
 
     func play(_ card: SignCard) throws {
-        player?.stop()
-        synthesizer.stopSpeaking(at: .immediate)
+        stopCurrent()
         switch card.audio {
         case .bundled(let path):
             guard let url = audioURL(path) else { throw StudyAudioError.unavailable }
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
-                                                            options: [.duckOthers])
-            try AVAudioSession.sharedInstance().setActive(true)
-            let next = try AVAudioPlayer(contentsOf: url)
-            guard next.play() else { throw StudyAudioError.unavailable }
-            player = next
+            do {
+                try activateAudioSession()
+                let next = try AVAudioPlayer(contentsOf: url)
+                next.delegate = self
+                guard next.play() else { throw StudyAudioError.unavailable }
+                player = next
+            } catch {
+                deactivateAudioSession()
+                throw error
+            }
         case .synthesizedKorean:
             guard let voice = AVSpeechSynthesisVoice(language: "ko-KR") else {
                 throw StudyAudioError.unavailable
             }
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
-                                                            options: [.duckOthers])
-            try AVAudioSession.sharedInstance().setActive(true)
+            do { try activateAudioSession() }
+            catch {
+                deactivateAudioSession()
+                throw error
+            }
             let utterance = AVSpeechUtterance(string: card.korean)
             utterance.voice = voice
+            currentSpeech = utterance
             synthesizer.speak(utterance)
         }
+    }
+
+    private func activateAudioSession() throws {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try session.setActive(true)
+    }
+
+    private func deactivateAudioSession() {
+        try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+    }
+
+    private func stopCurrent() {
+        player?.stop()
+        player = nil
+        currentSpeech = nil
+        synthesizer.stopSpeaking(at: .immediate)
+        deactivateAudioSession()
+    }
+
+    func audioPlayerDidFinishPlaying(_ finished: AVAudioPlayer, successfully flag: Bool) {
+        guard player === finished else { return }
+        player = nil
+        deactivateAudioSession()
+    }
+
+    func audioPlayerDecodeErrorDidOccur(_ failed: AVAudioPlayer, error: Error?) {
+        guard player === failed else { return }
+        player = nil
+        deactivateAudioSession()
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer,
+                           didFinish utterance: AVSpeechUtterance) {
+        guard currentSpeech === utterance else { return }
+        currentSpeech = nil
+        deactivateAudioSession()
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer,
+                           didCancel utterance: AVSpeechUtterance) {
+        guard currentSpeech === utterance else { return }
+        currentSpeech = nil
+        deactivateAudioSession()
     }
 }

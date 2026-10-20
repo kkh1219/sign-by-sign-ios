@@ -304,6 +304,27 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertFalse(app.buttons["study.action.known"].exists)
     }
 
+    func testNoSmokingUsesKoreanDeviceSpeechWithoutChangingCard() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        let position = app.staticTexts["session.currentProgress"]
+        for number in 2...6 {
+            app.buttons["study.action.known"].tap()
+            let next = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Sign \(number) of 8"), object: position
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [next], timeout: 5), .completed)
+        }
+        app.buttons["study.action.listen"].tap()
+        XCTAssertEqual(position.label, "Sign 6 of 8")
+        XCTAssertTrue(app.buttons["study.action.review"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
