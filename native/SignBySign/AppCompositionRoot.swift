@@ -24,6 +24,9 @@ struct AppCompositionRoot {
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
+    let preparePersonalPhoto: PreparePersonalPhoto
+    let personalPhotoStorage: any PersonalPhotoStoring
+    let loadPersonalSigns: LoadPersonalSigns
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
@@ -60,9 +63,20 @@ struct AppCompositionRoot {
         changeAppSettings = ChangeAppSettings(preferences: preferences)
         resetLearningHistory = ResetLearningHistory(learning: learning)
         beginCameraCapture = BeginCameraCapture(access: SystemCameraAccess())
+        loadPersonalSigns = LoadPersonalSigns(learning: learning)
         let bundled = (catalog as? BundledCatalogRepository) ?? .bundled()
         let support = FileManager.default.urls(for: .applicationSupportDirectory,
                                                 in: .userDomainMask).first
+        if let support {
+            personalPhotoStorage = FilePersonalPhotoStore(
+                rootURL: support.appendingPathComponent("SignBySign", isDirectory: true)
+            )
+        } else {
+            personalPhotoStorage = UnavailablePersonalPhotoStore()
+        }
+        preparePersonalPhoto = PreparePersonalPhoto(normalizer: UIImagePhotoNormalizer(),
+                                                    storage: personalPhotoStorage,
+                                                    idGenerator: idGenerator)
         mediaLocator = StudyMediaLocator(
             catalog: bundled,
             personalPhotosURL: support?.appendingPathComponent("SignBySign/photos", isDirectory: true)
@@ -141,4 +155,14 @@ private struct UnavailableOnboardingStatus: OnboardingStatusReading {
     func hasCompletedOnboarding() async throws -> Bool {
         throw PersistenceError.storageUnavailable
     }
+}
+
+private actor UnavailablePersonalPhotoStore: PersonalPhotoStoring {
+    func stage(_ data: Data, named name: String) throws { throw PersistenceError.storageUnavailable }
+    func commitDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
+    func discardDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
+    func deletePhoto(named name: String) throws { throw PersistenceError.storageUnavailable }
+    func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/dev/null") }
+    func photoURL(named name: String) -> URL { URL(fileURLWithPath: "/dev/null") }
+    func cleanupAbandonedDrafts() throws { throw PersistenceError.storageUnavailable }
 }

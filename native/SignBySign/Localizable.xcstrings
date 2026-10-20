@@ -161,7 +161,18 @@
     "capture.previewBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Make sure the Korean sign is easy to read."}},"ja":{"stringUnit":{"state":"translated","value":"看板の文字が読めるか確認しましょう。"}}}},
     "capture.previewPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Selected Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"選んだ韓国語の看板写真"}}}},
     "capture.previewNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis and saving will be available soon."}},"ja":{"stringUnit":{"state":"translated","value":"写真の読み取りと保存は、今後のアップデートで利用できます。"}}}},
-    "capture.discard" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Discard photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を破棄"}}}}
+    "capture.discard" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Discard photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を破棄"}}}},
+    "capture.draftHeader" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"New sign card"}},"ja":{"stringUnit":{"state":"translated","value":"新しい看板カード"}}}},
+    "capture.discardError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't remove this photo. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"写真を削除できませんでした。もう一度お試しください。"}}}},
+    "mySigns.eyebrow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your own discoveries"}},"ja":{"stringUnit":{"state":"translated","value":"自分で見つけた看板"}}}},
+    "mySigns.count" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs collected"}},"ja":{"stringUnit":{"state":"translated","value":"集めた看板 %lld 枚"}}}},
+    "mySigns.emptyTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your collection starts outside."}},"ja":{"stringUnit":{"state":"translated","value":"最初の看板を探しに行こう。"}}}},
+    "mySigns.emptyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"A sign you capture will appear here when you save it."}},"ja":{"stringUnit":{"state":"translated","value":"見つけた看板を撮って保存すると、ここに並びます。"}}}},
+    "mySigns.capture" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Capture a sign"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮る"}}}},
+    "mySigns.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your signs. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板を読み込めませんでした。もう一度お試しください。"}}}},
+    "mySigns.meaningPending" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning not confirmed yet"}},"ja":{"stringUnit":{"state":"translated","value":"意味はまだ確認されていません"}}}},
+    "mySigns.detailTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your sign"}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板"}}}},
+    "mySigns.photo" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板の写真"}}}}
   },
   "version" : "1.0"
 }

@@ -8,11 +8,13 @@ struct CaptureView: View {
     @Environment(\.openURL) private var openURL
     let theme: SignTheme
     let beginCameraCapture: BeginCameraCapture
+    let preparePhoto: PreparePersonalPhoto
+    let onDraftPrepared: (PersonalPhotoDraft) -> Void
 
-    @State private var flow = CapturePhotoFlow()
     @State private var selectedItem: PhotosPickerItem?
     @State private var isImporting = false
     @State private var isOpeningCamera = false
+    @State private var isPreparing = false
     @State private var cameraPresented = false
     @State private var cameraRequestID = 0
     @State private var importID = UUID()
@@ -22,11 +24,7 @@ struct CaptureView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                if let preview = flow.preview, let image = UIImage(data: preview.data) {
-                    previewContent(image)
-                } else {
-                    introContent
-                }
+                introContent
             }
             .padding(.horizontal, SignMetrics.horizontalInset)
             .padding(.top, 24)
@@ -54,7 +52,7 @@ struct CaptureView: View {
         .fullScreenCover(isPresented: $cameraPresented) {
             SystemCameraPicker(onPhoto: { data in
                 cameraPresented = false
-                accept(data, source: .camera)
+                prepare(data)
             }, onFailure: {
                 cameraPresented = false
                 errorKey = "capture.photoError"
@@ -69,9 +67,9 @@ struct CaptureView: View {
             selectedItem = nil
             isOpeningCamera = false
             isImporting = false
+            isPreparing = false
             cameraDenied = false
             errorKey = nil
-            flow.discard()
         }
     }
 
@@ -110,7 +108,7 @@ struct CaptureView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(theme.secondaryFill.color, in: RoundedRectangle(cornerRadius: 18))
 
-            if isOpeningCamera || isImporting {
+            if isOpeningCamera || isImporting || isPreparing {
                 ProgressView().frame(maxWidth: .infinity)
                     .accessibilityIdentifier("capture.loading")
             }
@@ -123,7 +121,7 @@ struct CaptureView: View {
                 .accessibilityIdentifier("capture.openSettings")
             }
             SignPrimaryButton("capture.takePhoto", theme: theme) { startCamera() }
-                .disabled(isOpeningCamera || isImporting)
+                .disabled(isOpeningCamera || isImporting || isPreparing)
                 .accessibilityIdentifier("capture.takePhoto")
             PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
                 Text("capture.choosePhoto")
@@ -134,32 +132,8 @@ struct CaptureView: View {
                     .overlay(Capsule().strokeBorder(theme.secondaryBorder.color))
             }
             .buttonStyle(SignPressStyle())
-            .disabled(isOpeningCamera || isImporting)
+            .disabled(isOpeningCamera || isImporting || isPreparing)
             .accessibilityIdentifier("capture.choosePhoto")
-        }
-    }
-
-    private func previewContent(_ image: UIImage) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("capture.previewTitle")
-                .font(SignType.title)
-                .accessibilityIdentifier("capture.previewTitle")
-            Text("capture.previewBody")
-                .font(SignType.body)
-                .foregroundStyle(theme.muted.color)
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .frame(maxWidth: .infinity)
-                .frame(maxHeight: 460)
-                .clipShape(RoundedRectangle(cornerRadius: 24))
-                .accessibilityLabel(Text("capture.previewPhoto"))
-                .accessibilityIdentifier("capture.previewPhoto")
-            Text("capture.previewNote")
-                .font(SignType.caption)
-                .foregroundStyle(theme.muted.color)
-            SignSecondaryButton("capture.discard", theme: theme) { discard() }
-                .accessibilityIdentifier("capture.discard")
         }
     }
 
@@ -182,7 +156,7 @@ struct CaptureView: View {
     }
 
     private func startCamera() {
-        guard !isOpeningCamera else { return }
+        guard !isOpeningCamera && !isPreparing else { return }
         errorKey = nil
         cameraDenied = false
         isOpeningCamera = true
@@ -204,30 +178,33 @@ struct CaptureView: View {
                     }
                     return
                 }
-                accept(data, source: .library)
+                selectedItem = nil
+                isImporting = false
+                prepare(data)
             } catch {
                 if importID == requestID { errorKey = "capture.photoError" }
             }
-            if importID == requestID {
-                selectedItem = nil
-                isImporting = false
+            if importID == requestID { selectedItem = nil; isImporting = false }
+        }
+    }
+
+    private func prepare(_ data: Data) {
+        let requestID = UUID()
+        importID = requestID
+        isPreparing = true
+        Task { @MainActor in
+            do {
+                let draft = try await preparePhoto.execute(data)
+                guard importID == requestID else {
+                    // The user left Capture while the file was being prepared.
+                    try? await preparePhoto.discard(draft)
+                    return
+                }
+                onDraftPrepared(draft)
+            } catch {
+                if importID == requestID { errorKey = "capture.photoError" }
             }
+            if importID == requestID { isPreparing = false }
         }
-    }
-
-    private func accept(_ data: Data, source: CapturePhotoSource) {
-        guard data.count <= 40 * 1024 * 1024, UIImage(data: data) != nil else {
-            errorKey = "capture.photoError"
-            return
-        }
-        do { try flow.accept(data, source: source) }
-        catch { errorKey = "capture.photoError" }
-    }
-
-    private func discard() {
-        importID = UUID()
-        selectedItem = nil
-        errorKey = nil
-        flow.discard()
     }
 }

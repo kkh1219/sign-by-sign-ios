@@ -30,6 +30,9 @@ struct SignBySignApp: App {
                            changeAppSettings: composition.changeAppSettings,
                            resetLearningHistory: composition.resetLearningHistory,
                            beginCameraCapture: composition.beginCameraCapture,
+                           preparePersonalPhoto: composition.preparePersonalPhoto,
+                           personalPhotoStorage: composition.personalPhotoStorage,
+                           loadPersonalSigns: composition.loadPersonalSigns,
                            completeOnboarding: composition.completeOnboarding,
                            onboardingPhotoURL: composition.onboardingPhotoURL,
                            homeHeroPhotoURL: composition.homeHeroPhotoURL,
@@ -56,6 +59,9 @@ private struct LaunchView: View {
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
+    let preparePersonalPhoto: PreparePersonalPhoto
+    let personalPhotoStorage: any PersonalPhotoStoring
+    let loadPersonalSigns: LoadPersonalSigns
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
     let homeHeroPhotoURL: URL?
@@ -98,6 +104,9 @@ private struct LaunchView: View {
                                  changeAppSettings: changeAppSettings,
                                  resetLearningHistory: resetLearningHistory,
                                  beginCameraCapture: beginCameraCapture,
+                                 preparePersonalPhoto: preparePersonalPhoto,
+                                 personalPhotoStorage: personalPhotoStorage,
+                                 loadPersonalSigns: loadPersonalSigns,
                                  onSettingsChanged: { updated in
                                      appearance = updated.appearance
                                      language = updated.language
@@ -126,6 +135,7 @@ private struct LaunchView: View {
             failureKey = nil
             onboardingErrorKey = nil
             do {
+                try await personalPhotoStorage.cleanupAbandonedDrafts()
                 let loadedDestination = try await loadInitialDestination.execute()
                 let settings = try await loadAppSettings.execute()
                 appearance = settings.appearance

@@ -9,6 +9,9 @@ struct AppShellView: View {
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
+    let preparePersonalPhoto: PreparePersonalPhoto
+    let personalPhotoStorage: any PersonalPhotoStoring
+    let loadPersonalSigns: LoadPersonalSigns
     let onSettingsChanged: (AppPreferences) -> Void
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
@@ -27,6 +30,7 @@ struct AppShellView: View {
     @State private var activeSession: StudySession?
     @State private var detailCardID: CardID?
     @State private var zoomCard: SignCard?
+    @State private var captureDraft: PersonalPhotoDraft?
     @State private var setupNotice: String?
     @State private var isOpeningSetup = false
     @ScaledMetric(relativeTo: .caption) private var scaledTabSize = 11
@@ -81,7 +85,15 @@ struct AppShellView: View {
                 }, onPractice: { openSetup(.review) },
                            onLearn: { navigation.select(.learn) })
             } else if navigation.selectedTab == .capture {
-                CaptureView(theme: theme, beginCameraCapture: beginCameraCapture)
+                CaptureView(theme: theme, beginCameraCapture: beginCameraCapture,
+                            preparePhoto: preparePersonalPhoto, onDraftPrepared: { draft in
+                    captureDraft = draft
+                    navigation.push(.analysis)
+                })
+            } else if navigation.selectedTab == .mySigns {
+                MySignsView(theme: theme, loadSigns: loadPersonalSigns,
+                            photoURL: { mediaLocator.photoURL(for: $0) },
+                            onCapture: { navigation.select(.capture) })
             } else if navigation.selectedTab == .settings {
                 SettingsView(theme: theme, loadSettings: loadAppSettings,
                              changeSettings: changeAppSettings, resetHistory: resetLearningHistory,
@@ -181,6 +193,13 @@ struct AppShellView: View {
                 SummaryView(theme: theme, loadOverview: loadCompletionOverview,
                             onHome: { navigation.closeToLearn() },
                             onReview: { navigation.select(.review) })
+            } else if navigation.currentScreen == .analysis, let captureDraft {
+                CaptureDraftView(theme: theme, draft: captureDraft,
+                                 discardDraft: { try await preparePersonalPhoto.discard($0) },
+                                 onDiscarded: {
+                    self.captureDraft = nil
+                    navigation.back()
+                })
             } else {
                 immersivePlaceholder
             }

@@ -470,6 +470,42 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["capture.previewTitle"].exists)
     }
 
+    func testMySignsEmptyStateOpensCapture() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.mySigns"].tap()
+        XCTAssertTrue(app.staticTexts["mySigns.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Your collection starts outside."].exists)
+        app.buttons["mySigns.capture"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+    }
+
+    func testUnfinishedPhotoDraftIsDiscardedWhenAppRelaunches() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["tab.capture"].waitForExistence(timeout: 5))
+        app.buttons["tab.capture"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["capture.previewTitle"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
