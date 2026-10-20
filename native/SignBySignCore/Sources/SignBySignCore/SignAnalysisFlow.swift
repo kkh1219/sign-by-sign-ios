@@ -68,12 +68,12 @@ public actor SignAnalysisFlow {
 
     /// A superseded attempt returns nil even if its transport ignores cancellation.
     public func analyze(draftID: String, image: Data,
-                        languages: [AppLanguage]) async throws -> SignAnalysisResult? {
+                        languages: [AppLanguage], focusKorean: String? = nil) async throws -> SignAnalysisResult? {
         active?.task.cancel()
         generation &+= 1
         let currentGeneration = generation
         let request = SignAnalysisRequest(requestID: idGenerator.newID(), image: image,
-                                          languages: languages)
+                                          languages: languages, focusKorean: focusKorean)
         let analyzer = self.analyzer
         let task = Task { try await analyzer.analyze(request) }
         active = (draftID, currentGeneration, task)

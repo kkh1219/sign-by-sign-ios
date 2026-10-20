@@ -11,6 +11,7 @@ struct AppShellView: View {
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
     let signAnalysisFlow: SignAnalysisFlow
+    let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
     let onSettingsChanged: (AppPreferences) -> Void
@@ -197,6 +198,7 @@ struct AppShellView: View {
             } else if navigation.currentScreen == .analysis, let captureDraft {
                 CaptureDraftView(theme: theme, draft: captureDraft,
                                  analysisFlow: signAnalysisFlow,
+                                 offlineTextCandidates: offlineTextCandidates,
                                  discardDraft: { try await preparePersonalPhoto.discard($0) },
                                  onDiscarded: {
                     self.captureDraft = nil

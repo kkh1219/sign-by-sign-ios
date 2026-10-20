@@ -8,6 +8,7 @@ struct CaptureDraftView: View {
     let theme: SignTheme
     let draft: PersonalPhotoDraft
     let analysisFlow: SignAnalysisFlow
+    let offlineTextCandidates: LoadOfflineTextCandidates
     let discardDraft: (PersonalPhotoDraft) async throws -> Void
     let onDiscarded: () -> Void
 
@@ -17,6 +18,15 @@ struct CaptureDraftView: View {
     @State private var isAnalyzing = false
     @State private var analysisResult: SignAnalysisResult?
     @State private var analysisErrorKey: String?
+    @State private var offlineOutcome: OfflineTextCandidates?
+    @State private var isRecognizing = false
+    @State private var ocrRequestID = UUID()
+    @State private var showManualEntry = false
+    @State private var manualDraft = OfflineSignDraft()
+
+    private var needsFallback: Bool {
+        analysisErrorKey != nil || analysisResult?.found == false || offlineOutcome != nil
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -62,7 +72,8 @@ struct CaptureDraftView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 20)
             }
-            SignSecondaryButton("capture.discard", theme: theme, action: discard)
+            SignSecondaryButton(needsFallback ? "capture.newPhoto" : "capture.discard",
+                                theme: theme, action: discard)
                 .disabled(isDiscarding)
                 .accessibilityIdentifier("capture.discard")
                 .padding(.bottom, 12)
@@ -70,6 +81,7 @@ struct CaptureDraftView: View {
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 12)
         .onDisappear {
+            ocrRequestID = UUID()
             Task { await analysisFlow.cancel(draftID: draft.fileName) }
         }
     }
@@ -123,13 +135,109 @@ struct CaptureDraftView: View {
         if consented {
             SignPrimaryButton(analysisResult == nil && analysisErrorKey == nil
                               ? "capture.analyze" : "capture.retryAnalysis", theme: theme,
-                              action: analyze)
+                              action: { analyze() })
                 .disabled(isAnalyzing)
                 .accessibilityIdentifier("capture.analyze")
         }
+        if analysisResult?.found != true {
+            offlineContent
+        }
     }
 
-    private func analyze() {
+    @ViewBuilder
+    private var offlineContent: some View {
+        if isRecognizing {
+            ProgressView("capture.ocrReading")
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("capture.ocrProgress")
+        } else if offlineOutcome == nil {
+            SignSecondaryButton("capture.readOnDevice", theme: theme, action: loadOCR)
+                .accessibilityIdentifier("capture.readOnDevice")
+        }
+        if let offlineOutcome {
+            Text("capture.ocrOnlyNote")
+                .font(SignType.caption)
+                .foregroundStyle(theme.muted.color)
+            switch offlineOutcome {
+            case .candidates(let texts):
+                Text("capture.ocrCandidates").font(SignType.label)
+                ForEach(texts, id: \.self) { text in
+                    Button(text) {
+                        manualDraft = .fromOCR(text)
+                        showManualEntry = true
+                    }
+                    .buttonStyle(SignPressStyle())
+                    .frame(maxWidth: .infinity, minHeight: SignMetrics.minimumTapTarget,
+                           alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .background(theme.secondaryFill.color, in: RoundedRectangle(cornerRadius: 14))
+                    .accessibilityIdentifier("capture.ocrCandidate")
+                }
+            case .noText:
+                Text("capture.ocrNoText").foregroundStyle(theme.reviewIcon.color)
+            case .unavailable:
+                Text("capture.ocrUnavailable").foregroundStyle(theme.reviewIcon.color)
+            case .failed:
+                Text("capture.ocrFailed").foregroundStyle(theme.reviewIcon.color)
+            }
+        }
+        if !showManualEntry {
+            SignSecondaryButton("capture.enterManually", theme: theme) {
+                manualDraft = OfflineSignDraft()
+                showManualEntry = true
+            }
+            .accessibilityIdentifier("capture.enterManually")
+        } else {
+            manualEntry
+        }
+    }
+
+    private var manualEntry: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("capture.manualDraftTitle").font(SignType.label)
+                .accessibilityIdentifier("capture.manualDraftTitle")
+            TextField("capture.manualKorean", text: $manualDraft.korean)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("capture.manualKorean")
+            TextField("capture.manualMeaning", text: $manualDraft.meaning)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("capture.manualMeaning")
+            Picker("capture.manualCategory", selection: $manualDraft.category) {
+                Text("capture.categoryUndecided").tag(SignCategory?.none)
+                ForEach(SignCategory.allCases, id: \.self) { category in
+                    Text(LocalizedStringKey("category.\(String(describing: category))"))
+                        .tag(Optional(category))
+                }
+            }
+            .accessibilityIdentifier("capture.manualCategory")
+            Text("capture.manualDraftNote")
+                .font(SignType.caption)
+                .foregroundStyle(theme.muted.color)
+            if consented && manualDraft.korean.range(of: "[가-힣]", options: .regularExpression) != nil {
+                SignSecondaryButton("capture.suggestForText", theme: theme) {
+                    analyze(focusKorean: manualDraft.korean)
+                }
+                .disabled(isAnalyzing)
+                .accessibilityIdentifier("capture.suggestForText")
+            }
+        }
+    }
+
+    private func loadOCR() {
+        guard !isRecognizing else { return }
+        isRecognizing = true
+        let requestID = UUID()
+        ocrRequestID = requestID
+        let image = draft.previewData
+        Task { @MainActor in
+            let outcome = await offlineTextCandidates.execute(image)
+            guard ocrRequestID == requestID else { return }
+            offlineOutcome = outcome
+            isRecognizing = false
+        }
+    }
+
+    private func analyze(focusKorean: String? = nil) {
         guard consented && !isAnalyzing else { return }
         isAnalyzing = true
         analysisErrorKey = nil
@@ -140,8 +248,10 @@ struct CaptureDraftView: View {
             defer { isAnalyzing = false }
             do {
                 if let result = try await analysisFlow.analyze(draftID: fileName, image: data,
-                                                                languages: [.en, .ja]) {
+                                                                languages: [.en, .ja],
+                                                                focusKorean: focusKorean) {
                     analysisResult = result
+                    if !result.found && offlineOutcome == nil { loadOCR() }
                 }
             } catch is CancellationError {
                 // Closing or replacing the photo should not show an error.
@@ -155,6 +265,7 @@ struct CaptureDraftView: View {
                 case .invalidResponse, .serverFailure: analysisErrorKey = "capture.analysisFailed"
                 }
             } catch { analysisErrorKey = "capture.analysisFailed" }
+            if analysisErrorKey != nil && offlineOutcome == nil { loadOCR() }
         }
     }
 

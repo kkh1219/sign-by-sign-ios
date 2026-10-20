@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignContent
 import SignBySignPersistence
 import SignBySignNetwork
+import SignBySignVision
 
 @MainActor
 struct AppCompositionRoot {
@@ -27,6 +28,7 @@ struct AppCompositionRoot {
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
     let signAnalysisFlow: SignAnalysisFlow
+    let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
     let mediaLocator: StudyMediaLocator
@@ -84,6 +86,7 @@ struct AppCompositionRoot {
         let analyzer: any SignAnalyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
             ?? UnavailableSignAnalyzer()
         signAnalysisFlow = SignAnalysisFlow(analyzer: analyzer, idGenerator: idGenerator)
+        offlineTextCandidates = LoadOfflineTextCandidates(recognizer: VisionKoreanTextRecognizer())
         mediaLocator = StudyMediaLocator(
             catalog: bundled,
             personalPhotosURL: support?.appendingPathComponent("SignBySign/photos", isDirectory: true)

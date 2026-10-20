@@ -452,6 +452,47 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["capture.previewTitle"].exists)
     }
 
+    func testAnalysisFailureOffersOnDeviceReadingDirectEntryAndNewPhoto() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+
+        app.scrollViews.firstMatch.swipeUp()
+        let consent = app.switches["capture.analysisConsent"]
+        XCTAssertTrue(consent.exists)
+        consent.tap()
+        XCTAssertEqual(consent.value as? String, "1", app.debugDescription)
+        XCTAssertTrue(app.buttons["capture.analyze"].waitForExistence(timeout: 5), app.debugDescription)
+        app.buttons["capture.analyze"].tap()
+        XCTAssertTrue(app.staticTexts["capture.analysisError"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["capture.discard"].label.contains("Try a new photo"))
+        app.scrollViews.firstMatch.swipeUp()
+        XCTAssertTrue(app.buttons.matching(identifier: "capture.ocrCandidate").count > 0
+                      || app.staticTexts["capture.ocrNoText"].exists
+                      || app.staticTexts["capture.ocrUnavailable"].exists
+                      || app.staticTexts["capture.ocrFailed"].exists)
+        XCTAssertTrue(app.buttons["capture.enterManually"].exists)
+        app.buttons["capture.enterManually"].tap()
+        app.scrollViews.firstMatch.swipeUp()
+        XCTAssertTrue(app.staticTexts["capture.manualDraftTitle"].waitForExistence(timeout: 5),
+                      app.debugDescription)
+        XCTAssertTrue(app.textFields["capture.manualKorean"].exists, app.debugDescription)
+        XCTAssertTrue(app.textFields["capture.manualMeaning"].exists, app.debugDescription)
+        XCTAssertTrue(app.buttons["capture.analyze"].exists)
+        app.buttons["capture.discard"].tap()
+        XCTAssertTrue(app.staticTexts["capture.title"].waitForExistence(timeout: 5))
+    }
+
     func testCancelingPhotoPickerReturnsToCaptureWithoutPreview() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]

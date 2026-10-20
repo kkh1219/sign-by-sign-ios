@@ -44,6 +44,17 @@ final class SignAnalysisFlowTests: XCTestCase {
         catch { XCTAssertEqual(error as? SignAnalysisError, .invalidResponse) }
     }
 
+    func testSelectedOCRPhraseIsSentOnlyAsFocusForNewSuggestion() async throws {
+        let analyzer = DeferredAnalyzer()
+        let flow = SignAnalysisFlow(analyzer: analyzer, idGenerator: SequentialIDs())
+        let task = Task { try await flow.analyze(draftID: "A", image: Data([1]),
+                                                  languages: [.en, .ja], focusKorean: "화장실") }
+        let request = await analyzer.waitForRequest(count: 1)
+        XCTAssertEqual(request.focusKorean, "화장실")
+        await analyzer.complete(request.requestID, with: result(request.requestID, korean: "화장실"))
+        _ = try await task.value
+    }
+
     private func result(_ requestID: UUID, korean: String) -> SignAnalysisResult {
         SignAnalysisResult(requestID: requestID, found: true, korean: korean, category: .restrooms,
                            alternatives: [], uncertain: false, uncertaintyReason: "",
