@@ -54,7 +54,8 @@ struct SummaryView: View {
                             Text("summary.revisit")
                                 .font(SignType.heading)
                             if overview.previewCards.isEmpty {
-                                Text("summary.noReview")
+                                Text(overview.summary.unknown == 0
+                                     ? "summary.noReview" : "summary.previewUnavailable")
                                     .font(SignType.body)
                                     .foregroundStyle(theme.muted.color)
                             } else {

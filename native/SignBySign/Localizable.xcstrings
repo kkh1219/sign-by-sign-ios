@@ -120,7 +120,8 @@
     "review.learnSigns" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learn signs"}},"ja":{"stringUnit":{"state":"translated","value":"看板を学ぶ"}}}},
     "review.savedCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板 %lld枚"}}}},
     "review.missingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning not available in your language yet"}},"ja":{"stringUnit":{"state":"translated","value":"この言語の説明はまだありません"}}}},
-    "review.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your review signs."}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板を読み込めませんでした。"}}}}
+    "review.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your review signs."}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板を読み込めませんでした。"}}}},
+    "summary.previewUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The signs from an earlier session are not available to preview."}},"ja":{"stringUnit":{"state":"translated","value":"以前の学習で復習する看板は、ここでは表示できません。"}}}}
   },
   "version" : "1.0"
 }

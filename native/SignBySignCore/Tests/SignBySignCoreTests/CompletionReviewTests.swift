@@ -48,6 +48,29 @@ final class CompletionReviewTests: XCTestCase {
         XCTAssertEqual(overview?.summary, summary)
         XCTAssertEqual(overview?.previewCards.map(\.id), ["a"])
     }
+
+    func testDuplicateCardIDDoesNotCrashCompletionOrRepeatReviewRows() async throws {
+        let duplicate = SignCard(id: "a", korean: "중복", category: .shopping,
+                                 photo: .personal("photos/a.jpg"), audio: .synthesizedKorean,
+                                 meanings: [:], source: .personal, ordinal: nil)
+        let summary = try SessionSummary(completed: 1, known: 0, unknown: 1, reviewCardIDs: ["a"])
+        let ports = ReviewPorts(snapshot: .init(
+            personalCards: [duplicate],
+            progress: ["a": .init(choice: .unknown, answeredAt: .now)],
+            lastSummary: summary
+        ))
+        let completion = try await ports.loadCompletion.execute()
+        let review = try await ports.loadReview.execute()
+        XCTAssertEqual(completion?.previewCards.map(\.id), ["a"])
+        XCTAssertEqual(review.items.map(\.card.id), ["a"])
+    }
+
+    func testLegacySummaryWithoutPreviewIDsStillDecodes() throws {
+        let data = Data(#"{"completed":2,"known":1,"unknown":1}"#.utf8)
+        let summary = try JSONDecoder().decode(SessionSummary.self, from: data)
+        XCTAssertEqual(summary.reviewCardIDs, [])
+        XCTAssertEqual(summary.unknown, 1)
+    }
 }
 
 private struct ReviewPorts {

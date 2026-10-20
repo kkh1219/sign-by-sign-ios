@@ -19,7 +19,7 @@ public struct LoadCompletionOverview: Sendable {
         let snapshot = try await learning.load()
         guard let summary = snapshot.lastSummary else { return nil }
         let loadedBundled = try await bundled
-        let cards = loadedBundled + snapshot.personalCards
+        let cards = uniqueCards(loadedBundled + snapshot.personalCards)
         let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
         return CompletionOverview(summary: summary,
                                   previewCards: summary.reviewCardIDs.compactMap { byID[$0] })
@@ -57,7 +57,7 @@ public struct LoadReviewOverview: Sendable {
         let preferencesValue = try await settings
         let language = preferencesValue.language
         let loadedBundled = try await bundled
-        let cards = loadedBundled + snapshot.personalCards
+        let cards = uniqueCards(loadedBundled + snapshot.personalCards)
         let sorted = cards.filter { snapshot.progress[$0.id]?.needsReview == true }
             .sorted { left, right in
                 let leftDate = snapshot.progress[left.id]?.answeredAt ?? .distantFuture
@@ -69,4 +69,9 @@ public struct LoadReviewOverview: Sendable {
                        place: card.place(for: language))
         }, language: language)
     }
+}
+
+private func uniqueCards(_ cards: [SignCard]) -> [SignCard] {
+    var seen = Set<CardID>()
+    return cards.filter { seen.insert($0.id).inserted }
 }
