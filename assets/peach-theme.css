@@ -115,6 +115,13 @@ button:active { transform:scale(.96); }
 .home-review .icon { color:#e64e77; }
 .section-head h3 { color:#49313d; }
 .section-head span { color:#af98a2; }
+.focus-options { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 22px 5px; }
+.focus-option { min-width:0;min-height:77px;border:1px solid #f4d4df;border-radius:18px;background:#fff;color:#765762;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 12px #da718c13; }
+.focus-option.selected { border-color:#ff779b;background:#ffe7ee;color:#bf315e;box-shadow:0 7px 17px #ea608327; }
+.focus-option-icon { font-size:17px;line-height:1; }
+.focus-option strong { font-size:11px;white-space:nowrap; }
+.focus-option small { font-size:9px;opacity:.74; }
+.focus-description { margin:2px 23px 12px;color:#a28390;font-size:11px;line-height:1.3; }
 .category-pill-button {
   border-color:#ffd9e3;background:#fffafa;color:#755463;
   box-shadow:0 3px 10px #da718c14;
@@ -173,6 +180,10 @@ button:active { transform:scale(.96); }
   white-space:nowrap;
 }
 .photo-pill.essential { color:#70e2ae; }
+.photo-pill.place-pill { max-width:52%;overflow:hidden;text-overflow:ellipsis; }
+.photo-pill.sign-category { max-width:47%;color:#ffd0df; }
+.photo-pill.sign-category.essential { color:#9cf0c7; }
+.sign-category-icon { display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:#ffffff25;font-size:13px;line-height:1; }
 .photo-caption {
   position:absolute;z-index:3;bottom:20px;left:20px;right:20px;
   color:#fff;pointer-events:none;

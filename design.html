@@ -263,6 +263,7 @@
     @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
   </style>
   <link rel="stylesheet" href="assets/peach-theme.css">
+  <link rel="stylesheet" href="assets/capture.css">
 </head>
 <body>
   <div class="showcase">
@@ -286,51 +287,66 @@
   </div>
   <script>
   (() => {
+    const GROUPS = [
+      {id:'essential',name:'Must know',description:'Signs you may need right away',icon:'✦'},
+      {id:'explore',name:'Explore more',description:'Places to enjoy on your trip',icon:'♡'},
+      {id:'all',name:'All signs',description:'The full collection',icon:'▦'}
+    ];
     const CATEGORIES = [
-      {id:'all', name:'All signs', icon:'✦'},
-      {id:'transport', name:'Transport', icon:'🚇'},
-      {id:'food', name:'Food & drink', icon:'☕'},
-      {id:'shopping', name:'Shopping', icon:'🛍️'},
-      {id:'everyday', name:'Everyday', icon:'✚'},
-      {id:'safety', name:'Safety', icon:'⚠'},
-      {id:'stay', name:'Stay', icon:'⌂'}
+      {id:'all', name:'All in this focus', icon:'✦',group:'all'},
+      {id:'transport', name:'Transport', icon:'🚇',group:'essential'},
+      {id:'restroom', name:'Restrooms', icon:'🚻',group:'essential'},
+      {id:'safety', name:'Safety & rules', icon:'🚭',group:'essential'},
+      {id:'health', name:'Health', icon:'💊',group:'essential'},
+      {id:'restaurant', name:'Restaurants', icon:'🍽️',group:'explore'},
+      {id:'cafe', name:'Cafes', icon:'☕',group:'explore'},
+      {id:'shopping', name:'Shopping', icon:'🛍️',group:'explore'},
+      {id:'sights', name:'Sights', icon:'🏯',group:'explore'},
+      {id:'stay', name:'Stay', icon:'🛏️',group:'explore'},
+      {id:'personal', name:'My signs', icon:'📷',group:'personal'}
     ];
     const CARDS = [
       {id:'exit',cat:'transport',place:'Myeongdong · Seoul',ko:'출구',en:'Exit',note:'Follow this sign to leave a station or building.'},
-      {id:'takeout',cat:'food',place:'Seongsu · Seoul',ko:'포장 가능',en:'Takeaway available',note:'You can order food or drinks to take away.'},
-      {id:'pharmacy',cat:'everyday',place:'Myeongdong · Seoul',ko:'약국',en:'Pharmacy',note:'Look for this word when you need medicine.'},
+      {id:'takeout',cat:'cafe',place:'Seongsu · Seoul',ko:'포장 가능',en:'Takeaway available',note:'You can order food or drinks to take away.'},
+      {id:'pharmacy',cat:'health',place:'Myeongdong · Seoul',ko:'약국',en:'Pharmacy',note:'Look for this word when you need medicine.'},
       {id:'noentry',cat:'safety',place:'Bukchon · Seoul',ko:'출입 금지',en:'No entry',note:'Do not go through this entrance or into this area.'},
       {id:'sale',cat:'shopping',place:'Myeongdong · Seoul',ko:'할인',en:'Sale / discount',note:'A price reduction is available here.'},
       {id:'checkin',cat:'stay',place:'Haeundae · Busan',ko:'체크인',en:'Check-in',note:'Go here when you arrive at your hotel.'},
       {id:'transfer',cat:'transport',place:'Jongno · Seoul',ko:'환승',en:'Transfer',note:'Follow this sign to change trains or lines.'},
-      {id:'open',cat:'food',place:'Hongdae · Seoul',ko:'영업중',en:'Open',note:'This shop or restaurant is open for business.'},
-      {id:'restroom',cat:'everyday',place:'Gwangjang Market · Seoul',ko:'화장실',en:'Restroom',note:'Follow this sign to find a toilet.'},
+      {id:'open',cat:'restaurant',place:'Hongdae · Seoul',ko:'영업중',en:'Open',note:'This shop or restaurant is open for business.'},
+      {id:'restroom',cat:'restroom',place:'Gwangjang Market · Seoul',ko:'화장실',en:'Restroom',note:'Follow this sign to find a toilet.'},
+      {id:'nosmoking',cat:'safety',place:'Han River park · Seoul',ko:'금연구역',en:'No-smoking area',note:'Do not smoke in this public park area.',imageFile:'nosmoking-v2.jpg'},
       {id:'slippery',cat:'safety',place:'Ikseon-dong · Seoul',ko:'미끄럼 주의',en:'Caution: slippery',note:'Walk carefully because the floor may be slippery.'},
       {id:'checkout',cat:'shopping',place:'Namdaemun Market · Seoul',ko:'계산대',en:'Checkout counter',note:'Pay for your items at this counter.'},
       {id:'frontdesk',cat:'stay',place:'Bukchon · Seoul',ko:'프런트',en:'Front desk',note:'Ask the guesthouse staff for help at the front desk.'},
       {id:'moneyexchange',cat:'shopping',place:'Myeongdong · Seoul',ko:'환전',en:'Currency exchange',note:'Exchange your money for Korean won here.'},
-      {id:'hanbokrental',cat:'shopping',place:'Gyeongbokgung · Seoul',ko:'한복 대여',en:'Hanbok rental',note:'Rent traditional Korean clothing to wear during your visit.'},
-      {id:'ticket',cat:'everyday',place:'Gyeongbokgung · Seoul',ko:'매표소',en:'Ticket office',note:'Buy an admission ticket at this window.'},
-      {id:'traditionaltea',cat:'food',place:'Insadong · Seoul',ko:'전통차',en:'Traditional tea',note:'Find Korean tea served in a traditional style.'},
-      {id:'noodles',cat:'food',place:'Gwangjang Market · Seoul',ko:'칼국수',en:'Knife-cut noodles',note:'Order a bowl of Korean handmade noodle soup here.'},
+      {id:'hanbokrental',cat:'sights',place:'Gyeongbokgung · Seoul',ko:'한복 대여',en:'Hanbok rental',note:'Rent traditional Korean clothing to wear during your visit.'},
+      {id:'ticket',cat:'sights',place:'Gyeongbokgung · Seoul',ko:'매표소',en:'Ticket office',note:'Buy an admission ticket at this window.'},
+      {id:'traditionaltea',cat:'cafe',place:'Insadong · Seoul',ko:'전통차',en:'Traditional tea',note:'Find Korean tea served in a traditional style.'},
+      {id:'noodles',cat:'restaurant',place:'Gwangjang Market · Seoul',ko:'칼국수',en:'Knife-cut noodles',note:'Order a bowl of Korean handmade noodle soup here.'},
       {id:'fishmarket',cat:'shopping',place:'Jagalchi · Busan',ko:'어시장',en:'Fish market',note:'Explore stalls selling fresh seafood.'},
-      {id:'beach',cat:'everyday',place:'Haeundae · Busan',ko:'해수욕장',en:'Beach',note:'This sign points toward a public swimming beach.'},
+      {id:'beach',cat:'sights',place:'Haeundae · Busan',ko:'해수욕장',en:'Beach',note:'This sign points toward a public swimming beach.'},
       {id:'busstop',cat:'transport',place:'Jeju coast',ko:'버스 정류장',en:'Bus stop',note:'Wait here for a local bus.'}
     ];
     const TYPECAST_AUDIO_READY = true;
     const STORAGE_KEY = 'sign-by-sign-prototype-v1';
-    const defaults = () => ({onboarded:false,category:'all',progress:{},session:null,autoAudio:false,lastSummary:null});
+    const defaults = () => ({onboarded:false,group:'essential',category:'all',progress:{},session:null,autoAudio:false,lastSummary:null,personalCards:[]});
     let data;
     try { data = {...defaults(),...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
     catch { data = defaults(); }
-    const ui = {screen:data.onboarded ? (data.session?.phase === 'explanation' ? 'explanation' : data.session ? 'card' : 'home') : 'onboarding', modal:null, viewer:null, detailId:null, toast:null, audioError:false, gestureLock:false, zoomScale:1, zoomX:0, zoomY:0};
+    if(!Array.isArray(data.personalCards)) data.personalCards=[];
+    if(!GROUPS.some(group=>group.id===data.group))data.group='essential';
+    if(!CATEGORIES.some(item=>item.id===data.category&&(item.id==='all'||item.group===data.group||data.group==='all')))data.category='all';
+    data.personalCards.forEach(card=>{if(card?.source==='personal'&&!CATEGORIES.some(item=>item.id===card.cat))card.cat='personal';});
+    CARDS.push(...data.personalCards.filter(card=>card&&typeof card.id==='string'&&typeof card.ko==='string'&&typeof card.imagePath==='string'));
+    const ui = {screen:data.onboarded ? (data.session?.phase === 'explanation' ? 'explanation' : data.session ? 'card' : 'home') : 'onboarding', modal:null, viewer:null, detailId:null, detailOrigin:'review', captureDraft:null, capturing:false, analyzing:false, translating:false, toast:null, audioError:false, gestureLock:false, zoomScale:1, zoomX:0, zoomY:0};
     const app = document.querySelector('#app');
     const announcer = document.querySelector('#announcer');
     const announce = message => { announcer.textContent=''; requestAnimationFrame(()=>{announcer.textContent=message;}); };
     const focusHeading = () => { const heading=app.querySelector('.screen h1'); if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});} };
     const findCard = id => CARDS.find(card => card.id === id);
     const category = id => CATEGORIES.find(item => item.id === id) || CATEGORIES[0];
-    const scopedCards = cat => cat === 'all' ? CARDS : CARDS.filter(card => card.cat === cat);
+    const scopedCards = (cat,group='all') => CARDS.filter(card => (group==='all'||category(card.cat).group===group)&&(cat==='all'||(cat==='personal'?card.source==='personal':card.cat===cat)));
     const seenCount = () => CARDS.filter(card => !!data.progress[card.id]?.choice).length;
     const reviewCards = () => CARDS.filter(card => data.progress[card.id]?.needsReview).sort((a,b) => (data.progress[a.id]?.at||0) - (data.progress[b.id]?.at||0) || a.id.localeCompare(b.id));
     const activeCard = () => findCard(data.session?.cardIds[data.session.index]);
@@ -346,6 +362,7 @@
         home:'<path d="m3 11 9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
         cards:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8"/>',
         settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3"/>',
         zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5m-10.5-13v5m-2.5-2.5h5"/>',
         sound:'<path d="M4 9v6h4l5 4V5L8 9zM17 9a5 5 0 0 1 0 6M20 6a9 9 0 0 1 0 12"/>',
         heart:'<path d="M20.8 8.6c0 4.1-8.8 10.1-8.8 10.1S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/>',
@@ -355,38 +372,42 @@
       return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||''}</svg>`;
     };
     const tabs = current => `<nav class="tabbar" aria-label="Main navigation">${[
-      ['home','Learn','home'],['review','Review','cards'],['settings','Settings','settings']
+      ['home','Learn','home'],['capture','Capture','camera'],['collection','My signs','cards'],['review','Review','heart'],['settings','Settings','settings']
     ].map(([screen,label,ico])=>`<button class="tab ${current===screen?'active':''}" data-action="nav" data-screen="${screen}" aria-current="${current===screen?'page':'false'}">${icon(ico)}<span>${label}</span></button>`).join('')}</nav>`;
     const topbar = (title,action='close') => `<header class="topbar"><button class="icon-btn" data-action="${action}" aria-label="${action==='back-review'?'Back to review':'Close'}">${icon(action==='back-review'?'back':'close')}</button><div class="top-center">${title}</div><span style="width:40px"></span></header>`;
-    const signPhoto = card => `assets/signs/${card.id}.jpg`;
+    const signPhoto = card => card.source==='personal' ? (window.Capacitor?.convertFileSrc?.(card.imagePath)||card.imagePath) : `assets/signs/${card.imageFile||card.id+'.jpg'}`;
     const photo = (card,extraClass='',zoom=true) =>
-      `<div class="photo-canvas ${extraClass}" aria-label="Street photo from ${escapeHtml(card.place)} with a sign reading ${escapeHtml(card.ko)}"><img src="${signPhoto(card)}" alt="">${zoom?`<span class="zoom-corner">${icon('zoom')}</span>`:''}</div>`;
+      `<div class="photo-canvas ${extraClass}" aria-label="Street photo from ${escapeHtml(card.place)} with a sign reading ${escapeHtml(card.ko)}"><img src="${escapeHtml(signPhoto(card))}" alt="">${zoom?`<span class="zoom-corner">${icon('zoom')}</span>`:''}</div>`;
     const selection = card => data.progress[card.id]?.choice;
     function renderOnboarding() {
-      return `<section class="screen onboarding"><div class="onboard-art"><img src="assets/signs/takeout.jpg" alt="A real-looking bakery street scene in Seongsu with a Korean takeaway sign"></div><div class="onboard-content"><div class="eyebrow">Welcome to sign by sign</div><h1>Read Korean<br>out in the world.</h1><p>See a sign. Decide if you know it. Discover what it means in real life.</p><div class="swipe-legend"><div class="legend-item unknown">← I don't know</div><div class="legend-item known">I know →</div></div></div><div class="onboard-footer"><button class="primary-btn" data-action="onboard">Start learning ${icon('arrow')}</button><p class="small-note">English explanations · Works offline</p></div></section>`;
+      return `<section class="screen onboarding"><div class="onboard-art"><img src="assets/signs/takeout.jpg" alt="A real-looking bakery street scene in Seongsu with a Korean takeaway sign"></div><div class="onboard-content"><div class="eyebrow">Welcome to sign by sign</div><h1>Read Korean<br>out in the world.</h1><p>See a sign. Decide if you know it. Discover what it means in real life.</p><div class="swipe-legend"><div class="legend-item unknown">← I don't know</div><div class="legend-item known">I know →</div></div></div><div class="onboard-footer"><button class="primary-btn" data-action="onboard">Start learning ${icon('arrow')}</button><p class="small-note">Study offline · translation may need setup</p></div></section>`;
     }
     function renderHome() {
-      const total=CARDS.length, seen=seenCount(), active=!!data.session, cat=data.category;
-      const candidates=orderCards('general',cat), n=Math.min(10,candidates.length);
-      const done=scopedCards(cat).every(card=>!!selection(card));
+      const total=CARDS.length, seen=seenCount(), active=!!data.session, cat=data.category, group=data.group;
+      const candidates=orderCards('general',cat,group), n=Math.min(10,candidates.length);
+      const done=scopedCards(cat,group).every(card=>!!selection(card));
       const pending=reviewCards().length;
-      const categoryButtons=CATEGORIES.map(item=>`<button class="category-pill-button ${cat===item.id?'selected':''}" data-action="category" data-category="${item.id}" aria-pressed="${cat===item.id}"><span class="pill-icon" aria-hidden="true">${item.icon}</span>${item.name}</button>`).join('');
-      return `<section class="screen"><div class="screen-scroll"><div class="home-head"><div class="wordmark"><span class="brand-mark">가</span> sign by sign</div><h1 class="home-title">Read the city,<br>one sign at a time.</h1><p class="home-sub">Useful Korean for the streets around you.</p></div><div class="focus-card"><div class="focus-copy"><div class="focus-label">Quick practice · ${n} signs</div><h2>See it outside.<br>Know it inside.</h2><p>Look at Korean street signs, then learn what they mean.</p></div><div class="focus-sign" aria-hidden="true"><img src="assets/signs/takeout.jpg" alt=""></div></div><div class="home-metrics"><strong>${seen}<small> / ${total}</small></strong><div class="metric-copy"><span>Signs explored</span><div class="progress-track" role="progressbar" aria-label="Signs explored" aria-valuenow="${seen}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?seen/total*100:0}%"></span></div></div>${pending?`<span class="metric-review">${pending} to review</span>`:''}</div>${active?`<button class="resume-card" data-action="resume"><span><strong>Continue your session</strong><small>Sign ${data.session.index+1} of ${data.session.cardIds.length}</small></span>${icon('chevron')}</button>`:''}<div class="section-head"><h3>Explore by place</h3><span>${scopedCards(cat).length} signs</span></div><div class="category-pills" role="group" aria-label="Sign category">${categoryButtons}</div>${pending?`<button class="home-review" data-action="nav" data-screen="review"><span><strong>Review the signs you saved</strong><small>${pending} ready to revisit</small></span>${icon('chevron')}</button>`:''}</div><div class="home-actions"><button class="primary-btn" data-action="${active?'resume':'start-general'}">${active?'Continue session':done?`Practice ${n} signs`:`Start ${n} signs`} ${icon('arrow')}</button>${active?`<button class="ghost-btn" data-action="start-general">Start a new session</button>`:''}</div>${tabs('home')}</section>`;
+      const signWord=n===1?'sign':'signs', selectedCount=scopedCards(cat,group).length;
+      const groupButtons=GROUPS.map(item=>`<button class="focus-option ${group===item.id?'selected':''}" data-action="group" data-group="${item.id}" aria-pressed="${group===item.id}"><span class="focus-option-icon" aria-hidden="true">${item.icon}</span><strong>${item.name}</strong><small>${scopedCards('all',item.id).length} signs</small></button>`).join('');
+      const categoryButtons=CATEGORIES.filter(item=>item.id==='all'||item.group===group||(group==='all'&&(item.group!=='personal'||data.personalCards.length))).map(item=>`<button class="category-pill-button ${cat===item.id?'selected':''}" data-action="category" data-category="${item.id}" aria-pressed="${cat===item.id}"><span class="pill-icon" aria-hidden="true">${item.icon}</span>${item.name}</button>`).join('');
+      return `<section class="screen"><div class="screen-scroll"><div class="home-head"><div class="wordmark"><span class="brand-mark">가</span> sign by sign</div><h1 class="home-title">Read the city,<br>one sign at a time.</h1><p class="home-sub">Travel signs, sorted by what you need first.</p></div><div class="focus-card"><div class="focus-copy"><div class="focus-label">Quick practice · ${n} ${signWord}</div><h2>See it outside.<br>Know it inside.</h2><p>Look at Korean street signs, then learn what they mean.</p></div><div class="focus-sign" aria-hidden="true"><img src="assets/signs/restroom.jpg" alt=""></div></div><div class="home-metrics"><strong>${seen}<small> / ${total}</small></strong><div class="metric-copy"><span>Signs explored</span><div class="progress-track" role="progressbar" aria-label="Signs explored" aria-valuenow="${seen}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?seen/total*100:0}%"></span></div></div>${pending?`<span class="metric-review">${pending} to review</span>`:''}</div>${active?`<button class="resume-card" data-action="resume"><span><strong>Continue your session</strong><small>Sign ${data.session.index+1} of ${data.session.cardIds.length}</small></span>${icon('chevron')}</button>`:''}<div class="section-head"><h3>Choose your travel focus</h3><span>${selectedCount} ${selectedCount===1?'sign':'signs'}</span></div><div class="focus-options" role="group" aria-label="Travel sign priority">${groupButtons}</div><p class="focus-description">${GROUPS.find(item=>item.id===group).description}</p><div class="category-pills" role="group" aria-label="Sign category">${categoryButtons}</div>${pending?`<button class="home-review" data-action="nav" data-screen="review"><span><strong>Review the signs you saved</strong><small>${pending} ready to revisit</small></span>${icon('chevron')}</button>`:''}</div><div class="home-actions"><button class="primary-btn" data-action="${active?'resume':'start-general'}">${active?'Continue session':done?`Practice ${n} ${signWord}`:`Start ${n} ${signWord}`} ${icon('arrow')}</button>${active?`<button class="ghost-btn" data-action="start-general">Start a new session</button>`:''}</div>${tabs('home')}</section>`;
     }
     function renderCard() {
       const session=data.session, card=activeCard();
       if(!session||!card) { ui.screen='home'; return renderHome(); }
       const index=session.index+1, total=session.cardIds.length;
+      const cardCategory=category(card.cat), priority=cardCategory.group==='essential'?'Must know':cardCategory.group==='explore'?'Explore more':'My sign';
       const stackedCards=session.cardIds.slice(session.index+1,session.index+3).map(findCard).filter(Boolean);
       const stack=stackedCards.map((next,depth)=>`<div class="stack-card stack-${depth+1}" aria-hidden="true"><img src="${signPhoto(next)}" alt=""></div>`).reverse().join('');
-      return `<section class="screen card-screen"><div class="session-head">${topbar(`Sign ${index} of ${total}`)}<div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${session.index/total*100}%"></span></div></div><div class="screen-scroll"><div class="card-intro"><h1>Daily sign goal</h1><span class="lesson-count">${index}/${total} Signs ✨</span></div><div class="card-stage" id="card-stage">${stack}<div class="photo-card" id="swipe-card" role="button" tabindex="0" aria-label="Sign reading ${escapeHtml(card.ko)}. Tap to enlarge; swipe left to see the meaning and save for review, or right to go to the next sign.">${photo(card)}<div class="photo-topline"><span class="photo-pill">📍 ${escapeHtml(card.place)}</span><span class="photo-pill essential">✦ Street Korean</span></div><div class="photo-caption"><span>Look & learn</span><h2>What does this sign mean?</h2><p>Swipe left to learn · right for next sign</p></div><span class="swipe-badge left">Save for review</span><span class="swipe-badge right">I know this</span></div></div><div class="card-hint">Tap photo to zoom · Left to learn · Right to skip</div></div><div class="action-area"><div class="choice-row"><button class="choice-btn unknown" data-action="choose" data-choice="unknown" aria-label="I don't know. Save for review and show the meaning"><span class="dock-disc">${icon('close')}</span><small>Review</small></button><button class="dock-btn audio" data-action="audio" data-id="${card.id}" aria-label="Listen to pronunciation"><span class="dock-disc">${icon('sound')}</span><small>Listen</small></button><button class="dock-btn zoom" data-action="zoom" aria-label="Enlarge sign photo"><span class="dock-disc">${icon('zoom')}</span><small>Zoom</small></button><button class="choice-btn known" data-action="choose" data-choice="known" aria-label="I know this sign. Go to the next sign"><span class="dock-disc">${icon('heart')}</span><small>I know</small></button></div></div></section>`;
+      return `<section class="screen card-screen"><div class="session-head">${topbar(`Sign ${index} of ${total}`)}<div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${session.index/total*100}%"></span></div></div><div class="screen-scroll"><div class="card-intro"><h1>${priority}</h1><span class="lesson-count">${index}/${total} ${total===1?'Sign':'Signs'} ✨</span></div><div class="card-stage" id="card-stage">${stack}<div class="photo-card" id="swipe-card" role="button" tabindex="0" aria-label="${priority}. ${cardCategory.name} sign reading ${escapeHtml(card.ko)}. Tap to enlarge; swipe left to see the meaning and save for review, or right to go to the next sign.">${photo(card)}<div class="photo-topline"><span class="photo-pill place-pill">📍 ${escapeHtml(card.place)}</span><span class="photo-pill sign-category ${cardCategory.group==='essential'?'essential':''}"><span class="sign-category-icon" aria-hidden="true">${cardCategory.icon}</span>${cardCategory.name}</span></div><div class="photo-caption"><span>Look & learn</span><h2>What does this sign mean?</h2><p>Swipe left to learn · right for next sign</p></div><span class="swipe-badge left">Save for review</span><span class="swipe-badge right">I know this</span></div></div><div class="card-hint">Tap photo to zoom · Left to learn · Right to skip</div></div><div class="action-area"><div class="choice-row"><button class="choice-btn unknown" data-action="choose" data-choice="unknown" aria-label="I don't know. Save for review and show the meaning"><span class="dock-disc">${icon('close')}</span><small>Review</small></button><button class="dock-btn audio" data-action="audio" data-id="${card.id}" aria-label="Listen to pronunciation"><span class="dock-disc">${icon('sound')}</span><small>Listen</small></button><button class="dock-btn zoom" data-action="zoom" aria-label="Enlarge sign photo"><span class="dock-disc">${icon('zoom')}</span><small>Zoom</small></button><button class="choice-btn known" data-action="choose" data-choice="known" aria-label="I know this sign. Go to the next sign"><span class="dock-disc">${icon('heart')}</span><small>I know</small></button></div></div></section>`;
     }
     function renderExplanation() {
       const detail=!!ui.detailId, card=detail?findCard(ui.detailId):activeCard(), session=data.session;
       if(!card) { ui.screen='home';return renderHome(); }
       const choice=selection(card), total=session?.cardIds.length||0, atEnd=!detail&&session.index===total-1;
       const title=detail?'Sign details':`Sign ${session.index+1} of ${total}`;
-      return `<section class="screen">${topbar(title,detail?'back-review':'close')}${detail?'':`<div class="explanation-head"><div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index+1}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(session.index+1)/total*100}%"></span></div></div>`}<div class="screen-scroll"><div class="explanation-body"><div class="result-chip ${choice==='unknown'?'review':''}">${detail?'Ready to revisit':choice==='unknown'?'Saved for review':'Nice, you knew it'}</div><div class="explanation-top"><button class="explanation-photo" data-action="zoom" aria-label="Enlarge sign photo">${photo(card)}</button><div class="explanation-meta"><div class="eyebrow">The sign says</div><h1 class="korean-word" lang="ko">${escapeHtml(card.ko)}</h1><button class="audio-btn" data-action="audio" data-id="${card.id}">${icon('sound')} Hear it</button></div></div>${ui.audioError?`<p class="inline-error">Audio isn't available. You can still read the sign.</p>`:''}<div class="meaning-card"><h3>Meaning</h3><strong>${escapeHtml(card.en)}</strong></div><div class="usage"><h3>Where you'll see it</h3><p>${escapeHtml(card.note)}</p></div>${detail?`<div class="choice-summary"><b>Marked for review</b></div>`:`<div class="choice-summary"><span>You chose: <b>${choice==='unknown'?"I don't know":"I know"}</b></span><button data-action="change-choice">Change choice</button></div>`}</div></div><div class="action-area"><button class="primary-btn" data-action="${detail?'back-review':atEnd?'finish':'next'}">${detail?'Back to review':atEnd?'Finish':'Next sign'} ${icon('arrow')}</button></div></section>`;
+      const backLabel=ui.detailOrigin==='collection'?'Back to My signs':'Back to review';
+      return `<section class="screen">${topbar(title,detail?'back-detail':'close')}${detail?'':`<div class="explanation-head"><div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index+1}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(session.index+1)/total*100}%"></span></div></div>`}<div class="screen-scroll"><div class="explanation-body"><div class="result-chip ${choice==='unknown'?'review':''}">${detail?card.source==='personal'?'Your discovery':'Ready to revisit':choice==='unknown'?'Saved for review':'Nice, you knew it'}</div><div class="explanation-top"><button class="explanation-photo" data-action="zoom" aria-label="Enlarge sign photo">${photo(card)}</button><div class="explanation-meta"><div class="eyebrow">The sign says</div><h1 class="korean-word" lang="ko">${escapeHtml(card.ko)}</h1><button class="audio-btn" data-action="audio" data-id="${card.id}">${icon('sound')} Hear it</button></div></div>${ui.audioError?`<p class="inline-error">Audio isn't available. You can still read the sign.</p>`:''}<div class="meaning-card"><h3>Meaning</h3><strong>${escapeHtml(card.en)}</strong></div><div class="usage"><h3>Where you'll see it</h3><p>${escapeHtml(card.note)}</p></div>${detail?`<div class="choice-summary"><b>${card.source==='personal'?escapeHtml(card.place):'Marked for review'}</b></div>`:`<div class="choice-summary"><span>You chose: <b>${choice==='unknown'?"I don't know":"I know"}</b></span><button data-action="change-choice">Change choice</button></div>`}</div></div><div class="action-area"><button class="primary-btn" data-action="${detail?'back-detail':atEnd?'finish':'next'}">${detail?backLabel:atEnd?'Finish':'Next sign'} ${icon('arrow')}</button></div></section>`;
     }
     function renderSummary() {
       const summary=data.lastSummary||{known:0,unknown:0,completed:0,unknownIds:[]};
@@ -396,8 +417,20 @@
       const cards=reviewCards();
       return `<section class="screen"><div class="screen-scroll"><div class="review-head"><div class="eyebrow">Your collection</div><h1>Review</h1><p>${cards.length} sign${cards.length===1?'':'s'} to review</p></div>${cards.length?`<div class="review-list">${cards.map(card=>`<button class="review-row" data-action="detail" data-id="${card.id}"><img class="review-thumb" src="${signPhoto(card)}" alt=""><span class="texts"><strong lang="ko">${escapeHtml(card.ko)}</strong><small>${escapeHtml(card.en)} · ${category(card.cat).name}</small></span>${icon('chevron')}</button>`).join('')}</div>`:`<div class="empty-state"><div class="empty-illustration" aria-hidden="true">🪴</div><h2>No signs to review yet.</h2><p>Signs you mark “I don't know” will appear here.</p><button class="secondary-btn" data-action="nav" data-screen="home">Learn signs ${icon('arrow')}</button></div>`}</div>${cards.length?`<div class="action-area" style="padding-bottom:9px"><button class="primary-btn" data-action="start-review">Review now ${icon('arrow')}</button></div>`:''}${tabs('review')}</section>`;
     }
+    function renderCapture() {
+      return `<section class="screen"><div class="screen-scroll capture-page"><div class="eyebrow">Your street discoveries</div><h1>Collect a sign you found.</h1><p>Photograph a Korean sign. We’ll suggest what it says and means, then you can save it as a swipe card.</p><div class="capture-hero"><div class="capture-hero-icon">${icon('camera')}</div><strong>See it. Save it. Remember it.</strong><span>Your photo becomes the front of the card.</span></div><div class="capture-steps"><span>1 · Take a photo</span><span>2 · Check AI result</span><span>3 · Save & swipe</span></div><p class="capture-note">${window.Capacitor?.isNativePlatform?.()?'Korean text and English meaning are suggested on your device. Check them before saving.':'Your photo is sent to AI for analysis. Check its Korean reading and English meaning before saving.'}</p><input id="capture-file" class="sr-only" type="file" accept="image/*" capture="environment"></div><div class="action-area"><button class="primary-btn" data-action="take-photo" ${ui.capturing?'disabled':''}>${ui.capturing?'Opening camera…':`Take a sign photo ${icon('camera')}`}</button></div>${tabs('capture')}</section>`;
+    }
+    function renderCaptureDraft() {
+      const draft=ui.captureDraft;if(!draft) return renderCapture();
+      const categoryField=`<label class="capture-field">Sign category <select data-draft="cat" ${ui.analyzing?'disabled':''}><option value="">Choose a category</option>${CATEGORIES.filter(item=>!['all','personal'].includes(item.id)).map(item=>`<option value="${item.id}" ${draft.cat===item.id?'selected':''}>${item.icon} ${item.name}${item.group==='essential'?' · Must know':''}</option>`).join('')}</select></label>`;
+      return `<section class="screen">${topbar('New sign card','cancel-capture')}<div class="screen-scroll capture-draft"><div class="draft-photo"><img src="${escapeHtml(draft.imageUrl)}" alt="Your newly photographed Korean sign"></div><div class="draft-fields"><div class="eyebrow">Check the result</div><h1>${ui.analyzing?'Reading your sign…':'Make this sign yours.'}</h1>${ui.analyzing?'<div class="analysis-status" role="status"><span class="analysis-spinner" aria-hidden="true"></span><span>AI is reading the Korean sign and its meaning…</span></div>':''}${draft.context&&!ui.analyzing?`<div class="analysis-result"><strong>${draft.uncertain?'AI suggestion · uncertain':'AI suggestion'}</strong><p>${escapeHtml(draft.context)}</p>${draft.uncertainty?`<small>${escapeHtml(draft.uncertainty)}</small>`:''}</div>`:''}${draft.ocrError?`<p class="capture-error" role="alert">${escapeHtml(draft.ocrError)}</p>`:''}${draft.candidates.length&&!ui.analyzing?`<div class="candidate-list" role="group" aria-label="Recognized Korean text">${draft.candidates.map((word,i)=>`<button class="candidate ${draft.ko===word?'selected':''}" data-action="candidate" data-index="${i}" lang="ko">${escapeHtml(word)}</button>`).join('')}</div>`:''}${!isNativeApp()&&!ui.analyzing?`<button class="translate-link" data-action="analyze-draft">${draft.ocrError?'Retry AI analysis':'Analyze photo again'}</button>`:''}<label class="capture-field">Korean on the sign <input data-draft="ko" lang="ko" maxlength="80" value="${escapeHtml(draft.ko)}" placeholder="AI will suggest this" autocomplete="off" ${ui.analyzing?'disabled':''}></label>${isNativeApp()?`<button class="translate-link" data-action="translate-draft" ${ui.translating||!draft.ko.trim()?'disabled':''}>${ui.translating?'Translating…':'Suggest English meaning'}</button>`:''}<label class="capture-field">English meaning <input data-draft="en" maxlength="120" value="${escapeHtml(draft.en)}" placeholder="AI will suggest this" autocomplete="off" ${ui.analyzing?'disabled':''}></label>${categoryField}<label class="capture-field">Where you saw it <input data-draft="place" maxlength="80" value="${escapeHtml(draft.place)}" placeholder="e.g. Hongdae, Seoul" autocomplete="off"></label><label class="capture-field">Memory note (optional) <textarea data-draft="note" maxlength="240" placeholder="What will help you remember it?">${escapeHtml(draft.note)}</textarea></label><p class="capture-note">AI can misread signs. Check the Korean and English before saving.</p></div></div><div class="action-area"><button class="primary-btn" data-action="save-capture" ${ui.analyzing?'disabled':''}>Save to My signs ${icon('arrow')}</button></div></section>`;
+    }
+    function renderCollection() {
+      const cards=data.personalCards;
+      return `<section class="screen"><div class="screen-scroll"><div class="review-head"><div class="eyebrow">Your own discoveries</div><h1>My signs</h1><p>${cards.length} sign${cards.length===1?'':'s'} collected on your walks</p></div>${cards.length?`<div class="review-list">${cards.map(card=>`<div class="personal-row"><button class="review-row" data-action="detail" data-id="${escapeHtml(card.id)}"><img class="review-thumb" src="${escapeHtml(signPhoto(card))}" alt=""><span class="texts"><strong lang="ko">${escapeHtml(card.ko)}</strong><small>${escapeHtml(card.en)} · ${escapeHtml(card.place)}</small></span>${icon('chevron')}</button><button class="personal-delete" data-action="delete-personal-dialog" data-id="${escapeHtml(card.id)}" aria-label="Delete ${escapeHtml(card.ko)}">${icon('close')}</button></div>`).join('')}</div>`:`<div class="empty-state"><div class="empty-illustration" aria-hidden="true">📷</div><h2>Your collection starts outside.</h2><p>Capture a sign you encounter and it will appear here.</p><button class="secondary-btn" data-action="nav" data-screen="capture">Capture a sign ${icon('camera')}</button></div>`}</div>${cards.length?`<div class="action-area"><button class="primary-btn" data-action="start-personal">Practice my signs ${icon('arrow')}</button></div>`:''}${tabs('collection')}</section>`;
+    }
     function renderSettings() {
-      return `<section class="screen"><div class="screen-scroll settings-body"><h1>Settings</h1><div class="setting-group"><h3>Learning</h3><button class="setting-row" data-action="auto-audio" role="switch" aria-checked="${data.autoAudio}"><span><strong>Play pronunciation automatically</strong><small>Hear the word after every reveal</small></span><span class="switch ${data.autoAudio?'on':''}"></span></button></div><div class="setting-group"><h3>About your data</h3><p class="setting-note">Your progress stays on this device. Deleting the app may remove it.</p><button class="setting-row" data-action="reset-dialog"><span><strong>Reset learning progress</strong><small>Remove answers, reviews and your current session</small></span>${icon('chevron')}</button></div><div class="setting-group"><h3>About</h3><button class="setting-row" data-action="privacy"><span><strong>Privacy</strong><small>How this prototype uses data</small></span>${icon('chevron')}</button><div class="setting-row" aria-label="Prototype version 0.1"><span><strong>Version</strong><small>Interactive prototype 0.1</small></span></div></div></div>${tabs('settings')}</section>`;
+      return `<section class="screen"><div class="screen-scroll settings-body"><h1>Settings</h1><div class="setting-group"><h3>Learning</h3><button class="setting-row" data-action="auto-audio" role="switch" aria-checked="${data.autoAudio}"><span><strong>Play pronunciation automatically</strong><small>Hear the word after every reveal</small></span><span class="switch ${data.autoAudio?'on':''}"></span></button></div><div class="setting-group"><h3>About your data</h3><p class="setting-note">Your progress stays on this device. Deleting the app may remove it.</p><button class="setting-row" data-action="reset-dialog"><span><strong>Reset learning progress</strong><small>Remove answers, reviews and your current session. Keep My signs</small></span>${icon('chevron')}</button></div><div class="setting-group"><h3>About</h3><button class="setting-row" data-action="privacy"><span><strong>Privacy</strong><small>How photos and progress stay on this device</small></span>${icon('chevron')}</button><div class="setting-row" aria-label="Prototype version 0.1"><span><strong>Version</strong><small>iOS beta 0.2</small></span></div></div></div>${tabs('settings')}</section>`;
     }
     function renderViewer() {
       if(!ui.viewer) return '';
@@ -412,29 +445,134 @@
       }
       if(ui.modal.type==='replace') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Start a new session"><h2>Start a new session?</h2><p>Your current session will end. Your answers so far will stay saved.</p><div class="dialog-actions"><button class="secondary-btn" data-action="dismiss-modal">Keep current</button><button class="primary-btn" data-action="confirm-replace">Start new</button></div></div></div>`;
       if(ui.modal.type==='reset') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Reset learning progress"><h2>Reset learning progress?</h2><p>This removes your answers, review list, and current session from this device. You can't undo it.</p><div class="dialog-actions"><button class="secondary-btn" data-action="dismiss-modal">Cancel</button><button class="danger-btn" data-action="confirm-reset">Reset progress</button></div></div></div>`;
-      if(ui.modal.type==='privacy') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Privacy"><h2>Privacy</h2><p>This local prototype does not use an account, camera, location, analytics, or network service. Your learning choices stay in this browser's local storage. You can erase them in Settings.</p><button class="secondary-btn" data-action="dismiss-modal">Close</button></div></div>`;
+      if(ui.modal.type==='delete-personal') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Delete your sign"><h2>Delete this sign?</h2><p>The photo and card will be removed from this device.</p><div class="dialog-actions"><button class="secondary-btn" data-action="dismiss-modal">Cancel</button><button class="danger-btn" data-action="confirm-delete-personal">Delete</button></div></div></div>`;
+      if(ui.modal.type==='privacy') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Privacy"><h2>Privacy</h2><p>In the web version, a photo you choose is sent to OpenAI for sign analysis. Your saved cards and learning choices stay in this browser. In the iOS app, OCR and translation run on your device; translation may download a language model. No account is required.</p><button class="secondary-btn" data-action="dismiss-modal">Close</button></div></div>`;
       return '';
     }
     function render() {
-      const view={onboarding:renderOnboarding,home:renderHome,card:renderCard,explanation:renderExplanation,summary:renderSummary,review:renderReview,settings:renderSettings}[ui.screen]||renderHome;
+      const view={onboarding:renderOnboarding,home:renderHome,card:renderCard,explanation:renderExplanation,summary:renderSummary,review:renderReview,capture:renderCapture,captureDraft:renderCaptureDraft,collection:renderCollection,settings:renderSettings}[ui.screen]||renderHome;
       app.innerHTML=view()+renderViewer()+renderModal()+(ui.toast?`<div class="toast" role="status">${escapeHtml(ui.toast)}</div>`:'');
       if(ui.screen==='card') attachSwipe();
       if(ui.viewer) {attachViewer();app.querySelector('.photo-viewer .icon-btn')?.focus({preventScroll:true});}
       else if(ui.modal) app.querySelector('[role="dialog"] button')?.focus({preventScroll:true});
     }
-    function orderCards(mode,cat) {
+    function orderCards(mode,cat,group=data.group) {
       if(mode==='review') return reviewCards();
-      const cards=scopedCards(cat), prior=data.progress;
+      if(mode==='personal') return data.personalCards;
+      const cards=scopedCards(cat,group), prior=data.progress;
       const byAge=(a,b)=>(prior[a.id]?.at||0)-(prior[b.id]?.at||0)||a.id.localeCompare(b.id);
       const review=cards.filter(card=>prior[card.id]?.needsReview).sort(byAge);
       const newOnes=cards.filter(card=>!prior[card.id]?.choice).sort((a,b)=>CARDS.indexOf(a)-CARDS.indexOf(b));
       const known=cards.filter(card=>prior[card.id]?.choice&&!prior[card.id]?.needsReview).sort(byAge);
       return [...review,...newOnes,...known];
     }
+    const isNativeApp = () => !!window.Capacitor?.isNativePlatform?.();
+    async function translateDraft() {
+      const draft=ui.captureDraft, korean=draft?.ko.trim();
+      if(!draft||!korean||!isNativeApp()) {
+        if(!isNativeApp()) showToast('Enter the English meaning in this browser preview.');
+        return;
+      }
+      ui.translating=true;render();
+      try {
+        const {translateSign}=await import('./native-capture.js');
+        const english=await translateSign(korean);
+        if(ui.captureDraft===draft&&draft.ko.trim()===korean) draft.en=english;
+      } catch {
+        showToast('Translation unavailable. You can enter the meaning yourself.');
+      } finally {ui.translating=false;render();}
+    }
+    async function startCapture() {
+      if(ui.capturing) return;
+      if(!isNativeApp()) {app.querySelector('#capture-file')?.click();return;}
+      ui.capturing=true;render();
+      try {
+        const {captureSign}=await import('./native-capture.js');
+        const photo=await captureSign();
+        ui.captureDraft={...photo,ko:photo.candidates[0]||'',en:'',cat:'',place:'',note:''};
+        ui.screen='captureDraft';
+        render();focusHeading();
+        if(ui.captureDraft.ko) translateDraft();
+      } catch (error) {
+        if(!/cancel/i.test(error?.message||'')) showToast('Could not take a photo. Check camera access and try again.');
+      } finally {ui.capturing=false;render();}
+    }
+    async function loadBrowserPhoto(file) {
+      if(!file||!file.type.startsWith('image/')) return;
+      try {
+        const image=await createImageBitmap(file);
+        const canvas=document.createElement('canvas');
+        const makeImage=(max,quality)=>{const scale=Math.min(1,max/Math.max(image.width,image.height));canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',quality);};
+        const analysisImage=makeImage(1600,.78);
+        const imagePath=makeImage(900,.68);
+        image.close();
+        ui.captureDraft={imagePath,imageUrl:imagePath,analysisImage,candidates:[],ocrError:'',ko:'',en:'',cat:'',place:'',note:'',context:'',uncertain:false,uncertainty:''};
+        ui.screen='captureDraft';render();focusHeading();
+        await analyzeBrowserDraft();
+      } catch {showToast('Could not open that photo. Try another image.');}
+      finally {const input=app.querySelector('#capture-file');if(input)input.value='';}
+    }
+    async function analyzeBrowserDraft(focus='') {
+      const draft=ui.captureDraft;
+      if(!draft||ui.analyzing)return;
+      if(location.protocol==='file:') {
+        draft.ocrError='AI analysis needs the local web server. Run npm run dev:web and open http://127.0.0.1:8765/design.html. You can still enter the details here.';
+        render();return;
+      }
+      ui.analyzing=true;draft.ocrError='';render();
+      try {
+        const response=await fetch('/api/analyze-sign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:draft.analysisImage,focus})});
+        const result=await response.json();
+        if(!response.ok) throw new Error(result.error||'AI analysis failed. Try again.');
+        if(ui.captureDraft!==draft)return;
+        draft.ko=result.found?result.ko:'';
+        draft.en=result.found?result.en:'';
+        if(result.found&&result.category)draft.cat=result.category;
+        draft.context=result.found?result.context:'';
+        if(result.found&&!draft.note.trim())draft.note=result.context||'';
+        draft.candidates=result.found?result.candidates:[];
+        draft.uncertain=!!result.uncertain;
+        draft.uncertainty=result.uncertainty||'';
+        if(!result.found) draft.ocrError='No readable Korean sign was found. Try a clearer photo or enter the words yourself.';
+      } catch(error) {
+        if(ui.captureDraft===draft)draft.ocrError=error.message||'AI analysis failed. Try again.';
+      } finally {if(ui.captureDraft===draft){ui.analyzing=false;render();}}
+    }
+    async function discardCapture() {
+      const draft=ui.captureDraft;
+      ui.captureDraft=null;ui.translating=false;ui.analyzing=false;
+      navigate('capture');
+      if(draft&&isNativeApp()) {
+        try {const {deleteSignPhoto}=await import('./native-capture.js');await deleteSignPhoto(draft.imagePath);} catch {}
+      }
+    }
+    function saveCapture() {
+      const draft=ui.captureDraft;if(!draft||ui.analyzing)return;
+      const ko=draft.ko.trim().replace(/\s+/g,' '),en=draft.en.trim();
+      if(!/[가-힣]/.test(ko)){showToast('Enter Korean text from the sign.');return;}
+      if(!en){showToast('Add an English meaning before saving.');return;}
+      if(!CATEGORIES.some(item=>item.id===draft.cat&&item.group!=='all'&&item.group!=='personal')){showToast('Choose a sign category before saving.');return;}
+      const card={id:`personal-${crypto.randomUUID()}`,source:'personal',cat:draft.cat,ko:ko.slice(0,80),en:en.slice(0,120),place:draft.place.trim().slice(0,80)||'My street discovery',note:draft.note.trim().slice(0,240)||`A sign I spotted: ${ko}`,imagePath:draft.imagePath,createdAt:Date.now()};
+      data.personalCards.unshift(card);CARDS.push(card);
+      if(!save()){data.personalCards.shift();CARDS.pop();return;}
+      ui.captureDraft=null;navigate('collection');showToast('Saved to My signs. Ready to swipe!');
+    }
+    async function deletePersonalCard() {
+      const id=ui.modal?.id,card=data.personalCards.find(item=>item.id===id);
+      if(!card)return;
+      const oldCards=[...data.personalCards],oldSession=data.session,oldProgress=data.progress[id];
+      data.personalCards=data.personalCards.filter(item=>item.id!==id);
+      data.session?.cardIds.includes(id)&&(data.session=null);
+      delete data.progress[id];
+      const index=CARDS.findIndex(item=>item.id===id);if(index>=0)CARDS.splice(index,1);
+      if(!save()) {data.personalCards=oldCards;data.session=oldSession;if(oldProgress)data.progress[id]=oldProgress;if(index>=0)CARDS.splice(index,0,card);return;}
+      ui.modal=null;render();showToast('Sign removed.');
+      if(isNativeApp()) {try {const {deleteSignPhoto}=await import('./native-capture.js');await deleteSignPhoto(card.imagePath);} catch {}}
+    }
     function beginSession(mode,cat) {
       const cardIds=orderCards(mode,cat).slice(0,10).map(card=>card.id);
       if(!cardIds.length) { showToast('No signs available yet.'); return; }
-      data.session={mode,category:cat,cardIds,index:0,phase:'card',responses:{},autoPlayed:[]};
+      data.session={mode,category:cat,group:mode==='general'?data.group:null,cardIds,index:0,phase:'card',responses:{},autoPlayed:[]};
       if(save()) { ui.screen='card';ui.detailId=null;ui.modal=null;render();focusHeading();announce('Practice started. Sign 1 of '+cardIds.length); }
     }
     function requestSession(mode,cat) {
@@ -493,6 +631,10 @@
     let currentAudio=null;
     function playAudio(card) {
       if(currentAudio) {currentAudio.pause();currentAudio=null;}
+      if(card.source==='personal'||card.id==='nosmoking') {
+        if(!('speechSynthesis' in window)){showToast('Pronunciation is unavailable on this device.');return;}
+        speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(card.ko);utterance.lang='ko-KR';utterance.rate=.85;speechSynthesis.speak(utterance);return;
+      }
       const audio=new Audio(TYPECAST_AUDIO_READY ? `assets/audio/typecast/${card.id}.mp3` : `assets/audio/${card.id}.wav`);currentAudio=audio;
       let reported=false;
       const failed=()=>{if(reported)return;reported=true;ui.audioError=true;if(ui.screen==='card')showToast('Audio is unavailable.');else render();};
@@ -501,11 +643,12 @@
     }
     let toastTimer;
     function showToast(message) {ui.toast=message;render();clearTimeout(toastTimer);toastTimer=setTimeout(()=>{ui.toast=null;render();},2800);}
-    function navigate(screen) { if(currentAudio){currentAudio.pause();currentAudio=null;}ui.screen=screen;ui.detailId=null;ui.modal=null;ui.viewer=null;ui.audioError=false;render();focusHeading(); }
+    function navigate(screen) { if(currentAudio){currentAudio.pause();currentAudio=null;}window.speechSynthesis?.cancel();ui.screen=screen;ui.detailId=null;ui.modal=null;ui.viewer=null;ui.audioError=false;render();focusHeading(); }
     function closeCurrent() {
       if(ui.modal){ui.modal=null;render();return;}
       if(ui.viewer){ui.viewer=null;render();return;}
-      if(ui.screen==='explanation'&&ui.detailId){ui.detailId=null;navigate('review');return;}
+      if(ui.screen==='captureDraft'){discardCapture();return;}
+      if(ui.screen==='explanation'&&ui.detailId){ui.detailId=null;navigate(ui.detailOrigin);return;}
       if(ui.screen==='card'||ui.screen==='explanation'||ui.screen==='summary'){navigate('home');return;}
       if(ui.screen!=='home') navigate('home');
     }
@@ -566,16 +709,27 @@
       if(action==='onboard'){data.onboarded=true;save();navigate('home');}
       else if(action==='nav') navigate(target.dataset.screen);
       else if(action==='category'){data.category=target.dataset.category;save();render();app.querySelector(`[data-category="${data.category}"]`)?.focus({preventScroll:true});}
+      else if(action==='group'){data.group=target.dataset.group;data.category='all';save();render();app.querySelector(`[data-group="${data.group}"]`)?.focus({preventScroll:true});}
       else if(action==='resume'){ui.screen=data.session?.phase==='explanation'?'explanation':'card';render();focusHeading();}
       else if(action==='start-general') requestSession('general',data.category);
       else if(action==='start-review') requestSession('review','all');
+      else if(action==='start-personal') requestSession('personal','all');
+      else if(action==='take-photo') startCapture();
+      else if(action==='cancel-capture') discardCapture();
+      else if(action==='candidate'){ui.captureDraft.ko=ui.captureDraft.candidates[Number(target.dataset.index)]||'';ui.captureDraft.en='';render();if(isNativeApp())translateDraft();else analyzeBrowserDraft(ui.captureDraft.ko);}
+      else if(action==='analyze-draft') analyzeBrowserDraft();
+      else if(action==='translate-draft') translateDraft();
+      else if(action==='save-capture') saveCapture();
+      else if(action==='delete-personal-dialog'){ui.modal={type:'delete-personal',id:target.dataset.id};render();}
+      else if(action==='confirm-delete-personal') deletePersonalCard();
       else if(action==='confirm-replace'){const {mode,cat}=ui.modal;ui.modal=null;beginSession(mode,cat);}
       else if(action==='choose') choose(target.dataset.choice);
       else if(action==='next') nextSign();
       else if(action==='finish') finishSession();
       else if(action==='close') closeCurrent();
       else if(action==='back-review') navigate('review');
-      else if(action==='detail'){ui.detailId=target.dataset.id;ui.audioError=false;ui.screen='explanation';render();focusHeading();}
+      else if(action==='back-detail') navigate(ui.detailOrigin);
+      else if(action==='detail'){ui.detailId=target.dataset.id;ui.detailOrigin=ui.screen;ui.audioError=false;ui.screen='explanation';render();focusHeading();}
       else if(action==='zoom'){ui.viewer=(ui.detailId||activeCard()?.id);ui.zoomScale=1;ui.zoomX=ui.zoomY=0;render();}
       else if(action==='close-viewer'){ui.viewer=null;render();}
       else if(action==='zoom-in'||action==='zoom-out'){ui.zoomScale=Math.max(1,Math.min(3,ui.zoomScale+(action==='zoom-in'?.5:-.5)));if(ui.zoomScale===1)ui.zoomX=ui.zoomY=0;applyViewerTransform();}
@@ -585,8 +739,18 @@
       else if(action==='audio') playAudio(findCard(target.dataset.id));
       else if(action==='auto-audio'){data.autoAudio=!data.autoAudio;save();render();}
       else if(action==='reset-dialog'){ui.modal={type:'reset'};render();}
-      else if(action==='confirm-reset'){const onboarded=data.onboarded;data=defaults();data.onboarded=onboarded;save();ui.modal=null;ui.screen='settings';showToast('Progress reset');}
+      else if(action==='confirm-reset'){const onboarded=data.onboarded,personalCards=data.personalCards;data=defaults();data.onboarded=onboarded;data.personalCards=personalCards;save();ui.modal=null;ui.screen='settings';showToast('Progress reset');}
       else if(action==='privacy'){ui.modal={type:'privacy'};render();}
+    });
+    app.addEventListener('input',event=>{
+      const key=event.target.dataset.draft;
+      if(key&&ui.captureDraft&&['ko','en','cat','place','note'].includes(key)) {
+        if(key==='ko'&&ui.captureDraft.ko!==event.target.value){ui.captureDraft.en='';const english=app.querySelector('[data-draft="en"]');if(english)english.value='';}
+        ui.captureDraft[key]=event.target.value;
+      }
+    });
+    app.addEventListener('change',event=>{
+      if(event.target.id==='capture-file') loadBrowserPhoto(event.target.files?.[0]);
     });
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCurrent();}else if(ui.screen==='card'&&!ui.modal&&!ui.viewer){if(event.key==='ArrowLeft')choose('unknown');if(event.key==='ArrowRight')choose('known');}});
     history.pushState({prototype:true},'','#prototype');

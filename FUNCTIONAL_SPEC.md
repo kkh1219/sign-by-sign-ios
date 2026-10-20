@@ -1,6 +1,6 @@
 # 간판 한국어 학습 앱 — 인터랙티브 프로토타입 기능 명세
 
-버전 1.2 · 2026-10-20 · 디자이너 전달용
+버전 1.4 · 2026-10-20 · 디자이너 전달용
 
 ## 1. 목적과 적용 범위
 
@@ -11,15 +11,16 @@
 ### 프로토타입 범위
 
 - 영어 UI와 영어 뜻풀이, 한국어 간판 원문. 언어 선택 기능은 없다.
-- 회원가입, 위치·카메라 권한, 서버 연결 없이 동작한다.
-- 예시 간판 20개와 카드별 고유 사진 20장, 6개 범주를 사용한다. 한 세션은 최대 10개다.
+- 회원가입과 서버 계정 없이 동작한다. iOS 앱에서 개인 간판 촬영 시에만 카메라 권한을 요청한다.
+- 여행에 필요한 예시 간판 21개와 카드별 고유 사진 21장을 사용한다. 상위 범주는 `꼭 알아야 하는 것`과 `여행 중 찾는 곳`이며, 세부 범주를 골라 학습한다. 한 세션은 최대 10개다.
 - 학습 기록, 설정, 진행 중 세션을 해당 브라우저의 로컬 저장소에 보존한다.
 - 온보딩, 홈, 사진 학습, 뜻풀이, 세션 완료, 복습 목록, 설정, 사진 확대와 필요한 확인 대화상자를 연결한다.
-- 발음 재생은 카드별 Typecast 은경 MP3 파일 20개를 로컬에서 재생한다. 네트워크 연결은 필요하지 않다.
+- 기존 20개 카드의 발음은 Typecast 은경 MP3를 로컬에서 재생한다. 새 금연구역 카드와 직접 등록한 카드는 기기 한국어 음성 합성을 사용한다.
+- iOS 앱에서는 사진 촬영 → 한국어 OCR 후보 선택·수정 → 영어 뜻 확인·수정 → 개인 카드 저장 → 스와이프 학습을 제공한다. 웹에서는 사진 업로드 → AI가 간판의 한국어·영어 뜻·맥락을 제안 → 사용자 확인·수정 → 저장 흐름을 제공한다.
 
 ### 범위 밖
 
-계정·동기화, 사용자 사진 촬영과 OCR, 위치 기반 간판 찾기, 알림, 유료 결제, 자동 난이도 조절, 소셜 기능, 분석 수집은 프로토타입에 넣지 않는다.
+계정·동기화, 위치 기반 간판 찾기, 알림, 유료 결제, 자동 난이도 조절, 소셜 기능, 분석 수집은 이번 버전에 넣지 않는다.
 
 ## 2. 제품 결정
 
@@ -90,7 +91,7 @@ S02는 사진을 중심으로 한 전체 화면 학습 상태다. 사진을 작�
 ### 5.1 첫 학습
 
 1. 처음 방문하면 S00을 보여준다. 시작하면 온보딩 완료 상태를 저장하고 S01로 이동한다.
-2. S01에서 전체 또는 한 범주를 선택한다. 범주만 바꾸는 행위는 세션을 시작하거나 기존 세션을 삭제하지 않는다.
+2. S01에서 먼저 `꼭 알아야 하는 것`, `여행 중 찾는 곳`, `전체` 중 하나를 선택하고 필요하면 세부 범주를 고른다. 선택 변경만으로 세션을 시작하거나 기존 세션을 삭제하지 않는다.
 3. 학습 시작 시 카드 ID 목록을 확정하고 S02의 첫 사진을 연다.
 4. 사용자는 사진을 보고 왼쪽/오른쪽 스와이프 또는 버튼으로 응답한다.
 5. 모름이면 S03에서 뜻을 확인한다. 사진 확대, 오디오 재생, 선택 수정은 선택 사항이다. 다음을 누르면 다음 S02로 간다. 마지막 카드에서는 완료를 눌러 S04로 간다.
@@ -119,14 +120,14 @@ S04에 복습 대상이 하나라도 있으면 복습 이동을 우선 행동으
 ### S01 홈
 
 - 전체 학습 완료 수는 고유 카드 기준으로 계산한다. 동일 카드를 여러 번 본 것은 한 개로 센다.
-- 범주는 전체, 교통, 음식·음료, 쇼핑, 일상, 안전, 숙박의 7개 선택지다.
-- 현재 선택한 범주를 저장하고 다시 방문했을 때 유지한다.
+- 상위 학습 선택은 `꼭 알아야 하는 것`(기본), `여행 중 찾는 곳`, `전체`의 3개다. 꼭 알아야 하는 것에는 교통·화장실·안전/규칙·건강을, 여행 중 찾는 곳에는 음식점·카페·쇼핑·관광지·숙박을 둔다. 전체에서는 모든 세부 범주와 내 간판을 고를 수 있다.
+- 상위 선택을 바꾸면 세부 선택을 `해당 상위 범주의 전체`로 초기화한다. 현재 선택한 상위·세부 범주를 저장하고 다시 방문했을 때 유지한다. 진행 중인 세션의 카드 순서는 바꾸지 않는다.
 - 진행 중 세션이 있으면 이어 하기와 새 세션 시작을 구분한다.
 - 복습 대상 수가 1개 이상이면 복습 진입을 제공한다.
 
 ### S02 사진 학습
 
-- 현재 카드 번호/전체 카드 수, 범주, 좌/우 의미가 알 수 있어야 한다.
+- 현재 카드 번호/전체 카드 수, `꼭 알아야 하는 것` 여부, 간단한 세부 범주 아이콘과 이름, 좌/우 의미가 알 수 있어야 한다. 범주 표시는 목표 간판 글자를 가리지 않는 사진의 빈 공간에 둔다.
 - 사진의 목표 글자를 가리지 않고 전체 사진을 표시한다.
 - 사진 탭은 S08을 열고, 사진 좌/우 스와이프는 선택한다.
 - 버튼 선택과 스와이프는 같은 기록·전환을 만든다.
@@ -171,7 +172,7 @@ S04에 복습 대상이 하나라도 있으면 복습 이동을 우선 행동으
 
 | 데이터 | 필수 필드·의미 |
 |---|---|
-| 카드 | 고유 ID, 범주, 사진, 사진 속 목표 표현 영역, 한국어 원문, 영어 뜻, 사용 맥락, 오디오, 접근성 설명 |
+| 카드 | 고유 ID, 상위·세부 범주, 사진, 사진 속 목표 표현 영역, 한국어 원문, 영어 뜻, 사용 맥락, 오디오, 접근성 설명 |
 | 카드별 기록 | 마지막 선택(없음/모름/앎), 복습 필요 여부, 마지막 응답 시각 |
 | 세션 | 유형(일반/복습), 선택 범주, 고정된 카드 ID 순서, 현재 인덱스, 단계(사진/뜻풀이), 이번 세션 응답 |
 | 설정 | 온보딩 완료, 마지막 범주, 자동 재생 여부 |
@@ -182,30 +183,31 @@ S04에 복습 대상이 하나라도 있으면 복습 이동을 우선 행동으
 
 ## 8. 프로토타입 예시 콘텐츠
 
-프로토타입에는 카드별로 생성한 여행지·거리 사진 20장과 Typecast 은경 발음 MP3 20개가 있다. 사진 안에는 목표 한국어 표현이 실제 간판의 일부로 보여야 하며, 앱에서 글자를 별도로 합성하지 않는다. 이미지는 실제 장소를 촬영한 증거 자료가 아니라 학습용으로 생성한 장면이다.
+프로토타입에는 카드별로 생성한 여행지·거리 사진 21장과 기존 카드용 Typecast 은경 발음 MP3 20개가 있다. 금연구역 카드는 기기 한국어 음성 합성을 사용한다. 사진 안에는 목표 한국어 표현이 간판의 일부로 보여야 하며, 앱에서 글자를 별도로 합성하지 않는다. 이미지는 실제 장소를 촬영한 증거 자료가 아니라 학습용으로 생성한 장면이다.
 
-| ID | 범주 | 한국어 | 영어 뜻 | 사진 파일 | 사용 맥락 한 문장 |
+| ID | 상위 / 세부 범주 | 한국어 | 영어 뜻 | 사진 파일 | 사용 맥락 한 문장 |
 |---|---|---|---|---|---|
-| exit | 교통 | 출구 | Exit | exit.jpg | Follow this sign to leave a station or building. |
-| takeout | 음식·음료 | 포장 가능 | Takeaway available | takeout.jpg | You can order food or drinks to take away. |
-| pharmacy | 일상 | 약국 | Pharmacy | pharmacy.jpg | Look for this word when you need medicine. |
-| noentry | 안전 | 출입 금지 | No entry | noentry.jpg | Do not go through this entrance or into this area. |
-| sale | 쇼핑 | 할인 | Sale / discount | sale.jpg | A price reduction is available here. |
-| checkin | 숙박 | 체크인 | Check-in | checkin.jpg | Go here when you arrive at your hotel. |
-| transfer | 교통 | 환승 | Transfer | transfer.jpg | Follow this sign to change trains or lines. |
-| open | 음식·음료 | 영업중 | Open | open.jpg | This shop or restaurant is open for business. |
-| restroom | 일상 | 화장실 | Restroom | restroom.jpg | Follow this sign to find a toilet. |
-| slippery | 안전 | 미끄럼 주의 | Caution: slippery | slippery.jpg | Walk carefully because the floor may be slippery. |
-| checkout | 쇼핑 | 계산대 | Checkout counter | checkout.jpg | Pay for your items at this counter. |
-| frontdesk | 숙박 | 프런트 | Front desk | frontdesk.jpg | Ask the hotel staff for help at the front desk. |
-| moneyexchange | 쇼핑 | 환전 | Currency exchange | moneyexchange.jpg | Exchange your money for Korean won here. |
-| hanbokrental | 쇼핑 | 한복 대여 | Hanbok rental | hanbokrental.jpg | Rent traditional Korean clothing to wear during your visit. |
-| ticket | 일상 | 매표소 | Ticket office | ticket.jpg | Buy an admission ticket at this window. |
-| traditionaltea | 음식·음료 | 전통차 | Traditional tea | traditionaltea.jpg | Find Korean tea served in a traditional style. |
-| noodles | 음식·음료 | 칼국수 | Knife-cut noodles | noodles.jpg | Order a bowl of Korean handmade noodle soup here. |
-| fishmarket | 쇼핑 | 어시장 | Fish market | fishmarket.jpg | Explore stalls selling fresh seafood. |
-| beach | 일상 | 해수욕장 | Beach | beach.jpg | This sign points toward a public swimming beach. |
-| busstop | 교통 | 버스 정류장 | Bus stop | busstop.jpg | Wait here for a local bus. |
+| exit | 필수 / 교통 | 출구 | Exit | exit.jpg | Follow this sign to leave a station or building. |
+| takeout | 여행 / 카페 | 포장 가능 | Takeaway available | takeout.jpg | You can order food or drinks to take away. |
+| pharmacy | 필수 / 건강 | 약국 | Pharmacy | pharmacy.jpg | Look for this word when you need medicine. |
+| noentry | 필수 / 안전·규칙 | 출입 금지 | No entry | noentry.jpg | Do not go through this entrance or into this area. |
+| sale | 여행 / 쇼핑 | 할인 | Sale / discount | sale.jpg | A price reduction is available here. |
+| checkin | 여행 / 숙박 | 체크인 | Check-in | checkin.jpg | Go here when you arrive at your hotel. |
+| transfer | 필수 / 교통 | 환승 | Transfer | transfer.jpg | Follow this sign to change trains or lines. |
+| open | 여행 / 음식점 | 영업중 | Open | open.jpg | This shop or restaurant is open for business. |
+| restroom | 필수 / 화장실 | 화장실 | Restroom | restroom.jpg | Follow this sign to find a toilet. |
+| nosmoking | 필수 / 안전·규칙 | 금연구역 | No-smoking area | nosmoking-v2.jpg | Do not smoke in this public park area. |
+| slippery | 필수 / 안전·규칙 | 미끄럼 주의 | Caution: slippery | slippery.jpg | Walk carefully because the floor may be slippery. |
+| checkout | 여행 / 쇼핑 | 계산대 | Checkout counter | checkout.jpg | Pay for your items at this counter. |
+| frontdesk | 여행 / 숙박 | 프런트 | Front desk | frontdesk.jpg | Ask the hotel staff for help at the front desk. |
+| moneyexchange | 여행 / 쇼핑 | 환전 | Currency exchange | moneyexchange.jpg | Exchange your money for Korean won here. |
+| hanbokrental | 여행 / 관광지 | 한복 대여 | Hanbok rental | hanbokrental.jpg | Rent traditional Korean clothing to wear during your visit. |
+| ticket | 여행 / 관광지 | 매표소 | Ticket office | ticket.jpg | Buy an admission ticket at this window. |
+| traditionaltea | 여행 / 카페 | 전통차 | Traditional tea | traditionaltea.jpg | Find Korean tea served in a traditional style. |
+| noodles | 여행 / 음식점 | 칼국수 | Knife-cut noodles | noodles.jpg | Order a bowl of Korean handmade noodle soup here. |
+| fishmarket | 여행 / 쇼핑 | 어시장 | Fish market | fishmarket.jpg | Explore stalls selling fresh seafood. |
+| beach | 여행 / 관광지 | 해수욕장 | Beach | beach.jpg | This sign points toward a public swimming beach. |
+| busstop | 필수 / 교통 | 버스 정류장 | Bus stop | busstop.jpg | Wait here for a local bus. |
 
 사진은 `assets/signs/{카드 ID}.jpg`, 발음은 `assets/audio/typecast/{카드 ID}.mp3`에 저장한다. 다른 사진을 쓰더라도 사진 속 한국어 문구와 카드 데이터가 일치해야 한다.
 
@@ -241,6 +243,37 @@ S00 최초/완료, S01 기본/진행 중/복습 있음, S02 기본/왼쪽 드래
 11. 오디오 파일이 없거나 재생에 실패해도 뜻풀이와 다음 카드가 작동한다.
 12. 새로고침 후 확정된 응답과 진행 중 단계가 유지된다.
 13. 학습 첫 카드에서는 뒤에 다음 사진 1~2장이 보이고, 드래그 중 다음 사진이 드러난다. 마지막 카드에는 뒤 카드가 없다.
-14. 20개 카드마다 사진 속 간판 문구와 발음 MP3가 카드의 한국어 표현과 일치한다.
+14. 21개 카드마다 사진 속 목표 간판 문구가 카드의 한국어 표현과 일치한다. 기존 20개 카드의 MP3도 일치하며 금연구역은 한국어 음성 합성으로 읽는다.
+15. 첫 실행 시 `꼭 알아야 하는 것` 8장만 학습 대상으로 보인다. `여행 중 찾는 곳`으로 바꾸면 13장, `전체`로 바꾸면 21장이 나타나고 각각의 세부 범주 필터가 맞게 바뀐다.
+16. 화장실 카드는 사진 위에 🚻 아이콘과 `Restrooms`, 금연구역 카드는 🚭 아이콘과 `Safety & rules`를 표시한다. 이 표시가 목표 간판 글자를 가리지 않는다.
 
 이 문서는 새 프로토타입의 기능 기준이다. 기존 design.html의 색·레이아웃·컴포넌트를 재현할 필요는 없다.
+
+## 11. 추가 기능: 내 간판 촬영과 개인 단어장 (iOS 우선)
+
+| ID | 화면·상태 | 필수 내용·조작 | 다음 상태 |
+|---|---|---|---|
+| S09 | 간판 수집 진입 | 촬영 목적, 3단계 안내, 카메라·사진 선택 버튼, 개인 카드 수 | iOS 카메라 또는 웹 사진 선택 → S10 |
+| S10 | AI/OCR 확인·카드 작성 | 사진, 분석 중 상태, AI가 제안한 한국어·영어 뜻·카테고리·맥락·불확실성 또는 iOS OCR 후보, 수정 가능한 한국어·영어 뜻·카테고리·장소·메모, 분석 재시도, 저장·취소 | S11 또는 S09 |
+| S11 | 내 간판 | 개인 카드 목록, 개별 상세, 카드 삭제, 내 간판만 학습 | S02, S03 열람 모드, 삭제 확인 |
+| M03 | 개인 카드 삭제 확인 | 사진과 카드가 기기에서 삭제됨을 안내, 취소·삭제 | S11 |
+
+1. 촬영은 사용자가 명시적으로 버튼을 누를 때만 시작한다. iOS 시스템 카메라를 사용하며, 촬영 취소 시 카드와 기록을 만들지 않는다.
+2. 촬영 사진은 앱 내부 저장소에 복사한다. 한국어 OCR은 기기에서 처리하고, 인식된 한국어 줄을 원래 순서대로 최대 12개까지 후보로 보여준다. 글자가 없거나 OCR이 실패해도 사용자가 직접 입력할 수 있다.
+3. 첫 후보를 기본 선택한다. 후보 선택이나 한국어 수정 후 한영 번역을 다시 요청할 수 있다. 번역 모델이 없는 기기에서는 첫 요청 시 내려받을 수 있으며, 실패하면 사용자가 뜻을 직접 적을 수 있다.
+4. **저장 전 확인이 필수**다. 한국어 표현에 한글 1자 이상, 영어 뜻에 1자 이상이 있어야 하고, 세부 카테고리 하나를 골라야 한다. 장소와 기억 메모는 선택 사항이다. OCR/번역/AI 분류 결과를 검증된 정답으로 취급하지 않는다.
+5. 저장 성공 시 개인 카드가 S11에 표시되고 전체 학습 덱에도 추가된다. S11의 `내 간판 학습`은 개인 카드만 최대 10장으로 세션을 시작한다. 좌우 스와이프, 모름 후 뜻풀이, 앎 후 다음 카드, 사진 확대 및 복습 규칙은 기존 S02~S05와 같다.
+6. 개인 카드 음성은 기기 한국어 음성 합성을 사용한다. 기본 제공 20장의 Typecast 은경 음성 파일과 구분한다.
+7. 카드 삭제 전 M03 확인을 표시한다. 확정 시 카드·사진·해당 복습 기록을 삭제한다. 진행 중 세션에 그 카드가 있으면 세션을 종료한다. `학습 기록 초기화`는 개인 카드 자체를 삭제하지 않는다.
+8. 웹 버전은 로컬 서버를 통해 사진을 AI 이미지 분석 API로 전송한다. AI가 주요 한국어 간판 문구, 자연스러운 영어 뜻, 세부 카테고리, 짧은 맥락과 불확실성을 제안하며 사용자가 저장 전에 확인·수정한다. 글자가 읽히지 않거나 API 호출이 실패하면 재분석·재촬영·직접 수정이 가능하다. API 키는 서버 환경 변수에만 둔다. `file://` 직접 실행에서는 AI 분석을 사용할 수 없으며 로컬 서버 주소를 안내한다. iOS 앱의 기기 내 OCR·번역 흐름은 유지하고 카테고리는 사용자가 고른다.
+
+### 추가 수락 시나리오
+
+1. 카메라 접근을 허용하고 간판을 촬영하면 한국어 후보가 표시된다. 후보를 선택하고 영어 뜻을 확인·수정한 뒤 저장하면 S11에 나타난다.
+2. OCR 결과가 비어 있어도 직접 한국어와 영어 뜻을 입력해 저장할 수 있다.
+3. 첫 번역 모델 다운로드가 실패해도 영어 뜻을 수동 입력해 저장할 수 있다.
+4. 저장한 카드를 `내 간판 학습`에서 스와이프하면 기존 카드와 동일하게 복습·진행률이 기록된다.
+5. 개인 카드를 삭제하면 목록·복습 목록·학습 덱에서 사라지고 사진 파일도 삭제된다.
+6. 앱을 다시 열어도 저장한 카드와 사진을 읽을 수 있다.
+7. 웹에서 사진을 선택하면 수동 입력 없이 AI가 주요 한국어 간판, 영어 뜻, 카테고리를 제안한다. 문구가 불확실하면 이를 표시하고, 글자를 찾지 못했거나 서버 오류가 나면 재분석할 수 있다.
+8. 웹에서 AI 결과를 수정한 후 저장하면 수정된 한국어와 뜻이 개인 카드 및 학습 덱에 반영된다. API 키가 없으면 설정 안내를 보이며 키는 HTML이나 브라우저 응답에 노출하지 않는다.
