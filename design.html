@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Sign by Sign — Interactive mobile prototype</title>
+  <style>
+    :root { --ink:#17251e; --muted:#667369; --paper:#f8f7f2; --cream:#f1eee4; --line:#e2e5da; --green:#284f3f; --lime:#ccec99; --orange:#f59d63; --shadow:0 24px 80px rgba(24,48,36,.16); color-scheme:light; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:#e9ece4; -webkit-font-smoothing:antialiased; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #eb8c46; outline-offset:3px; }
+    .showcase { min-height:100vh; display:grid; grid-template-columns:minmax(260px,470px) minmax(320px,410px); align-items:center; justify-content:center; gap:clamp(34px,7vw,116px); padding:34px; background:radial-gradient(circle at 18% 16%,#fbf7e8 0,transparent 35%),radial-gradient(circle at 85% 80%,#d7e3ce 0,transparent 33%),#e9ece4; }
+    .showcase-copy { max-width:470px; align-self:center; }
+    .mini-brand,.wordmark { display:flex; align-items:center; gap:9px; font-weight:850; letter-spacing:-.055em; }
+    .mini-brand { font-size:18px; margin-bottom:48px; }
+    .brand-mark { width:30px; height:30px; border-radius:9px; background:var(--green); color:#e8f6c7; display:grid; place-items:center; font-weight:900; font-size:16px; transform:rotate(-7deg); flex:none; }
+    .showcase-eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:#50715c; margin-bottom:14px; }
+    .showcase-copy h1 { font-size:clamp(48px,5vw,72px); letter-spacing:-.075em; line-height:.99; margin:0 0 22px; }
+    .showcase-copy h1 em { font-style:normal; color:#5d8266; }
+    .showcase-copy>p { font-size:17px; line-height:1.55; color:#56675a; margin:0 0 34px; max-width:390px; }
+    .feature-list { display:grid; gap:12px; padding:0; margin:0; list-style:none; }
+    .feature-list li { display:flex; align-items:center; gap:13px; font-size:14px; font-weight:650; color:#2a4536; }
+    .feature-list b { width:32px; height:32px; border-radius:11px; display:grid; place-items:center; background:#dceac9; color:#315341; font-size:14px; }
+    .showcase-caption { margin-top:38px; color:#819083; font-size:12px; }
+    .phone { width:min(100%,410px); height:min(844px,calc(100vh - 36px)); min-height:610px; border:8px solid #25372d; border-radius:42px; box-shadow:var(--shadow),0 0 0 1px #62766a; background:var(--paper); overflow:hidden; display:flex; flex-direction:column; position:relative; }
+    .phone:before { content:""; position:absolute; top:8px; left:50%; transform:translateX(-50%); width:82px; height:20px; border-radius:20px; background:#25372d; z-index:20; pointer-events:none; }
+    .statusbar { flex:none; height:32px; padding:9px 21px 0; display:flex; justify-content:space-between; align-items:flex-start; font-size:11px; font-weight:800; color:#1d3125; position:relative; z-index:3; }
+    .status-icons { display:flex; gap:5px; align-items:center; letter-spacing:-.1em; }
+    #app { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; position:relative; }
+    .screen { height:100%; display:flex; flex-direction:column; overflow:hidden; animation:enter .22s ease both; }
+    @keyframes enter { from { opacity:.3; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    .screen-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+    .screen-scroll::-webkit-scrollbar { display:none; }
+    .page-pad { padding-left:23px; padding-right:23px; }
+    .topbar { height:58px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 20px; gap:12px; }
+    .topbar h2 { font-size:16px; letter-spacing:-.025em; margin:0; font-weight:800; }
+    .topbar .top-center { flex:1; text-align:center; font-size:13px; font-weight:750; color:#56695a; }
+    .icon-btn { width:40px; height:40px; display:grid; place-items:center; border:0; background:transparent; border-radius:13px; color:var(--ink); flex:none; }
+    .icon-btn:hover { background:#ecefe6; }
+    .icon { width:21px; height:21px; display:block; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .text-link { border:0; background:none; color:#2f694a; font-weight:800; padding:8px 0; }
+    .eyebrow { font-size:10px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; color:#748777; }
+    .muted { color:var(--muted); }
+    .action-area { flex:none; padding:12px 22px 19px; background:linear-gradient(0deg,var(--paper) 74%,rgba(248,247,242,.92)); }
+    .primary-btn,.secondary-btn { width:100%; min-height:54px; border-radius:16px; font-size:14px; font-weight:850; border:1px solid transparent; display:flex; justify-content:center; align-items:center; gap:9px; transition:transform .15s ease, background .15s ease; }
+    .primary-btn { color:#fff; background:var(--green); box-shadow:0 8px 20px rgba(37,79,61,.13); }
+    .primary-btn:hover { background:#1d4032; transform:translateY(-1px); }
+    .primary-btn:active,.secondary-btn:active { transform:scale(.985); }
+    .secondary-btn { background:#e8eee2; color:#315340; }
+    .secondary-btn:hover { background:#dce8d4; }
+    .ghost-btn { border:0; background:transparent; color:#516753; font-weight:750; padding:12px; }
+    .tabbar { height:64px; padding:7px 12px 9px; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); background:#fbfaf6; flex:none; }
+    .tab { border:0; background:transparent; color:#8a978b; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; font-size:10px; font-weight:700; border-radius:12px; }
+    .tab.active { color:#2a6445; }
+    .tab .icon { width:21px; height:21px; }
+    .tab.active .icon { stroke-width:2.3; }
+    .onboarding { background:#f7f7f0; }
+    .onboard-art { height:43%; min-height:250px; position:relative; overflow:hidden; background:#dce6d7; border-bottom-left-radius:36px; border-bottom-right-radius:36px; }
+    .onboard-art img { width:100%; height:100%; object-fit:cover; object-position:center 29%; display:block; filter:saturate(.86); }
+    .onboard-art:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(13,34,22,.05),transparent 60%,rgba(13,34,22,.18)); }
+    .onboard-content { flex:1; display:flex; flex-direction:column; padding:24px 26px 0; }
+    .onboard-content h1 { margin:10px 0 11px; font-size:31px; line-height:1.08; letter-spacing:-.055em; }
+    .onboard-content p { margin:0; color:#647269; font-size:14px; line-height:1.5; }
+    .swipe-legend { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; }
+    .legend-item { border-radius:14px; padding:10px; min-height:49px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:850; }
+    .legend-item.unknown { background:#fce6d7; color:#8b4e2f; }
+    .legend-item.known { background:#e1ebd4; color:#285d40; }
+    .onboard-footer { padding:8px 25px 21px; }
+    .onboard-footer .small-note { text-align:center; color:#8a968b; font-size:11px; margin:10px 0 0; }
+    .home-head { padding:14px 23px 8px; }
+    .wordmark { font-size:18px; margin-bottom:21px; }
+    .home-title { font-size:30px; letter-spacing:-.06em; line-height:1.08; margin:0 0 8px; max-width:260px; }
+    .home-sub { color:#748276; font-size:13px; margin:0; }
+    .progress-card { background:#e8efdf; border-radius:22px; padding:18px 19px; margin:19px 22px 0; }
+    .progress-card .row { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+    .progress-card b { font-size:14px; letter-spacing:-.02em; }
+    .progress-card strong { font-size:22px; letter-spacing:-.05em; color:#315e43; }
+    .progress-card p { color:#677969; font-size:11px; margin:5px 0 14px; }
+    .progress-track,.session-progress { height:6px; border-radius:20px; background:#cad8c5; overflow:hidden; }
+    .progress-track span,.session-progress span { display:block; height:100%; background:#3f7954; border-radius:20px; transition:width .3s; }
+    .resume-card { margin:14px 22px 0; width:calc(100% - 44px); border:1px solid #d4dfd0; background:#fff; border-radius:17px; padding:13px 15px; display:flex; align-items:center; justify-content:space-between; text-align:left; color:#345542; }
+    .resume-card strong { display:block; font-size:13px; }
+    .resume-card small { color:#869187; font-size:11px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; margin:23px 23px 12px; }
+    .section-head h3 { margin:0; font-size:15px; letter-spacing:-.03em; }
+    .section-head span { font-size:11px; color:#899689; }
+    .category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 22px 20px; }
+    .category-card { min-height:95px; border:1.5px solid #e5e9de; background:#fff; border-radius:18px; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; position:relative; transition:transform .15s,border-color .15s,background .15s; }
+    .category-card:hover { transform:translateY(-2px); }
+    .category-card.selected { border-color:#467252; background:#eff5e8; }
+    .category-card.all { grid-column:1/-1; min-height:67px; flex-direction:row; align-items:center; }
+    .category-icon { font-size:23px; line-height:1; }
+    .category-card strong { display:block; font-size:12px; line-height:1.15; letter-spacing:-.02em; }
+    .category-card small { color:#8c988b; font-size:10px; }
+    .category-card .check { position:absolute; top:12px; right:12px; color:#467252; }
+    .category-card.all .check { position:static; }
+    .home-actions { padding:8px 22px 9px; flex:none; }
+    .home-actions .ghost-btn { width:100%; padding:8px; font-size:11px; }
+    .session-head { padding:4px 22px 0; flex:none; }
+    .session-progress { margin:0 1px 0; height:5px; background:#e1e8db; }
+    .card-intro { padding:18px 24px 12px; }
+    .category-pill { display:inline-flex; align-items:center; border-radius:100px; background:#e7eee2; color:#427055; font-size:10px; font-weight:850; padding:7px 11px; letter-spacing:.03em; }
+    .card-intro h1 { font-size:26px; line-height:1.12; letter-spacing:-.052em; margin:12px 0 0; }
+    .photo-card { margin:0 22px; border-radius:24px; overflow:hidden; position:relative; background:#d9e0d6; box-shadow:0 16px 32px rgba(22,49,31,.13); touch-action:pan-y; user-select:none; cursor:grab; transition:transform .24s ease,opacity .24s ease; }
+    .photo-card.dragging { transition:none; cursor:grabbing; }
+    .photo-card.commit-left { transform:translateX(-125%) rotate(-13deg)!important; opacity:0; }
+    .photo-card.commit-right { transform:translateX(125%) rotate(13deg)!important; opacity:0; }
+    .photo-canvas { position:relative; width:100%; aspect-ratio:4/5; container-type:inline-size; overflow:hidden; background:#d9dfd1; }
+    .photo-canvas img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+    .sign-text { position:absolute; z-index:2; display:flex; justify-content:center; align-items:center; text-align:center; font-size:var(--sign-size,8cqw); line-height:1; letter-spacing:-.045em; font-weight:850; color:var(--sign-color,#183c69); text-shadow:var(--sign-shadow,none); pointer-events:none; white-space:nowrap; }
+    .photo-canvas .zoom-corner { position:absolute; bottom:13px; right:13px; width:35px; height:35px; border-radius:12px; display:grid; place-items:center; background:#fffef4e8; color:#315444; z-index:3; box-shadow:0 5px 16px #203d2a21; }
+    .photo-canvas .zoom-corner .icon { width:18px; height:18px; }
+    .swipe-badge { position:absolute; z-index:4; top:20px; padding:9px 14px; border-radius:12px; font-size:13px; font-weight:900; opacity:0; transition:opacity .05s; pointer-events:none; box-shadow:0 7px 24px #1e352725; }
+    .swipe-badge.left { left:18px; background:#fff0e4; color:#aa5c30; transform:rotate(-7deg); }
+    .swipe-badge.right { right:18px; background:#e7f4d8; color:#33694c; transform:rotate(7deg); }
+    .card-hint { text-align:center; font-size:11px; color:#94a193; padding:15px 20px 7px; }
+    .choice-row { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+    .choice-btn { min-height:58px; border-radius:17px; font-weight:850; font-size:13px; display:flex; justify-content:center; align-items:center; gap:5px; border:1px solid transparent; }
+    .choice-btn.unknown { color:#9e5d3b; background:#fce9de; border-color:#f6d8c5; }
+    .choice-btn.known { color:#2c6244; background:#e4f0d9; border-color:#d4e9c6; }
+    .choice-btn:hover { filter:brightness(.98); }
+    .explanation-photo { width:160px; max-width:100%; border-radius:17px; overflow:hidden; box-shadow:0 10px 24px #263f2720; flex:none; }
+    .explanation-photo .photo-canvas { aspect-ratio:4/5; }
+    .explanation-photo .zoom-corner { width:27px; height:27px; bottom:7px; right:7px; border-radius:8px; }
+    .explanation-photo .zoom-corner .icon { width:14px; height:14px; }
+    .explanation-body { padding:13px 23px 14px; }
+    .explanation-top { display:flex; align-items:start; gap:17px; }
+    .explanation-meta { flex:1; min-width:0; padding-top:7px; }
+    .explanation-meta .eyebrow { margin-bottom:11px; }
+    .korean-word { font-size:30px; line-height:1.12; font-weight:850; letter-spacing:-.055em; margin:0 0 9px; word-break:keep-all; }
+    .audio-btn { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:11px; background:#e6efdd; color:#306347; padding:8px 9px; font-size:10px; font-weight:850; }
+    .audio-btn .icon { width:15px; height:15px; }
+    .meaning-card { margin-top:20px; padding:17px 18px; border-radius:18px; background:#eaf1e4; }
+    .meaning-card h3 { font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:#67806b; margin:0 0 7px; }
+    .meaning-card strong { font-size:21px; letter-spacing:-.045em; }
+    .usage { margin-top:22px; }
+    .usage h3 { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:#8a978a; margin:0 0 8px; }
+    .usage p { font-size:14px; line-height:1.45; margin:0; color:#3e5143; }
+    .choice-summary { border-top:1px solid #e6e8de; margin-top:22px; padding:16px 0; display:flex; justify-content:space-between; align-items:center; gap:10px; color:#6b7c6c; font-size:11px; }
+    .choice-summary b { color:#3c6048; }
+    .choice-summary button { border:0; background:none; color:#2c6a47; font-weight:800; font-size:11px; white-space:nowrap; }
+    .inline-error { margin:12px 0 0; border-radius:12px; background:#fff0e4; color:#9a603a; font-size:11px; line-height:1.35; padding:11px; }
+    .summary-head { text-align:center; padding:28px 24px 15px; }
+    .summary-seal { width:70px; height:70px; margin:0 auto 18px; background:#ddebce; border-radius:25px; display:grid; place-items:center; color:#397348; transform:rotate(-10deg); }
+    .summary-seal .icon { width:34px; height:34px; stroke-width:2.5; transform:rotate(10deg); }
+    .summary-head h1 { margin:0 0 9px; font-size:30px; letter-spacing:-.06em; }
+    .summary-head p { color:#7c897d; margin:0; font-size:13px; }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:5px 22px 0; }
+    .stat-card { border-radius:18px; padding:17px; background:#e7f1dd; }
+    .stat-card.unknown { background:#f9eadc; }
+    .stat-card strong { display:block; font-size:31px; line-height:1; letter-spacing:-.05em; }
+    .stat-card span { font-size:11px; font-weight:750; color:#657762; }
+    .review-preview { padding:23px 23px 15px; }
+    .review-preview h3 { margin:0 0 11px; font-size:15px; }
+    .preview-words { display:flex; flex-wrap:wrap; gap:7px; }
+    .preview-words span { padding:8px 11px; background:#fff; border:1px solid #e6e8df; border-radius:10px; font-size:13px; font-weight:750; }
+    .review-head { padding:17px 23px 12px; }
+    .review-head h1 { font-size:29px; letter-spacing:-.055em; margin:0 0 4px; }
+    .review-head p { margin:0; font-size:12px; color:#7d8a7e; }
+    .review-list { display:grid; gap:10px; padding:7px 22px 24px; }
+    .review-row { width:100%; display:flex; align-items:center; gap:13px; border:1px solid #e5e8df; background:#fff; border-radius:16px; padding:9px; text-align:left; }
+    .review-row:hover { border-color:#8fb18f; }
+    .review-thumb { width:62px; height:62px; border-radius:10px; object-fit:cover; flex:none; }
+    .review-row .texts { flex:1; min-width:0; }
+    .review-row strong { display:block; font-size:16px; letter-spacing:-.04em; }
+    .review-row small { display:block; color:#859187; font-size:11px; margin-top:3px; }
+    .review-row .icon { color:#748b77; width:17px; height:17px; }
+    .empty-state { padding:52px 32px; text-align:center; }
+    .empty-illustration { font-size:46px; margin-bottom:17px; }
+    .empty-state h2 { font-size:21px; margin:0 0 8px; letter-spacing:-.04em; }
+    .empty-state p { color:#819083; font-size:13px; line-height:1.45; margin:0 0 22px; }
+    .empty-state .secondary-btn { max-width:210px; margin:auto; }
+    .settings-body { padding:18px 23px; }
+    .settings-body h1 { font-size:29px; letter-spacing:-.055em; margin:0 0 29px; }
+    .setting-group { margin-bottom:25px; }
+    .setting-group h3 { font-size:10px; font-weight:900; letter-spacing:.14em; color:#8c9a8e; margin:0 0 10px; text-transform:uppercase; }
+    .setting-row { width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; text-align:left; padding:17px; background:#fff; border:1px solid #e7eae1; border-radius:16px; color:var(--ink); margin-bottom:9px; }
+    .setting-row strong { font-size:13px; display:block; }
+    .setting-row small { color:#849185; font-size:11px; display:block; line-height:1.3; margin-top:4px; }
+    .switch { width:43px; height:26px; border-radius:20px; background:#c9d1c7; position:relative; flex:none; transition:background .2s; }
+    .switch.on { background:#3d7651; }
+    .switch:after { content:""; position:absolute; width:20px; height:20px; top:3px; left:3px; border-radius:50%; background:#fff; box-shadow:0 1px 3px #18371d2e; transition:transform .2s; }
+    .switch.on:after { transform:translateX(17px); }
+    .setting-note { color:#8a988c; font-size:11px; line-height:1.4; margin:3px 2px 12px; }
+    .photo-viewer { background:#132019; color:#fff; position:absolute; inset:0; z-index:18; display:flex; flex-direction:column; }
+    .photo-viewer .topbar { color:#fff; }
+    .photo-viewer .icon-btn { color:#fff; }
+    .photo-viewer .zoom-wrap { flex:1; display:grid; place-items:center; overflow:hidden; padding:20px; touch-action:none; }
+    .photo-viewer .photo-canvas { width:min(100%,420px); box-shadow:0 22px 45px #0008; border-radius:9px; flex:none; transform-origin:center; }
+    .photo-viewer .photo-canvas .zoom-corner { display:none; }
+    .viewer-controls { display:flex; justify-content:center; align-items:center; gap:12px; padding:8px 20px 0; }
+    .viewer-controls button { width:38px; height:38px; border:1px solid #58705e; border-radius:12px; background:#253d2b; color:#fff; font-size:20px; }
+    .viewer-controls span { min-width:46px; text-align:center; font-size:12px; color:#dbe8d8; }
+    .photo-viewer p { text-align:center; font-size:11px; color:#b1c1b0; padding:0 20px 18px; }
+    .overlay { position:absolute; inset:0; z-index:19; background:#101d16a8; display:flex; align-items:end; justify-content:center; }
+    .dialog,.sheet { background:#fffefa; color:var(--ink); box-shadow:0 -12px 50px #0f24192e; width:100%; }
+    .dialog { width:calc(100% - 34px); margin:auto; border-radius:22px; padding:23px; align-self:center; }
+    .dialog h2,.sheet h2 { margin:0 0 9px; font-size:20px; letter-spacing:-.04em; }
+    .dialog p { color:#738174; font-size:12px; line-height:1.45; margin:0 0 24px; }
+    .dialog-actions { display:flex; gap:9px; }
+    .dialog-actions button { flex:1; font-size:12px; min-height:48px; }
+    .danger-btn { color:#fff; background:#a5563c; border:0; border-radius:14px; font-weight:850; }
+    .sheet { border-radius:22px 22px 0 0; padding:10px 21px 26px; }
+    .sheet-handle { width:36px; height:4px; background:#d2dad0; border-radius:9px; margin:0 auto 18px; }
+    .sheet-option { width:100%; min-height:54px; border:1px solid #e5e9df; background:#fff; border-radius:13px; margin:7px 0; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; text-align:left; font-size:13px; font-weight:800; }
+    .sheet-option.selected { border-color:#54866a; background:#eff5e9; }
+    .toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:30; background:#1b3829; color:#fff; padding:11px 17px; border-radius:12px; font-size:12px; font-weight:750; white-space:nowrap; box-shadow:0 9px 30px #1a2d1d38; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .home-head { padding-top:19px; }
+    .home-head .wordmark { margin-bottom:23px; }
+    .home-title { max-width:none; font-size:34px; }
+    .focus-card { margin:17px 22px 0; min-height:194px; padding:20px; border-radius:24px; background:#274d3d; color:#f8f8eb; position:relative; overflow:hidden; box-shadow:0 16px 30px #214a351c; }
+    .focus-card:before { content:""; position:absolute; width:210px; height:210px; border:1px solid #ffffff24; border-radius:50%; right:-72px; top:-76px; box-shadow:0 0 0 28px #ffffff0d,0 0 0 62px #ffffff08; }
+    .focus-copy { position:relative; z-index:2; max-width:220px; }
+    .focus-label { font-size:10px; letter-spacing:.17em; font-weight:850; color:#cbeca4; text-transform:uppercase; }
+    .focus-copy h2 { font-size:25px; letter-spacing:-.055em; line-height:1.05; margin:10px 0 9px; }
+    .focus-copy p { font-size:12px; line-height:1.4; color:#d1decf; margin:0; }
+    .focus-sign { position:absolute; right:-13px; bottom:15px; width:136px; height:105px; border:5px solid #f7f3de; border-radius:17px; transform:rotate(-11deg); overflow:hidden; box-shadow:0 12px 28px #102b2080; background:#d7e2d3; }
+    .focus-sign img { width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block; }
+    .home-metrics { display:flex; align-items:center; gap:14px; margin:15px 23px 0; padding:0 1px 14px; border-bottom:1px solid var(--line); }
+    .home-metrics strong { font-size:24px; letter-spacing:-.06em; white-space:nowrap; }
+    .home-metrics strong small { color:#8a9a8a; font-size:12px; }
+    .home-metrics .metric-copy { min-width:0; flex:1; }
+    .home-metrics .metric-copy span { display:block; font-size:11px; font-weight:750; margin-bottom:7px; }
+    .home-metrics .progress-track { height:5px; }
+    .home-metrics .metric-review { font-size:11px; color:#3b6749; font-weight:800; white-space:nowrap; }
+    .category-pills { display:flex; gap:8px; overflow-x:auto; padding:0 22px 17px; scrollbar-width:none; }
+    .category-pills::-webkit-scrollbar { display:none; }
+    .category-pill-button { min-height:43px; flex:none; display:flex; align-items:center; gap:6px; border:1px solid #dfe6d9; background:#fff; color:#4b6050; border-radius:999px; padding:0 15px; font-size:12px; font-weight:800; }
+    .category-pill-button.selected { background:#e5f1d9; border-color:#6b966c; color:#244d38; }
+    .category-pill-button .pill-icon { font-size:14px; }
+    .home-review { margin:0 22px 18px; width:calc(100% - 44px); background:#fff; border:1px solid #e3e8dd; border-radius:17px; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:left; color:var(--ink); }
+    .home-review strong { display:block; font-size:13px; }
+    .home-review small { display:block; color:#819082; font-size:11px; margin-top:3px; }
+    .home-review .icon { width:18px; color:#5a785c; }
+    .card-intro { padding-bottom:14px; }
+    .card-intro h1 { font-size:28px; margin-top:10px; }
+    .card-intro p { margin:5px 0 0; color:#728175; font-size:12px; }
+    .card-stage { position:relative; margin:0 22px; border-radius:26px; }
+    .card-stage:before { content:""; position:absolute; inset:10px 10px -7px; border-radius:25px; background:#dce7d6; box-shadow:0 8px 19px #244b2b14; }
+    .card-stage .photo-card { margin:0; width:100%; }
+    .card-stage .photo-canvas { aspect-ratio:4/4.55; }
+    .card-stage.lean-left:before { background:#f3c7a9; }
+    .card-stage.lean-right:before { background:#b8daa8; }
+    .card-stage .photo-card { box-shadow:0 18px 35px #203d2929; }
+    .card-hint { padding-top:17px; color:#6b7b6d; font-size:11px; }
+    .choice-btn { min-height:62px; flex-direction:column; gap:1px; font-size:13px; line-height:1.15; }
+    .choice-btn small { font-size:10px; font-weight:700; opacity:.72; }
+    .choice-btn.preview { box-shadow:inset 0 0 0 2px currentColor; transform:translateY(-2px); }
+    .choice-btn.unknown { background:#fff2e8; }
+    .choice-btn.known { background:#eaf4dd; }
+    .explanation-head { padding:0 22px; }
+    .explanation-head .session-progress { margin-top:0; }
+    .result-chip { display:inline-flex; align-items:center; min-height:30px; border-radius:999px; background:#e8f1dc; color:#3b6a43; padding:0 11px; font-size:11px; font-weight:850; margin-bottom:16px; }
+    .result-chip.review { background:#fff0e3; color:#945a38; }
+    .meaning-card { background:#e6f0dc; }
+    .meaning-card strong { display:block; font-size:23px; line-height:1.16; }
+    .summary-action-note { text-align:center; color:#829182; font-size:11px; margin:10px 0 0; }
+    @media (max-width:830px) { .showcase { display:block; min-height:100dvh; padding:0; background:var(--paper); } .showcase-copy { display:none; } .phone { width:100%; height:100dvh; min-height:0; max-width:none; border:0; border-radius:0; box-shadow:none; } .phone:before { display:none; } .statusbar { height:env(safe-area-inset-top,0px); min-height:16px; padding:0; font-size:0; } .action-area,.onboard-footer { padding-bottom:max(17px,env(safe-area-inset-bottom)); } .tabbar { padding-bottom:max(9px,env(safe-area-inset-bottom)); height:calc(64px + env(safe-area-inset-bottom)); } }
+    @media (max-height:730px) { .onboard-art { min-height:180px; height:35%; } .onboard-content { padding-top:15px; } .onboard-content h1 { font-size:25px; } .swipe-legend { margin-top:14px; } .card-intro { padding-top:10px; } .card-intro h1 { font-size:22px; } .card-stage { max-width:290px; width:calc(100% - 44px); align-self:center; margin:0 auto; } .card-stage .photo-canvas { aspect-ratio:4/4; } .card-hint { padding-top:14px; } }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+  </style>
+  <link rel="stylesheet" href="assets/peach-theme.css">
+</head>
+<body>
+  <div class="showcase">
+    <aside class="showcase-copy" aria-hidden="true">
+      <div class="mini-brand"><span class="brand-mark">가</span> sign by sign</div>
+      <div class="showcase-eyebrow">Interactive design prototype</div>
+      <h1>Read the city.<br><em>Feel at home.</em></h1>
+      <p>Real-looking Korean signs, one quick decision at a time. Try the mobile experience on the right.</p>
+      <ul class="feature-list">
+        <li><b>↔</b> Swipe or tap to mark what you know</li>
+        <li><b>가</b> Reveal the meaning in context</li>
+        <li><b>↺</b> Revisit the signs that surprised you</li>
+      </ul>
+      <div class="showcase-caption">Generated photo backdrops · accurate sign text in HTML · no account needed</div>
+    </aside>
+    <main class="phone" aria-label="Sign by Sign mobile app prototype">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="status-icons">▮▮▮ ◕ ▰</span></div>
+      <div id="app"></div>
+    </main>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <script>
+  (() => {
+    const CATEGORIES = [
+      {id:'all', name:'All signs', icon:'✦'},
+      {id:'transport', name:'Transport', icon:'🚇'},
+      {id:'food', name:'Food & drink', icon:'☕'},
+      {id:'shopping', name:'Shopping', icon:'🛍️'},
+      {id:'everyday', name:'Everyday', icon:'✚'},
+      {id:'safety', name:'Safety', icon:'⚠'},
+      {id:'stay', name:'Stay', icon:'⌂'}
+    ];
+    const scenes = {
+      subway:{image:'assets/subway.jpg',left:'9%',top:'23.5%',width:'82%',height:'13.5%',color:'#f4f9fa',size:'8cqw',shadow:'0 2px 3px #091c3c'},
+      cafe:{image:'assets/cafe.jpg',left:'11%',top:'16%',width:'81%',height:'10%',color:'#4c3327',size:'7.6cqw',shadow:'0 1px 1px #fff8'},
+      pharmacy:{image:'assets/pharmacy.jpg',left:'10%',top:'21%',width:'81%',height:'15%',color:'#177a70',size:'8.5cqw',shadow:'0 1px 1px #fff'},
+      stairs:{image:'assets/stairs.jpg',left:'14%',top:'17.2%',width:'72%',height:'10%',color:'#26354b',size:'7.5cqw',shadow:'0 1px 1px #fff'},
+      market:{image:'assets/market.jpg',left:'31%',top:'8.3%',width:'46%',height:'17%',color:'#694622',size:'7cqw',shadow:'0 1px 1px #ffd'},
+      hotel:{image:'assets/hotel.jpg',left:'29%',top:'19.6%',width:'42%',height:'20.6%',color:'#f5e9cf',size:'6.7cqw',shadow:'0 2px 3px #120c0a'}
+    };
+    const CARDS = [
+      {id:'exit',cat:'transport',place:'Myeongdong · Seoul',ko:'출구',en:'Exit',note:'Follow this sign to leave a station or building.',scene:'subway'},
+      {id:'takeout',cat:'food',place:'Seongsu · Seoul',ko:'포장 가능',en:'Takeaway available',note:'You can order food or drinks to take away.',scene:'cafe'},
+      {id:'pharmacy',cat:'everyday',place:'Myeongdong · Seoul',ko:'약국',en:'Pharmacy',note:'Look for this word when you need medicine.',scene:'pharmacy'},
+      {id:'noentry',cat:'safety',place:'Bukchon · Seoul',ko:'출입 금지',en:'No entry',note:'Do not go through this entrance or into this area.',scene:'stairs'},
+      {id:'sale',cat:'shopping',place:'Myeongdong · Seoul',ko:'할인',en:'Sale / discount',note:'A price reduction is available here.',scene:'market'},
+      {id:'checkin',cat:'stay',place:'Haeundae · Busan',ko:'체크인',en:'Check-in',note:'Go here when you arrive at your hotel.',scene:'hotel'},
+      {id:'transfer',cat:'transport',place:'Jongno · Seoul',ko:'환승',en:'Transfer',note:'Follow this sign to change trains or lines.',scene:'subway'},
+      {id:'open',cat:'food',place:'Hongdae · Seoul',ko:'영업중',en:'Open',note:'This shop or restaurant is open for business.',scene:'cafe'},
+      {id:'restroom',cat:'everyday',place:'Gwangjang Market · Seoul',ko:'화장실',en:'Restroom',note:'Follow this sign to find a toilet.',scene:'subway'},
+      {id:'slippery',cat:'safety',place:'Ikseon-dong · Seoul',ko:'미끄럼 주의',en:'Caution: slippery',note:'Walk carefully because the floor may be slippery.',scene:'stairs'},
+      {id:'checkout',cat:'shopping',place:'Namdaemun Market · Seoul',ko:'계산대',en:'Checkout counter',note:'Pay for your items at this counter.',scene:'market'},
+      {id:'frontdesk',cat:'stay',place:'Bukchon · Seoul',ko:'프런트',en:'Front desk',note:'Ask the guesthouse staff for help at the front desk.',scene:'hotel'}
+    ];
+    const TYPECAST_AUDIO_READY = false;
+    const STORAGE_KEY = 'sign-by-sign-prototype-v1';
+    const defaults = () => ({onboarded:false,category:'all',progress:{},session:null,autoAudio:false,lastSummary:null});
+    let data;
+    try { data = {...defaults(),...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
+    catch { data = defaults(); }
+    const ui = {screen:data.onboarded ? (data.session?.phase === 'explanation' ? 'explanation' : data.session ? 'card' : 'home') : 'onboarding', modal:null, viewer:null, detailId:null, toast:null, audioError:false, gestureLock:false, zoomScale:1, zoomX:0, zoomY:0};
+    const app = document.querySelector('#app');
+    const announcer = document.querySelector('#announcer');
+    const announce = message => { announcer.textContent=''; requestAnimationFrame(()=>{announcer.textContent=message;}); };
+    const focusHeading = () => { const heading=app.querySelector('.screen h1'); if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});} };
+    const findCard = id => CARDS.find(card => card.id === id);
+    const category = id => CATEGORIES.find(item => item.id === id) || CATEGORIES[0];
+    const scopedCards = cat => cat === 'all' ? CARDS : CARDS.filter(card => card.cat === cat);
+    const seenCount = () => CARDS.filter(card => !!data.progress[card.id]?.choice).length;
+    const reviewCards = () => CARDS.filter(card => data.progress[card.id]?.needsReview).sort((a,b) => (data.progress[a.id]?.at||0) - (data.progress[b.id]?.at||0) || a.id.localeCompare(b.id));
+    const activeCard = () => findCard(data.session?.cardIds[data.session.index]);
+    const save = () => { try { localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); return true; } catch { showToast('Could not save progress. Try again.'); return false; } };
+    const escapeHtml = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const icon = name => {
+      const paths = {
+        close:'<path d="M5 5l14 14M19 5L5 19"/>',
+        arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+        back:'<path d="M19 12H5m6-6-6 6 6 6"/>',
+        chevron:'<path d="m9 5 7 7-7 7"/>',
+        check:'<path d="m4 12 5 5L20 6"/>',
+        home:'<path d="m3 11 9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+        cards:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8"/>',
+        settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5m-10.5-13v5m-2.5-2.5h5"/>',
+        sound:'<path d="M4 9v6h4l5 4V5L8 9zM17 9a5 5 0 0 1 0 6M20 6a9 9 0 0 1 0 12"/>',
+        heart:'<path d="M20.8 8.6c0 4.1-8.8 10.1-8.8 10.1S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/>',
+        pause:'<path d="M8 6v12M16 6v12"/>',
+        refresh:'<path d="M20 10a8 8 0 1 0-2 7M20 4v6h-6"/>'
+      };
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||''}</svg>`;
+    };
+    const tabs = current => `<nav class="tabbar" aria-label="Main navigation">${[
+      ['home','Learn','home'],['review','Review','cards'],['settings','Settings','settings']
+    ].map(([screen,label,ico])=>`<button class="tab ${current===screen?'active':''}" data-action="nav" data-screen="${screen}" aria-current="${current===screen?'page':'false'}">${icon(ico)}<span>${label}</span></button>`).join('')}</nav>`;
+    const topbar = (title,action='close') => `<header class="topbar"><button class="icon-btn" data-action="${action}" aria-label="${action==='back-review'?'Back to review':'Close'}">${icon(action==='back-review'?'back':'close')}</button><div class="top-center">${title}</div><span style="width:40px"></span></header>`;
+    const signPhoto = card => scenes[card.scene].image;
+    const photo = (card,extraClass='',zoom=true) => {
+      const scene = scenes[card.scene];
+      const style = `left:${scene.left};top:${scene.top};width:${scene.width};height:${scene.height};--sign-color:${scene.color};--sign-size:${scene.size};--sign-shadow:${scene.shadow}`;
+      return `<div class="photo-canvas ${extraClass}" aria-label="Photo of a ${category(card.cat).name.toLowerCase()} sign reading ${escapeHtml(card.ko)}"><img src="${scene.image}" alt=""><span class="sign-text" style="${style}" lang="ko">${escapeHtml(card.ko)}</span>${zoom?`<span class="zoom-corner">${icon('zoom')}</span>`:''}</div>`;
+    };
+    const selection = card => data.progress[card.id]?.choice;
+    function renderOnboarding() {
+      return `<section class="screen onboarding"><div class="onboard-art"><img src="assets/cafe.jpg" alt="A cafe storefront with a sign"></div><div class="onboard-content"><div class="eyebrow">Welcome to sign by sign</div><h1>Read Korean<br>out in the world.</h1><p>See a sign. Decide if you know it. Discover what it means in real life.</p><div class="swipe-legend"><div class="legend-item unknown">← I don't know</div><div class="legend-item known">I know →</div></div></div><div class="onboard-footer"><button class="primary-btn" data-action="onboard">Start learning ${icon('arrow')}</button><p class="small-note">English explanations · Works offline</p></div></section>`;
+    }
+    function renderHome() {
+      const total=CARDS.length, seen=seenCount(), active=!!data.session, cat=data.category;
+      const candidates=orderCards('general',cat), n=Math.min(10,candidates.length);
+      const done=scopedCards(cat).every(card=>!!selection(card));
+      const pending=reviewCards().length;
+      const categoryButtons=CATEGORIES.map(item=>`<button class="category-pill-button ${cat===item.id?'selected':''}" data-action="category" data-category="${item.id}" aria-pressed="${cat===item.id}"><span class="pill-icon" aria-hidden="true">${item.icon}</span>${item.name}</button>`).join('');
+      return `<section class="screen"><div class="screen-scroll"><div class="home-head"><div class="wordmark"><span class="brand-mark">가</span> sign by sign</div><h1 class="home-title">Read the city,<br>one sign at a time.</h1><p class="home-sub">Useful Korean for the streets around you.</p></div><div class="focus-card"><div class="focus-copy"><div class="focus-label">Quick practice · ${n} signs</div><h2>See it outside.<br>Know it inside.</h2><p>Look at Korean street signs, then learn what they mean.</p></div><div class="focus-sign" aria-hidden="true"><img src="assets/cafe.jpg" alt=""></div></div><div class="home-metrics"><strong>${seen}<small> / ${total}</small></strong><div class="metric-copy"><span>Signs explored</span><div class="progress-track" role="progressbar" aria-label="Signs explored" aria-valuenow="${seen}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?seen/total*100:0}%"></span></div></div>${pending?`<span class="metric-review">${pending} to review</span>`:''}</div>${active?`<button class="resume-card" data-action="resume"><span><strong>Continue your session</strong><small>Sign ${data.session.index+1} of ${data.session.cardIds.length}</small></span>${icon('chevron')}</button>`:''}<div class="section-head"><h3>Explore by place</h3><span>${scopedCards(cat).length} signs</span></div><div class="category-pills" role="group" aria-label="Sign category">${categoryButtons}</div>${pending?`<button class="home-review" data-action="nav" data-screen="review"><span><strong>Review the signs you saved</strong><small>${pending} ready to revisit</small></span>${icon('chevron')}</button>`:''}</div><div class="home-actions"><button class="primary-btn" data-action="${active?'resume':'start-general'}">${active?'Continue session':done?`Practice ${n} signs`:`Start ${n} signs`} ${icon('arrow')}</button>${active?`<button class="ghost-btn" data-action="start-general">Start a new session</button>`:''}</div>${tabs('home')}</section>`;
+    }
+    function renderCard() {
+      const session=data.session, card=activeCard();
+      if(!session||!card) { ui.screen='home'; return renderHome(); }
+      const index=session.index+1, total=session.cardIds.length;
+      return `<section class="screen card-screen"><div class="session-head">${topbar(`Sign ${index} of ${total}`)}<div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${session.index/total*100}%"></span></div></div><div class="screen-scroll"><div class="card-intro"><h1>Daily sign goal</h1><span class="lesson-count">${index}/${total} Signs ✨</span></div><div class="card-stage" id="card-stage"><div class="photo-card" id="swipe-card" role="button" tabindex="0" aria-label="Sign reading ${escapeHtml(card.ko)}. Tap to enlarge; swipe left to save for review or right if you know it.">${photo(card)}<div class="photo-topline"><span class="photo-pill">📍 ${escapeHtml(card.place)}</span><span class="photo-pill essential">✦ Street Korean</span></div><div class="photo-caption"><span>Look & learn</span><h2>What does this sign mean?</h2><p>Swipe to choose, then reveal the meaning</p></div><span class="swipe-badge left">Save for review</span><span class="swipe-badge right">I know this</span></div></div><div class="card-hint">Tap photo to zoom · Swipe left or right to decide</div></div><div class="action-area"><div class="choice-row"><button class="choice-btn unknown" data-action="choose" data-choice="unknown" aria-label="I don't know. Save for review and show the meaning"><span class="dock-disc">${icon('close')}</span><small>Review</small></button><button class="dock-btn audio" data-action="audio" data-id="${card.id}" aria-label="Listen to pronunciation"><span class="dock-disc">${icon('sound')}</span><small>Listen</small></button><button class="dock-btn zoom" data-action="zoom" aria-label="Enlarge sign photo"><span class="dock-disc">${icon('zoom')}</span><small>Zoom</small></button><button class="choice-btn known" data-action="choose" data-choice="known" aria-label="I know this sign"><span class="dock-disc">${icon('heart')}</span><small>I know</small></button></div></div></section>`;
+    }
+    function renderExplanation() {
+      const detail=!!ui.detailId, card=detail?findCard(ui.detailId):activeCard(), session=data.session;
+      if(!card) { ui.screen='home';return renderHome(); }
+      const choice=selection(card), total=session?.cardIds.length||0, atEnd=!detail&&session.index===total-1;
+      const title=detail?'Sign details':`Sign ${session.index+1} of ${total}`;
+      return `<section class="screen">${topbar(title,detail?'back-review':'close')}${detail?'':`<div class="explanation-head"><div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index+1}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(session.index+1)/total*100}%"></span></div></div>`}<div class="screen-scroll"><div class="explanation-body"><div class="result-chip ${choice==='unknown'?'review':''}">${detail?'Ready to revisit':choice==='unknown'?'Saved for review':'Nice, you knew it'}</div><div class="explanation-top"><button class="explanation-photo" data-action="zoom" aria-label="Enlarge sign photo">${photo(card)}</button><div class="explanation-meta"><div class="eyebrow">The sign says</div><h1 class="korean-word" lang="ko">${escapeHtml(card.ko)}</h1><button class="audio-btn" data-action="audio" data-id="${card.id}">${icon('sound')} Hear it</button></div></div>${ui.audioError?`<p class="inline-error">Audio isn't available. You can still read the sign.</p>`:''}<div class="meaning-card"><h3>Meaning</h3><strong>${escapeHtml(card.en)}</strong></div><div class="usage"><h3>Where you'll see it</h3><p>${escapeHtml(card.note)}</p></div>${detail?`<div class="choice-summary"><b>Marked for review</b></div>`:`<div class="choice-summary"><span>You chose: <b>${choice==='unknown'?"I don't know":"I know"}</b></span><button data-action="change-choice">Change choice</button></div>`}</div></div><div class="action-area"><button class="primary-btn" data-action="${detail?'back-review':atEnd?'finish':'next'}">${detail?'Back to review':atEnd?'Finish':'Next sign'} ${icon('arrow')}</button></div></section>`;
+    }
+    function renderSummary() {
+      const summary=data.lastSummary||{known:0,unknown:0,completed:0,unknownIds:[]};
+      return `<section class="screen"><div class="screen-scroll"><div class="summary-head"><div class="summary-seal">${icon('check')}</div><div class="eyebrow">Nicely done</div><h1>Session complete</h1><p>You looked at ${summary.completed} sign${summary.completed===1?'':'s'}.</p></div><div class="stat-row"><div class="stat-card"><strong>${summary.known}</strong><span>I knew</span></div><div class="stat-card unknown"><strong>${summary.unknown}</strong><span>To review</span></div></div><div class="review-preview"><h3>Signs to revisit</h3>${summary.unknownIds.length?`<div class="preview-words">${summary.unknownIds.slice(0,5).map(id=>`<span lang="ko">${escapeHtml(findCard(id)?.ko||'')}</span>`).join('')}</div>`:`<p class="muted" style="font-size:13px;line-height:1.4">No signs saved for review this time.</p>`}</div></div><div class="action-area"><button class="primary-btn" data-action="nav" data-screen="${summary.unknown?'review':'home'}">${summary.unknown?'Review saved signs':'Back to home'} ${icon('arrow')}</button>${summary.unknown?`<button class="ghost-btn" style="width:100%" data-action="nav" data-screen="home">Back to home</button>`:''}</div></section>`;
+    }
+    function renderReview() {
+      const cards=reviewCards();
+      return `<section class="screen"><div class="screen-scroll"><div class="review-head"><div class="eyebrow">Your collection</div><h1>Review</h1><p>${cards.length} sign${cards.length===1?'':'s'} to review</p></div>${cards.length?`<div class="review-list">${cards.map(card=>`<button class="review-row" data-action="detail" data-id="${card.id}"><img class="review-thumb" src="${signPhoto(card)}" alt=""><span class="texts"><strong lang="ko">${escapeHtml(card.ko)}</strong><small>${escapeHtml(card.en)} · ${category(card.cat).name}</small></span>${icon('chevron')}</button>`).join('')}</div>`:`<div class="empty-state"><div class="empty-illustration" aria-hidden="true">🪴</div><h2>No signs to review yet.</h2><p>Signs you mark “I don't know” will appear here.</p><button class="secondary-btn" data-action="nav" data-screen="home">Learn signs ${icon('arrow')}</button></div>`}</div>${cards.length?`<div class="action-area" style="padding-bottom:9px"><button class="primary-btn" data-action="start-review">Review now ${icon('arrow')}</button></div>`:''}${tabs('review')}</section>`;
+    }
+    function renderSettings() {
+      return `<section class="screen"><div class="screen-scroll settings-body"><h1>Settings</h1><div class="setting-group"><h3>Learning</h3><button class="setting-row" data-action="auto-audio" role="switch" aria-checked="${data.autoAudio}"><span><strong>Play pronunciation automatically</strong><small>Hear the word after every reveal</small></span><span class="switch ${data.autoAudio?'on':''}"></span></button></div><div class="setting-group"><h3>About your data</h3><p class="setting-note">Your progress stays on this device. Deleting the app may remove it.</p><button class="setting-row" data-action="reset-dialog"><span><strong>Reset learning progress</strong><small>Remove answers, reviews and your current session</small></span>${icon('chevron')}</button></div><div class="setting-group"><h3>About</h3><button class="setting-row" data-action="privacy"><span><strong>Privacy</strong><small>How this prototype uses data</small></span>${icon('chevron')}</button><div class="setting-row" aria-label="Prototype version 0.1"><span><strong>Version</strong><small>Interactive prototype 0.1</small></span></div></div></div>${tabs('settings')}</section>`;
+    }
+    function renderViewer() {
+      if(!ui.viewer) return '';
+      const card=findCard(ui.viewer); if(!card) return '';
+      return `<div class="photo-viewer" role="dialog" aria-modal="true" aria-label="Enlarged sign photo"><div class="topbar"><button class="icon-btn" data-action="close-viewer" aria-label="Close photo">${icon('close')}</button><div class="top-center" style="color:#fff">Look closer</div><span style="width:40px"></span></div><div class="zoom-wrap" id="viewer-wrap">${photo(card,'',false)}</div><div class="viewer-controls"><button data-action="zoom-out" aria-label="Zoom out">−</button><span id="zoom-value">${Math.round(ui.zoomScale*100)}%</span><button data-action="zoom-in" aria-label="Zoom in">+</button></div><p>Pinch or use the controls to zoom</p></div>`;
+    }
+    function renderModal() {
+      if(!ui.modal) return '';
+      if(ui.modal.type==='choice') {
+        const card=activeCard(), choice=selection(card);
+        return `<div class="overlay" data-action="dismiss-modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Change your choice"><div class="sheet-handle"></div><h2>Change your choice</h2>${[['unknown',"I don't know"],['known','I know']].map(([value,label])=>`<button class="sheet-option ${choice===value?'selected':''}" data-action="set-choice" data-choice="${value}"><span>${label}</span>${choice===value?icon('check'):''}</button>`).join('')}<button class="ghost-btn" style="width:100%" data-action="dismiss-modal">Cancel</button></div></div>`;
+      }
+      if(ui.modal.type==='replace') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Start a new session"><h2>Start a new session?</h2><p>Your current session will end. Your answers so far will stay saved.</p><div class="dialog-actions"><button class="secondary-btn" data-action="dismiss-modal">Keep current</button><button class="primary-btn" data-action="confirm-replace">Start new</button></div></div></div>`;
+      if(ui.modal.type==='reset') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Reset learning progress"><h2>Reset learning progress?</h2><p>This removes your answers, review list, and current session from this device. You can't undo it.</p><div class="dialog-actions"><button class="secondary-btn" data-action="dismiss-modal">Cancel</button><button class="danger-btn" data-action="confirm-reset">Reset progress</button></div></div></div>`;
+      if(ui.modal.type==='privacy') return `<div class="overlay" data-action="dismiss-modal"><div class="dialog" role="dialog" aria-modal="true" aria-label="Privacy"><h2>Privacy</h2><p>This local prototype does not use an account, camera, location, analytics, or network service. Your learning choices stay in this browser's local storage. You can erase them in Settings.</p><button class="secondary-btn" data-action="dismiss-modal">Close</button></div></div>`;
+      return '';
+    }
+    function render() {
+      const view={onboarding:renderOnboarding,home:renderHome,card:renderCard,explanation:renderExplanation,summary:renderSummary,review:renderReview,settings:renderSettings}[ui.screen]||renderHome;
+      app.innerHTML=view()+renderViewer()+renderModal()+(ui.toast?`<div class="toast" role="status">${escapeHtml(ui.toast)}</div>`:'');
+      if(ui.screen==='card') attachSwipe();
+      if(ui.viewer) {attachViewer();app.querySelector('.photo-viewer .icon-btn')?.focus({preventScroll:true});}
+      else if(ui.modal) app.querySelector('[role="dialog"] button')?.focus({preventScroll:true});
+    }
+    function orderCards(mode,cat) {
+      if(mode==='review') return reviewCards();
+      const cards=scopedCards(cat), prior=data.progress;
+      const byAge=(a,b)=>(prior[a.id]?.at||0)-(prior[b.id]?.at||0)||a.id.localeCompare(b.id);
+      const review=cards.filter(card=>prior[card.id]?.needsReview).sort(byAge);
+      const newOnes=cards.filter(card=>!prior[card.id]?.choice).sort((a,b)=>CARDS.indexOf(a)-CARDS.indexOf(b));
+      const known=cards.filter(card=>prior[card.id]?.choice&&!prior[card.id]?.needsReview).sort(byAge);
+      return [...review,...newOnes,...known];
+    }
+    function beginSession(mode,cat) {
+      const cardIds=orderCards(mode,cat).slice(0,10).map(card=>card.id);
+      if(!cardIds.length) { showToast('No signs available yet.'); return; }
+      data.session={mode,category:cat,cardIds,index:0,phase:'card',responses:{},autoPlayed:[]};
+      if(save()) { ui.screen='card';ui.detailId=null;ui.modal=null;render();focusHeading();announce('Practice started. Sign 1 of '+cardIds.length); }
+    }
+    function requestSession(mode,cat) {
+      if(data.session) { ui.modal={type:'replace',mode,cat};render(); }
+      else beginSession(mode,cat);
+    }
+    function choose(choice) {
+      const session=data.session, card=activeCard();
+      if(!session||!card||session.phase!=='card'||ui.gestureLock) return;
+      const oldProgress=data.progress[card.id], oldPhase=session.phase;
+      data.progress[card.id]={choice,needsReview:choice==='unknown',at:Date.now()};
+      session.responses[card.id]=choice; session.phase='explanation';
+      if(!save()) { if(oldProgress) data.progress[card.id]=oldProgress; else delete data.progress[card.id];delete session.responses[card.id];session.phase=oldPhase;render();return; }
+      ui.audioError=false;ui.screen='explanation';render();focusHeading();announce(choice==='unknown'?'Saved for review. Meaning: '+card.en:'You knew it. Meaning: '+card.en);autoPlay(card);
+    }
+    function setChoice(choice) {
+      const card=activeCard(); if(!card||!data.session) return;
+      data.progress[card.id]={choice,needsReview:choice==='unknown',at:Date.now()};
+      data.session.responses[card.id]=choice;
+      save();ui.modal=null;render();
+    }
+    function nextSign() {
+      const session=data.session;if(!session) return;
+      if(session.index>=session.cardIds.length-1) return finishSession();
+      if(currentAudio){currentAudio.pause();currentAudio=null;}
+      session.index++;session.phase='card';if(save()){ui.screen='card';render();focusHeading();announce('Sign '+(session.index+1)+' of '+session.cardIds.length);}
+    }
+    function finishSession() {
+      const session=data.session;if(!session) return;
+      if(currentAudio){currentAudio.pause();currentAudio=null;}
+      const ids=Object.keys(session.responses), unknownIds=ids.filter(id=>session.responses[id]==='unknown');
+      data.lastSummary={completed:ids.length,known:ids.length-unknownIds.length,unknown:unknownIds.length,unknownIds};
+      data.session=null;if(save()){ui.screen='summary';render();focusHeading();announce('Session complete. '+unknownIds.length+' signs to review.');}
+    }
+    function autoPlay(card) {
+      if(!data.autoAudio||!data.session||data.session.autoPlayed.includes(card.id)) return;
+      data.session.autoPlayed.push(card.id);save();playAudio(card);
+    }
+    let currentAudio=null;
+    function playAudio(card) {
+      if(currentAudio) {currentAudio.pause();currentAudio=null;}
+      const audio=new Audio(TYPECAST_AUDIO_READY ? `assets/audio/typecast/${card.id}.mp3` : `assets/audio/${card.id}.wav`);currentAudio=audio;
+      let reported=false;
+      const failed=()=>{if(reported)return;reported=true;ui.audioError=true;if(ui.screen==='card')showToast('Audio is unavailable.');else render();};
+      audio.play().catch(failed);
+      audio.addEventListener('error',failed,{once:true});
+    }
+    let toastTimer;
+    function showToast(message) {ui.toast=message;render();clearTimeout(toastTimer);toastTimer=setTimeout(()=>{ui.toast=null;render();},2800);}
+    function navigate(screen) { if(currentAudio){currentAudio.pause();currentAudio=null;}ui.screen=screen;ui.detailId=null;ui.modal=null;ui.viewer=null;ui.audioError=false;render();focusHeading(); }
+    function closeCurrent() {
+      if(ui.modal){ui.modal=null;render();return;}
+      if(ui.viewer){ui.viewer=null;render();return;}
+      if(ui.screen==='explanation'&&ui.detailId){ui.detailId=null;navigate('review');return;}
+      if(ui.screen==='card'||ui.screen==='explanation'||ui.screen==='summary'){navigate('home');return;}
+      if(ui.screen!=='home') navigate('home');
+    }
+    function attachSwipe() {
+      const el=document.querySelector('#swipe-card');if(!el)return;
+      let startX=0,startY=0,dx=0,dy=0,dragged=false,verticalGesture=false;
+      const stage=document.querySelector('#card-stage');
+      const leftButton=document.querySelector('.choice-btn.unknown');
+      const rightButton=document.querySelector('.choice-btn.known');
+      const clearPreview=()=>{stage.classList.remove('lean-left','lean-right');leftButton.classList.remove('preview');rightButton.classList.remove('preview');el.querySelectorAll('.swipe-badge').forEach(b=>b.style.opacity=0);};
+      el.addEventListener('pointerdown',event=>{if(ui.gestureLock)return;startX=event.clientX;startY=event.clientY;dx=dy=0;dragged=false;verticalGesture=false;el.setPointerCapture(event.pointerId);});
+      el.addEventListener('pointermove',event=>{
+        if(!el.hasPointerCapture(event.pointerId)||ui.gestureLock)return;
+        dx=event.clientX-startX;dy=event.clientY-startY;
+        if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
+        if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)*1.15&&!dragged){verticalGesture=true;return;}
+        if(verticalGesture)return;
+        dragged=true;el.classList.add('dragging');el.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`;
+        el.querySelector('.swipe-badge.left').style.opacity=dx<-25?Math.min(1,(-dx-25)/70):0;
+        el.querySelector('.swipe-badge.right').style.opacity=dx>25?Math.min(1,(dx-25)/70):0;
+        stage.classList.toggle('lean-left',dx<-25);stage.classList.toggle('lean-right',dx>25);
+        leftButton.classList.toggle('preview',dx<-45);rightButton.classList.toggle('preview',dx>45);
+      });
+      el.addEventListener('pointerup',event=>{
+        if(!el.hasPointerCapture(event.pointerId))return;
+        el.releasePointerCapture(event.pointerId);
+        if(dragged&&Math.abs(dx)>82&&Math.abs(dx)>Math.abs(dy)*1.1){
+          ui.gestureLock=true;const choice=dx<0?'unknown':'known';el.classList.add(dx<0?'commit-left':'commit-right');clearPreview();
+          setTimeout(()=>{ui.gestureLock=false;choose(choice);},160);
+        } else {
+          el.classList.remove('dragging');el.style.transform='';clearPreview();
+          if(!dragged&&!verticalGesture){ui.viewer=activeCard().id;ui.zoomScale=1;ui.zoomX=ui.zoomY=0;render();}
+        }
+      });
+      el.addEventListener('pointercancel',()=>{el.classList.remove('dragging');el.style.transform='';clearPreview();});
+      el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();ui.viewer=activeCard().id;ui.zoomScale=1;ui.zoomX=ui.zoomY=0;render();}});
+    }
+    function applyViewerTransform() {
+      const image=document.querySelector('#viewer-wrap .photo-canvas');
+      const value=document.querySelector('#zoom-value');
+      if(image) image.style.transform=`translate(${ui.zoomX}px, ${ui.zoomY}px) scale(${ui.zoomScale})`;
+      if(value) value.textContent=`${Math.round(ui.zoomScale*100)}%`;
+    }
+    function attachViewer() {
+      const wrap=document.querySelector('#viewer-wrap');if(!wrap)return;
+      applyViewerTransform();
+      const pointers=new Map();let initialDistance=0, initialScale=1, panX=0, panY=0;
+      const distance=()=>{const pts=[...pointers.values()];return Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);};
+      wrap.addEventListener('pointerdown',event=>{pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});wrap.setPointerCapture(event.pointerId);if(pointers.size===2){initialDistance=distance();initialScale=ui.zoomScale;}else{panX=ui.zoomX;panY=ui.zoomY;}});
+      wrap.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;const prior=pointers.get(event.pointerId);pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===2&&initialDistance){ui.zoomScale=Math.max(1,Math.min(3,initialScale*distance()/initialDistance));}else if(ui.zoomScale>1){ui.zoomX+=event.clientX-prior.x;ui.zoomY+=event.clientY-prior.y;}applyViewerTransform();});
+      const end=event=>{pointers.delete(event.pointerId);if(pointers.size<2)initialDistance=0;};
+      wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end);
+    }
+    app.addEventListener('click',event=>{
+      const target=event.target.closest('[data-action]');if(!target)return;
+      const action=target.dataset.action;
+      if(action==='dismiss-modal'&&event.target!==target)return;
+      if(action==='onboard'){data.onboarded=true;save();navigate('home');}
+      else if(action==='nav') navigate(target.dataset.screen);
+      else if(action==='category'){data.category=target.dataset.category;save();render();app.querySelector(`[data-category="${data.category}"]`)?.focus({preventScroll:true});}
+      else if(action==='resume'){ui.screen=data.session?.phase==='explanation'?'explanation':'card';render();focusHeading();}
+      else if(action==='start-general') requestSession('general',data.category);
+      else if(action==='start-review') requestSession('review','all');
+      else if(action==='confirm-replace'){const {mode,cat}=ui.modal;ui.modal=null;beginSession(mode,cat);}
+      else if(action==='choose') choose(target.dataset.choice);
+      else if(action==='next') nextSign();
+      else if(action==='finish') finishSession();
+      else if(action==='close') closeCurrent();
+      else if(action==='back-review') navigate('review');
+      else if(action==='detail'){ui.detailId=target.dataset.id;ui.audioError=false;ui.screen='explanation';render();focusHeading();}
+      else if(action==='zoom'){ui.viewer=(ui.detailId||activeCard()?.id);ui.zoomScale=1;ui.zoomX=ui.zoomY=0;render();}
+      else if(action==='close-viewer'){ui.viewer=null;render();}
+      else if(action==='zoom-in'||action==='zoom-out'){ui.zoomScale=Math.max(1,Math.min(3,ui.zoomScale+(action==='zoom-in'?.5:-.5)));if(ui.zoomScale===1)ui.zoomX=ui.zoomY=0;applyViewerTransform();}
+      else if(action==='change-choice'){ui.modal={type:'choice'};render();}
+      else if(action==='set-choice') setChoice(target.dataset.choice);
+      else if(action==='dismiss-modal'){ui.modal=null;render();}
+      else if(action==='audio') playAudio(findCard(target.dataset.id));
+      else if(action==='auto-audio'){data.autoAudio=!data.autoAudio;save();render();}
+      else if(action==='reset-dialog'){ui.modal={type:'reset'};render();}
+      else if(action==='confirm-reset'){const onboarded=data.onboarded;data=defaults();data.onboarded=onboarded;save();ui.modal=null;ui.screen='settings';showToast('Progress reset');}
+      else if(action==='privacy'){ui.modal={type:'privacy'};render();}
+    });
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCurrent();}else if(ui.screen==='card'&&!ui.modal&&!ui.viewer){if(event.key==='ArrowLeft')choose('unknown');if(event.key==='ArrowRight')choose('known');}});
+    history.pushState({prototype:true},'','#prototype');
+    window.addEventListener('popstate',()=>{closeCurrent();history.pushState({prototype:true},'','#prototype');});
+    render();
+  })();
+  </script>
+</body>
+</html>
