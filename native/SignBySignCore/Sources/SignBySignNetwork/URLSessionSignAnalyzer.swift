@@ -85,6 +85,9 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         let category: SignCategory?
         if dto.categoryID == "unknown" { category = nil }
         else { category = SignCategory(rawValue: dto.categoryID) }
+        guard dto.categoryID == "unknown" || category != nil else {
+            throw SignAnalysisError.invalidResponse
+        }
         var localized: [AppLanguage: SignAnalysisMeaning] = [:]
         for language in request.languages {
             guard let item = dto.localized[language.rawValue],
@@ -100,8 +103,9 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
             guard dto.korean.range(of: "[가-힣]", options: .regularExpression) != nil,
                   (category != nil || dto.uncertain) else { throw SignAnalysisError.invalidResponse }
         } else {
-            guard dto.korean.isEmpty, category == nil,
-                  localized.values.allSatisfy({ $0.meaning.isEmpty }) else {
+            guard dto.korean.isEmpty, category == nil, dto.alternatives.isEmpty,
+                  dto.uncertain,
+                  localized.values.allSatisfy({ $0.meaning.isEmpty && $0.context.isEmpty }) else {
                 throw SignAnalysisError.invalidResponse
             }
         }

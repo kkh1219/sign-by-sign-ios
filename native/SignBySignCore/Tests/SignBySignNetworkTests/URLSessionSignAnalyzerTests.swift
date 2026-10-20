@@ -38,7 +38,8 @@ final class URLSessionSignAnalyzerTests: XCTestCase {
     func testMismatchedIDAndUnknownCategoryAreRejected() async throws {
         for json in [
             "{\"schemaVersion\":1,\"requestId\":\"\(UUID())\",\"found\":false,\"korean\":\"\",\"categoryID\":\"unknown\",\"alternatives\":[],\"uncertain\":true,\"uncertaintyReason\":\"none\",\"localized\":{\"en\":{\"meaning\":\"\",\"context\":\"\"},\"ja\":{\"meaning\":\"\",\"context\":\"\"}}}",
-            "{\"schemaVersion\":1,\"requestId\":\"\(id.uuidString)\",\"found\":true,\"korean\":\"금연구역\",\"categoryID\":\"invented\",\"alternatives\":[],\"uncertain\":false,\"uncertaintyReason\":\"\",\"localized\":{}}"
+            "{\"schemaVersion\":1,\"requestId\":\"\(id.uuidString)\",\"found\":true,\"korean\":\"금연구역\",\"categoryID\":\"invented\",\"alternatives\":[],\"uncertain\":true,\"uncertaintyReason\":\"unsure\",\"localized\":{\"en\":{\"meaning\":\"No smoking\",\"context\":\"\"},\"ja\":{\"meaning\":\"禁煙\",\"context\":\"\"}}}",
+            "{\"schemaVersion\":1,\"requestId\":\"\(id.uuidString)\",\"found\":false,\"korean\":\"\",\"categoryID\":\"unknown\",\"alternatives\":[\"架空\"],\"uncertain\":true,\"uncertaintyReason\":\"none\",\"localized\":{\"en\":{\"meaning\":\"\",\"context\":\"\"},\"ja\":{\"meaning\":\"\",\"context\":\"\"}}}"
         ] {
             MockURLProtocol.handler = { _ in (200, Data(json.utf8)) }
             do { _ = try await adapter().analyze(request()); XCTFail("Expected invalid response") }
