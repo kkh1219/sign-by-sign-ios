@@ -36,7 +36,8 @@ final class AnswerStudyCardTests: XCTestCase {
                                                 activeSession: current))
         let outcome = try await ports.answer.execute(expected: current, choice: .known)
         guard case .completed(let summary) = outcome else { return XCTFail("Expected summary") }
-        XCTAssertEqual(summary, try SessionSummary(completed: 2, known: 1, unknown: 1))
+        XCTAssertEqual(summary, try SessionSummary(completed: 2, known: 1, unknown: 1,
+                                                   reviewCardIDs: ["a"]))
         let saved = try await ports.learning.load()
         XCTAssertNil(saved.activeSession)
         XCTAssertEqual(saved.lastSummary, summary)

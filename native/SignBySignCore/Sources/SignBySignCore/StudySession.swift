@@ -105,14 +105,18 @@ public struct SessionSummary: Codable, Equatable, Sendable {
     public let completed: Int
     public let known: Int
     public let unknown: Int
+    public let reviewCardIDs: [CardID]
 
-    public init(completed: Int, known: Int, unknown: Int) throws {
-        guard completed >= 0, known >= 0, unknown >= 0, known + unknown == completed else {
+    public init(completed: Int, known: Int, unknown: Int, reviewCardIDs: [CardID] = []) throws {
+        guard completed >= 0, known >= 0, unknown >= 0, known + unknown == completed,
+              reviewCardIDs.count <= min(unknown, 5), Set(reviewCardIDs).count == reviewCardIDs.count,
+              reviewCardIDs.allSatisfy({ !$0.isEmpty }) else {
             throw SessionValidationError.invalidSummary
         }
         self.completed = completed
         self.known = known
         self.unknown = unknown
+        self.reviewCardIDs = reviewCardIDs
     }
 
     public init(from decoder: Decoder) throws {
@@ -121,12 +125,13 @@ public struct SessionSummary: Codable, Equatable, Sendable {
             try self.init(
                 completed: values.decode(Int.self, forKey: .completed),
                 known: values.decode(Int.self, forKey: .known),
-                unknown: values.decode(Int.self, forKey: .unknown)
+                unknown: values.decode(Int.self, forKey: .unknown),
+                reviewCardIDs: values.decodeIfPresent([CardID].self, forKey: .reviewCardIDs) ?? []
             )
         } catch let error as SessionValidationError {
             throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Invalid summary: \(error)"))
         }
     }
 
-    private enum CodingKeys: String, CodingKey { case completed, known, unknown }
+    private enum CodingKeys: String, CodingKey { case completed, known, unknown, reviewCardIDs }
 }

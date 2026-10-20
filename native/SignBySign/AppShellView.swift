@@ -15,9 +15,12 @@ struct AppShellView: View {
     let answerStudyCard: AnswerStudyCard
     let loadExplanation: LoadExplanation
     let explanationActions: ExplanationActions
+    let loadCompletionOverview: LoadCompletionOverview
+    let loadReviewOverview: LoadReviewOverview
     @State private var navigation = ShellNavigation()
     @State private var preparedSession: PreparedStudySession?
     @State private var activeSession: StudySession?
+    @State private var detailCardID: CardID?
     @State private var setupNotice: String?
     @State private var isOpeningSetup = false
     @ScaledMetric(relativeTo: .caption) private var scaledTabSize = 11
@@ -62,6 +65,14 @@ struct AppShellView: View {
                              activeSession = session
                              navigation.push(session.phase == .explanation ? .explanation : .card)
                          })
+            } else if navigation.selectedTab == .review {
+                ReviewView(theme: theme, loadOverview: loadReviewOverview,
+                           photoURL: { mediaLocator.photoURL(for: $0) },
+                           onDetail: { id in
+                    detailCardID = id
+                    navigation.push(.explanation)
+                }, onPractice: { openSetup(.review) },
+                           onLearn: { navigation.select(.learn) })
             } else {
                 VStack(alignment: .leading, spacing: 12) {
                 Text(title(for: navigation.currentScreen))
@@ -115,6 +126,16 @@ struct AppShellView: View {
                         navigation.push(.summary)
                     }
                 })
+            } else if navigation.currentScreen == .explanation, let detailCardID {
+                ExplanationView(theme: theme, mode: .readOnly(detailCardID),
+                                load: loadExplanation, actions: explanationActions,
+                                photoURL: { mediaLocator.photoURL(for: $0) },
+                                onClose: { self.detailCardID = nil; navigation.back() },
+                                onListen: { try pronunciationPlayer.play($0) },
+                                onZoom: { navigation.push(.zoom) },
+                                onSessionChanged: { _ in },
+                                onAdvanced: { _ in },
+                                onReadOnlyBack: { self.detailCardID = nil; navigation.back() })
             } else if navigation.currentScreen == .explanation, let activeSession {
                 ExplanationView(theme: theme, mode: .session(activeSession),
                                 load: loadExplanation, actions: explanationActions,
@@ -134,6 +155,10 @@ struct AppShellView: View {
                         navigation.push(.summary)
                     }
                 }, onReadOnlyBack: { navigation.back() })
+            } else if navigation.currentScreen == .summary {
+                SummaryView(theme: theme, loadOverview: loadCompletionOverview,
+                            onHome: { navigation.closeToLearn() },
+                            onReview: { navigation.select(.review) })
             } else {
                 immersivePlaceholder
             }

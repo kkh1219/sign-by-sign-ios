@@ -230,6 +230,46 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [third], timeout: 5), .completed)
     }
 
+    func testReviewEmptyListDetailAndOneCardCompletion() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.review"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing to review yet"].waitForExistence(timeout: 5))
+        app.buttons["review.learn"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.advance"].waitForExistence(timeout: 5))
+        app.buttons["shell.dismiss"].tap()
+        app.buttons["tab.review"].tap()
+        XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "review.card.")).firstMatch
+        XCTAssertTrue(row.exists)
+        let korean = row.staticTexts.firstMatch.label
+        row.tap()
+        XCTAssertTrue(app.staticTexts["explanation.meaning"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["explanation.changeChoice"].exists)
+        XCTAssertFalse(app.buttons["explanation.advance"].exists)
+        app.buttons["explanation.back"].tap()
+        app.buttons["review.practice"].tap()
+        XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.alerts["Start a new session?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Start new session"].tap()
+        XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 1")
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.advance"].waitForExistence(timeout: 5))
+        app.buttons["explanation.advance"].tap()
+        XCTAssertTrue(app.staticTexts["summary.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[korean].exists)
+        app.buttons["summary.primary"].tap()
+        XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]

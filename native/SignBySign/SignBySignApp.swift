@@ -38,6 +38,8 @@ struct SignBySignApp: App {
                            answerStudyCard: composition.answerStudyCard,
                            loadExplanation: composition.loadExplanation,
                            explanationActions: composition.explanationActions,
+                           loadCompletionOverview: composition.loadCompletionOverview,
+                           loadReviewOverview: composition.loadReviewOverview,
                            mediaLocator: composition.mediaLocator,
                            pronunciationPlayer: composition.pronunciationPlayer)
             }
@@ -59,6 +61,8 @@ private struct LaunchView: View {
     let answerStudyCard: AnswerStudyCard
     let loadExplanation: LoadExplanation
     let explanationActions: ExplanationActions
+    let loadCompletionOverview: LoadCompletionOverview
+    let loadReviewOverview: LoadReviewOverview
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
 
@@ -89,7 +93,9 @@ private struct LaunchView: View {
                                  pronunciationPlayer: pronunciationPlayer,
                                  answerStudyCard: answerStudyCard,
                                  loadExplanation: loadExplanation,
-                                 explanationActions: explanationActions)
+                                 explanationActions: explanationActions,
+                                 loadCompletionOverview: loadCompletionOverview,
+                                 loadReviewOverview: loadReviewOverview)
                 }
             } else {
                 ProgressView()

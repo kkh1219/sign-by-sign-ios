@@ -55,7 +55,8 @@ public actor AnswerStudyCard {
             let summary = try SessionSummary(
                 completed: active.cardIDs.count,
                 known: known,
-                unknown: active.cardIDs.count - known
+                unknown: active.cardIDs.count - known,
+                reviewCardIDs: Array(active.cardIDs.filter { responses[$0] == .unknown }.prefix(5))
             )
             snapshot.activeSession = nil
             snapshot.lastSummary = summary
