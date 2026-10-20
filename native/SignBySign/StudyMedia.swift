@@ -24,6 +24,12 @@ struct StudyMediaLocator {
 
 enum StudyAudioError: Error { case unavailable }
 
+#if DEBUG
+final class UnavailablePronunciationPlayer: PronunciationPlaying {
+    func play(_ card: SignCard) throws { throw StudyAudioError.unavailable }
+}
+#endif
+
 final class NativePronunciationPlayer: NSObject, PronunciationPlaying,
                                        AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
     private let audioURL: (String) -> URL?

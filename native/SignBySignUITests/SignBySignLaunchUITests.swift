@@ -325,6 +325,25 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["study.action.review"].exists)
     }
 
+    func testAudioFailureLeavesCardAndExplanationStateIntact() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset", "-ui-testing-audio-fail"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        app.buttons["study.action.listen"].tap()
+        XCTAssertTrue(app.staticTexts["study.audioError"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.listen"].waitForExistence(timeout: 5))
+        app.buttons["explanation.listen"].tap()
+        XCTAssertTrue(app.staticTexts["Audio isn't available. You can still study the sign."].exists)
+        XCTAssertTrue(app.buttons["explanation.advance"].exists)
+        XCTAssertTrue(app.staticTexts["I don't know"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]

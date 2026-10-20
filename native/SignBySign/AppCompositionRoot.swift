@@ -58,7 +58,15 @@ struct AppCompositionRoot {
             catalog: bundled,
             personalPhotosURL: support?.appendingPathComponent("SignBySign/photos", isDirectory: true)
         )
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-ui-testing-audio-fail") {
+            pronunciationPlayer = UnavailablePronunciationPlayer()
+        } else {
+            pronunciationPlayer = NativePronunciationPlayer(audioURL: { bundled.resourceURL(for: $0) })
+        }
+        #else
         pronunciationPlayer = NativePronunciationPlayer(audioURL: { bundled.resourceURL(for: $0) })
+        #endif
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator
