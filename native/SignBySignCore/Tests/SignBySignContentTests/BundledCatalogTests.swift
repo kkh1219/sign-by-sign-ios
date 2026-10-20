@@ -72,6 +72,23 @@ import SignBySignCore
     #expect(audioCount == 20)
 }
 
+@Test func typecastClipsAreNonemptyMP3sAndOnlyNoSmokingUsesTTS() async throws {
+    let repository = BundledCatalogRepository.bundled()
+    let cards = try await repository.loadBundledCards()
+    for card in cards {
+        switch card.audio {
+        case .bundled(let path):
+            let url = try #require(repository.resourceURL(for: path))
+            let data = try Data(contentsOf: url)
+            #expect(data.count > 2_000)
+            #expect(data.starts(with: Data("ID3".utf8)) ||
+                    (data.count > 2 && data[0] == 0xFF && data[1] & 0xE0 == 0xE0))
+        case .synthesizedKorean:
+            #expect(card.id == "nosmoking")
+        }
+    }
+}
+
 @Test func brokenContentIsReportedInsteadOfSilentlySkipped() async throws {
     let source = BundledCatalogRepository.bundled().resourcesURL
     let temp = FileManager.default.temporaryDirectory.appendingPathComponent("signbysign-content-\(UUID().uuidString)", isDirectory: true)
@@ -102,7 +119,7 @@ import SignBySignCore
 }
 
 @Test func appStringCatalogHasEnglishAndJapaneseWithoutEmptyValues() throws {
-    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 121)
+    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 125)
 }
 
 private func appStringCatalogURL() -> URL {

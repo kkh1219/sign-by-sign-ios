@@ -270,6 +270,40 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
     }
 
+    func testListeningAndZoomingDoNotChangeStudyResponseOrPosition() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
+        app.buttons["study.action.listen"].tap()
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        app.buttons["study.action.zoom"].tap()
+        XCTAssertTrue(app.images["zoom.photo"].waitForExistence(timeout: 5))
+        app.buttons["zoom.in"].tap()
+        XCTAssertEqual(app.staticTexts["zoom.scale"].label, "150%")
+        let zoomedPhoto = app.images["zoom.photo"]
+        zoomedPhoto.pinch(withScale: 1.5, velocity: 1)
+        XCTAssertNotEqual(app.staticTexts["zoom.scale"].label, "100%")
+        let center = zoomedPhoto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        center.press(forDuration: 0.05, thenDragTo: center.withOffset(CGVector(dx: 50, dy: 0)))
+        app.buttons["zoom.reset"].tap()
+        XCTAssertEqual(app.staticTexts["zoom.scale"].label, "100%")
+        app.buttons["zoom.close"].tap()
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.listen"].waitForExistence(timeout: 5))
+        app.buttons["explanation.listen"].tap()
+        app.buttons["explanation.photo"].tap()
+        XCTAssertTrue(app.images["zoom.photo"].waitForExistence(timeout: 5))
+        app.buttons["zoom.close"].tap()
+        XCTAssertTrue(app.buttons["explanation.advance"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["study.action.known"].exists)
+    }
+
     func testRightSwipeOnFinalCardCompletesSession() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]

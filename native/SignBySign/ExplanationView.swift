@@ -10,7 +10,7 @@ struct ExplanationView: View {
     let photoURL: (PhotoReference) -> URL?
     let onClose: () -> Void
     let onListen: (SignCard) throws -> Void
-    let onZoom: () -> Void
+    let onZoom: (SignCard) -> Void
     let onSessionChanged: (StudySession) -> Void
     let onAdvanced: (ExplanationAdvanceOutcome) -> Void
     let onReadOnlyBack: () -> Void
@@ -99,7 +99,7 @@ struct ExplanationView: View {
     }
 
     private func photo(_ card: SignCard) -> some View {
-        Button(action: onZoom) {
+        Button { onZoom(card) } label: {
             ZStack {
                 theme.overlay.color
                 if let url = photoURL(card.photo), let image = StudyPhotoCache.image(at: url) {

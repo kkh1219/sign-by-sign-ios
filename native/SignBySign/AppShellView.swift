@@ -21,6 +21,7 @@ struct AppShellView: View {
     @State private var preparedSession: PreparedStudySession?
     @State private var activeSession: StudySession?
     @State private var detailCardID: CardID?
+    @State private var zoomCard: SignCard?
     @State private var setupNotice: String?
     @State private var isOpeningSetup = false
     @ScaledMetric(relativeTo: .caption) private var scaledTabSize = 11
@@ -109,7 +110,7 @@ struct AppShellView: View {
                               photoURL: { mediaLocator.photoURL(for: $0) },
                               onClose: { navigation.closeToLearn() },
                               onListen: { try pronunciationPlayer.play($0) },
-                              onZoom: { navigation.push(.zoom) },
+                              onZoom: { card in zoomCard = card; navigation.push(.zoom) },
                               onAnswer: { decision in
                     try await answerStudyCard.execute(
                         expected: activeSession,
@@ -132,7 +133,7 @@ struct AppShellView: View {
                                 photoURL: { mediaLocator.photoURL(for: $0) },
                                 onClose: { self.detailCardID = nil; navigation.back() },
                                 onListen: { try pronunciationPlayer.play($0) },
-                                onZoom: { navigation.push(.zoom) },
+                                onZoom: { card in zoomCard = card; navigation.push(.zoom) },
                                 onSessionChanged: { _ in },
                                 onAdvanced: { _ in },
                                 onReadOnlyBack: { self.detailCardID = nil; navigation.back() })
@@ -142,7 +143,7 @@ struct AppShellView: View {
                                 photoURL: { mediaLocator.photoURL(for: $0) },
                                 onClose: { navigation.closeToLearn() },
                                 onListen: { try pronunciationPlayer.play($0) },
-                                onZoom: { navigation.push(.zoom) },
+                                onZoom: { card in zoomCard = card; navigation.push(.zoom) },
                                 onSessionChanged: { self.activeSession = $0 },
                                 onAdvanced: { outcome in
                     switch outcome {
@@ -155,6 +156,9 @@ struct AppShellView: View {
                         navigation.push(.summary)
                     }
                 }, onReadOnlyBack: { navigation.back() })
+            } else if navigation.currentScreen == .zoom, let zoomCard {
+                PhotoZoomView(card: zoomCard, photoURL: { mediaLocator.photoURL(for: $0) },
+                              onClose: { self.zoomCard = nil; navigation.back() })
             } else if navigation.currentScreen == .summary {
                 SummaryView(theme: theme, loadOverview: loadCompletionOverview,
                             onHome: { navigation.closeToLearn() },

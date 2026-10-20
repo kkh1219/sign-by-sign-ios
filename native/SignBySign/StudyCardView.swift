@@ -9,7 +9,7 @@ struct StudyCardView: View {
     let photoURL: (PhotoReference) -> URL?
     let onClose: () -> Void
     let onListen: (SignCard) throws -> Void
-    let onZoom: () -> Void
+    let onZoom: (SignCard) -> Void
     let onAnswer: (CardSwipeDecision) async throws -> AnswerStudyCardOutcome
     let onAnswered: (AnswerStudyCardOutcome) -> Void
 
@@ -146,7 +146,7 @@ struct StudyCardView: View {
                     .offset(x: dragX, y: dragY * 0.15)
                     .rotationEffect(.degrees(Double(dragX / 25)))
                     .contentShape(Rectangle())
-                    .onTapGesture { if !isAnswering { onZoom() } }
+                    .onTapGesture { if !isAnswering { onZoom(deck.current) } }
                     .gesture(
                         DragGesture(minimumDistance: 8)
                             .onChanged { value in
@@ -201,7 +201,7 @@ struct StudyCardView: View {
                 catch { audioFailed = true }
             }
             Spacer(minLength: 2)
-            action(.zoom, "study.zoom", action: onZoom)
+            action(.zoom, "study.zoom") { onZoom(deck.current) }
             Spacer(minLength: 2)
             action(.known, "study.known") { submit(.known) }
         }

@@ -39,12 +39,21 @@ final class NativePronunciationPlayer: NSObject, PronunciationPlaying {
         switch card.audio {
         case .bundled(let path):
             guard let url = audioURL(path) else { throw StudyAudioError.unavailable }
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
+                                                            options: [.duckOthers])
+            try AVAudioSession.sharedInstance().setActive(true)
             let next = try AVAudioPlayer(contentsOf: url)
             guard next.play() else { throw StudyAudioError.unavailable }
             player = next
         case .synthesizedKorean:
+            guard let voice = AVSpeechSynthesisVoice(language: "ko-KR") else {
+                throw StudyAudioError.unavailable
+            }
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
+                                                            options: [.duckOthers])
+            try AVAudioSession.sharedInstance().setActive(true)
             let utterance = AVSpeechUtterance(string: card.korean)
-            utterance.voice = AVSpeechSynthesisVoice(language: "ko-KR")
+            utterance.voice = voice
             synthesizer.speak(utterance)
         }
     }

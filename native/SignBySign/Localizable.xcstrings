@@ -121,7 +121,11 @@
     "review.savedCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板 %lld枚"}}}},
     "review.missingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning not available in your language yet"}},"ja":{"stringUnit":{"state":"translated","value":"この言語の説明はまだありません"}}}},
     "review.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your review signs."}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板を読み込めませんでした。"}}}},
-    "summary.previewUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The signs from an earlier session are not available to preview."}},"ja":{"stringUnit":{"state":"translated","value":"以前の学習で復習する看板は、ここでは表示できません。"}}}}
+    "summary.previewUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The signs from an earlier session are not available to preview."}},"ja":{"stringUnit":{"state":"translated","value":"以前の学習で復習する看板は、ここでは表示できません。"}}}},
+    "zoom.photo" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Enlarged Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"拡大した韓国語の看板写真"}}}},
+    "zoom.in" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom in"}},"ja":{"stringUnit":{"state":"translated","value":"拡大"}}}},
+    "zoom.out" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom out"}},"ja":{"stringUnit":{"state":"translated","value":"縮小"}}}},
+    "zoom.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset zoom"}},"ja":{"stringUnit":{"state":"translated","value":"倍率を戻す"}}}}
   },
   "version" : "1.0"
 }
