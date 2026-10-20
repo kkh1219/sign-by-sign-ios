@@ -47,6 +47,15 @@ final class PersonalPhotoDraftTests: XCTestCase {
         let result = try await LoadPersonalSigns(learning: repository).execute()
         XCTAssertEqual(result, [card])
     }
+
+    func testNormalizationRunsOutsideUIRequestTask() async throws {
+        let storage = MemoryPhotoStorage()
+        try await NormalizationTaskMarker.$isUIRequest.withValue(true) {
+            _ = try await PreparePersonalPhoto(normalizer: OffMainNormalizer(), storage: storage,
+                                               idGenerator: StubPhotoID(value: UUID()))
+                .execute(Data([1]))
+        }
+    }
 }
 
 private struct ExampleNormalizer: PhotoNormalizing {
@@ -55,6 +64,17 @@ private struct ExampleNormalizer: PhotoNormalizing {
 
 private struct FailingNormalizer: PhotoNormalizing {
     func normalize(_ data: Data) throws -> Data { throw PhotoPreparationError.invalidPhoto }
+}
+
+private struct OffMainNormalizer: PhotoNormalizing {
+    func normalize(_ data: Data) throws -> Data {
+        if NormalizationTaskMarker.isUIRequest { throw PhotoPreparationError.invalidPhoto }
+        return data
+    }
+}
+
+private enum NormalizationTaskMarker {
+    @TaskLocal static var isUIRequest = false
 }
 
 private struct StubPhotoID: IDGenerator {

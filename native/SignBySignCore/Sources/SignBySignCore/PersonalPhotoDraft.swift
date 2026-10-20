@@ -42,7 +42,10 @@ public struct PreparePersonalPhoto: Sendable {
     }
 
     public func execute(_ original: Data) async throws -> PersonalPhotoDraft {
-        let normalized = try normalizer.normalize(original)
+        let normalizer = self.normalizer
+        let normalized = try await Task.detached(priority: .userInitiated) {
+            try normalizer.normalize(original)
+        }.value
         guard !normalized.isEmpty else { throw PhotoPreparationError.invalidPhoto }
         let fileName = idGenerator.newID().uuidString.lowercased() + ".jpg"
         try await storage.stage(normalized, named: fileName)
