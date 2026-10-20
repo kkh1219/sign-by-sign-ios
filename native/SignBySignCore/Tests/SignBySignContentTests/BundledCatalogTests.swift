@@ -102,7 +102,7 @@ import SignBySignCore
 }
 
 @Test func appStringCatalogHasEnglishAndJapaneseWithoutEmptyValues() throws {
-    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 38)
+    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 53)
 }
 
 private func appStringCatalogURL() -> URL {

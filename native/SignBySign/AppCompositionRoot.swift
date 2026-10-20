@@ -6,6 +6,8 @@ import SignBySignPersistence
 struct AppCompositionRoot {
     let loadInitialDestination: LoadInitialDestination
     let loadAppearance: LoadAppearance
+    let completeOnboarding: CompleteOnboarding
+    let onboardingPhotoURL: URL?
     let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
@@ -13,12 +15,15 @@ struct AppCompositionRoot {
     init(
         onboardingStatus: any OnboardingStatusReading,
         preferences: any PreferencesRepository,
+        onboardingPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
     ) {
         loadInitialDestination = LoadInitialDestination(status: onboardingStatus)
         loadAppearance = LoadAppearance(preferences: preferences)
+        completeOnboarding = CompleteOnboarding(preferences: preferences)
+        self.onboardingPhotoURL = onboardingPhotoURL
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator
@@ -27,6 +32,7 @@ struct AppCompositionRoot {
     init(
         learning: any LearningRepository,
         preferences: any PreferencesRepository,
+        onboardingPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
@@ -34,6 +40,7 @@ struct AppCompositionRoot {
         self.init(
             onboardingStatus: PersistedOnboardingStatus(learning: learning, preferences: preferences),
             preferences: preferences,
+            onboardingPhotoURL: onboardingPhotoURL,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
@@ -42,13 +49,16 @@ struct AppCompositionRoot {
     static var live: AppCompositionRoot {
         let clock = SystemClock()
         let idGenerator = SystemIDGenerator()
+        let catalog = BundledCatalogRepository.bundled()
+        let onboardingPhotoURL = catalog.resourceURL(for: "signs/takeout.jpg")
         guard let support = FileManager.default.urls(
             for: .applicationSupportDirectory, in: .userDomainMask
         ).first else {
             return AppCompositionRoot(
                 onboardingStatus: UnavailableOnboardingStatus(),
                 preferences: UserDefaultsPreferencesRepository(),
-                catalog: BundledCatalogRepository.bundled(),
+                onboardingPhotoURL: onboardingPhotoURL,
+                catalog: catalog,
                 clock: clock, idGenerator: idGenerator
             )
         }
@@ -56,7 +66,8 @@ struct AppCompositionRoot {
         return AppCompositionRoot(
             learning: FileLearningRepository(store: FileSnapshotDataStore(url: url)),
             preferences: UserDefaultsPreferencesRepository(),
-            catalog: BundledCatalogRepository.bundled(),
+            onboardingPhotoURL: onboardingPhotoURL,
+            catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
     }

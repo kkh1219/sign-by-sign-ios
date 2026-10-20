@@ -5,7 +5,20 @@ import SignBySignDesignSystem
 
 @main
 struct SignBySignApp: App {
-    private let composition = AppCompositionRoot.live
+    private let composition: AppCompositionRoot
+
+    init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-ui-testing-reset") {
+            UserDefaults.standard.removeObject(forKey: UserDefaultsPreferencesRepository.storageKey)
+            if let support = FileManager.default.urls(for: .applicationSupportDirectory,
+                                                      in: .userDomainMask).first {
+                try? FileManager.default.removeItem(at: support.appendingPathComponent("SignBySign/learning.json"))
+            }
+        }
+        #endif
+        composition = .live
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -13,7 +26,9 @@ struct SignBySignApp: App {
                 DesignSystemPreview()
             } else {
                 LaunchView(loadInitialDestination: composition.loadInitialDestination,
-                           loadAppearance: composition.loadAppearance)
+                           loadAppearance: composition.loadAppearance,
+                           completeOnboarding: composition.completeOnboarding,
+                           onboardingPhotoURL: composition.onboardingPhotoURL)
             }
         }
     }
@@ -22,43 +37,43 @@ struct SignBySignApp: App {
 private struct LaunchView: View {
     let loadInitialDestination: LoadInitialDestination
     let loadAppearance: LoadAppearance
+    let completeOnboarding: CompleteOnboarding
+    let onboardingPhotoURL: URL?
 
     @State private var destination: LaunchDestination?
     @State private var failureKey: String?
     @State private var loadAttempt = 0
     @State private var appearance: Appearance = .light
+    @State private var isStarting = false
 
     private var theme: SignTheme { SignTheme(appearance: appearance) }
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text("brand.title")
-                .font(SignType.title)
-                .accessibilityIdentifier("brand.title")
-
+        Group {
             if let failureKey {
-                Text(LocalizedStringKey(failureKey))
-                    .accessibilityIdentifier("launch.error")
-                SignSecondaryButton("common.retry", theme: theme) {
-                    loadAttempt += 1
-                }
-                .accessibilityIdentifier("launch.retry")
+                launchError(failureKey)
             } else if let destination {
-                Text(LocalizedStringKey(destination == .onboarding ? "launch.tagline" : "launch.continue"))
-                    .accessibilityIdentifier("launch.destination")
+                switch destination {
+                case .onboarding:
+                    OnboardingView(theme: theme, photoURL: onboardingPhotoURL,
+                                   isStarting: isStarting, errorKey: onboardingErrorKey) {
+                        startLearning()
+                    }
+                case .home:
+                    AppShellView(theme: theme)
+                }
             } else {
                 ProgressView()
                     .accessibilityIdentifier("launch.loading")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(SignScreenBackground(theme: theme))
             }
         }
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .foregroundStyle(theme.ink.color)
-        .background(SignScreenBackground(theme: theme))
         .preferredColorScheme(appearance == .dark ? .dark : .light)
         .task(id: loadAttempt) {
             destination = nil
             failureKey = nil
+            onboardingErrorKey = nil
             do {
                 let loadedDestination = try await loadInitialDestination.execute()
                 let loadedAppearance = try await loadAppearance.execute()
@@ -72,6 +87,40 @@ private struct LaunchView: View {
                 failureKey = "launch.error.unsupportedSchema"
             } catch {
                 failureKey = "launch.error.generic"
+            }
+        }
+    }
+
+    @State private var onboardingErrorKey: String?
+
+    private func launchError(_ key: String) -> some View {
+        VStack(spacing: 16) {
+            Text("brand.title").font(SignType.title)
+            Text(LocalizedStringKey(key)).accessibilityIdentifier("launch.error")
+            SignSecondaryButton("common.retry", theme: theme) { loadAttempt += 1 }
+                .accessibilityIdentifier("launch.retry")
+        }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(theme.ink.color)
+        .background(SignScreenBackground(theme: theme))
+    }
+
+    private func startLearning() {
+        guard !isStarting else { return }
+        isStarting = true
+        onboardingErrorKey = nil
+        Task {
+            defer { isStarting = false }
+            do {
+                try await completeOnboarding.execute()
+                destination = .home
+            } catch PersistenceError.corruptPreferences {
+                onboardingErrorKey = "launch.error.corruptPreferences"
+            } catch PersistenceError.unsupportedSchema {
+                onboardingErrorKey = "launch.error.unsupportedSchema"
+            } catch {
+                onboardingErrorKey = "launch.error.generic"
             }
         }
     }

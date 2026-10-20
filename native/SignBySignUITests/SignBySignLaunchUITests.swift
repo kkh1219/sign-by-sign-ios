@@ -3,20 +3,72 @@ import XCTest
 final class SignBySignLaunchUITests: XCTestCase {
     func testNativeAppOpens() {
         let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["brand.title"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["launch.destination"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["onboarding.start"].exists)
+        XCTAssertEqual(app.alerts.count, 0)
+        attachScreenshot(of: app, named: "Onboarding")
     }
 
     func testJapaneseLaunchCopyIsBundled() {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        app.launchArguments = ["-ui-testing-reset", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         app.launch()
 
-        let destination = app.staticTexts["launch.destination"]
-        XCTAssertTrue(destination.waitForExistence(timeout: 5))
-        XCTAssertEqual(destination.label, "街を歩きながら、看板から韓国語を覚えよう。")
+        let title = app.staticTexts["onboarding.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "街で見つけた韓国語を、読めるように。")
+        app.buttons["onboarding.start"].tap()
+        XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["tab.learn"].label, "学ぶ")
+    }
+
+    func testOnboardingPersistsOnlyAfterStart() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.terminate()
+
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        XCTAssertEqual(app.alerts.count, 0)
+        attachScreenshot(of: app, named: "App shell")
+        XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
+        app.terminate()
+
+        app.launch()
+        XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["onboarding.start"].exists)
+    }
+
+    func testFiveTabsAndImmersiveClose() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+
+        for tab in ["learn", "capture", "mySigns", "review", "settings"] {
+            let button = app.buttons["tab.\(tab)"]
+            XCTAssertTrue(button.exists)
+            button.tap()
+            XCTAssertTrue(button.isSelected)
+        }
+        app.terminate()
+
+        app.launchArguments = ["-shell-route-preview-card"]
+        app.launch()
+        XCTAssertTrue(app.buttons["shell.dismiss"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["tab.learn"].exists)
+        attachScreenshot(of: app, named: "Immersive shell")
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["tab.learn"].isSelected)
     }
 
     func testDesignSystemWorksInBothThemes() {
