@@ -76,10 +76,12 @@ struct HomeView: View {
                         else { onPractice() }
                     }
                     .accessibilityIdentifier("home.practice")
+                    .disabled(isSaving)
                     if overview.activeSession != nil {
                         Button("home.chooseNewPractice", action: onPractice)
                             .font(SignType.caption)
                             .foregroundStyle(theme.secondaryText.color)
+                            .disabled(isSaving)
                     }
                 }
                 .padding(.horizontal, SignMetrics.horizontalInset)
@@ -263,9 +265,15 @@ struct HomeView: View {
             defer { isSaving = false }
             do {
                 try await action()
-                overview = try await loadOverview.execute()
             } catch {
                 errorKey = "home.error.save"
+                return
+            }
+            do {
+                overview = try await loadOverview.execute()
+            } catch {
+                overview = nil
+                errorKey = "home.error.load"
             }
         }
     }
@@ -275,6 +283,7 @@ struct HomeView: View {
             overview = try await loadOverview.execute()
             errorKey = nil
         } catch {
+            overview = nil
             errorKey = "home.error.load"
         }
     }

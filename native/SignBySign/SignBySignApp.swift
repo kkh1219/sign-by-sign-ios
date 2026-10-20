@@ -28,7 +28,10 @@ struct SignBySignApp: App {
                 LaunchView(loadInitialDestination: composition.loadInitialDestination,
                            loadAppearance: composition.loadAppearance,
                            completeOnboarding: composition.completeOnboarding,
-                           onboardingPhotoURL: composition.onboardingPhotoURL)
+                           onboardingPhotoURL: composition.onboardingPhotoURL,
+                           homeHeroPhotoURL: composition.homeHeroPhotoURL,
+                           loadHomeOverview: composition.loadHomeOverview,
+                           selectHomeScope: composition.selectHomeScope)
             }
         }
     }
@@ -39,6 +42,9 @@ private struct LaunchView: View {
     let loadAppearance: LoadAppearance
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
+    let homeHeroPhotoURL: URL?
+    let loadHomeOverview: LoadHomeOverview
+    let selectHomeScope: SelectHomeScope
 
     @State private var destination: LaunchDestination?
     @State private var failureKey: String?
@@ -60,7 +66,8 @@ private struct LaunchView: View {
                         startLearning()
                     }
                 case .home:
-                    AppShellView(theme: theme)
+                    AppShellView(theme: theme, homeHeroPhotoURL: homeHeroPhotoURL,
+                                 loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope)
                 }
             } else {
                 ProgressView()

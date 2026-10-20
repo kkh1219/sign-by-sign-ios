@@ -83,9 +83,22 @@ final class HomeOverviewTests: XCTestCase {
         let saved = try await ports.preferences.load()
         XCTAssertEqual(saved.selectedFocus, .mustKnow)
     }
+
+    func testCatalogFailureCannotBeDisplayedAsEmptyHome() async {
+        let loader = LoadHomeOverview(
+            catalog: FailingCatalog(), learning: FixtureLearning(snapshot: LearningSnapshot()),
+            preferences: FixturePreferences(value: AppPreferences(), failWrite: false)
+        )
+        do {
+            _ = try await loader.execute()
+            XCTFail("Expected catalog error")
+        } catch {
+            XCTAssertTrue(error is FixtureError)
+        }
+    }
 }
 
-private enum FixtureError: Error { case writeFailed }
+private enum FixtureError: Error { case writeFailed, catalogUnavailable }
 
 private struct HomePorts {
     let preferences: FixturePreferences
@@ -120,6 +133,10 @@ private actor FixturePreferences: PreferencesRepository {
 private struct FixtureCatalog: CatalogRepository {
     let cards: [SignCard]
     func loadBundledCards() async throws -> [SignCard] { cards }
+}
+
+private struct FailingCatalog: CatalogRepository {
+    func loadBundledCards() async throws -> [SignCard] { throw FixtureError.catalogUnavailable }
 }
 
 private actor FixtureLearning: LearningRepository {
