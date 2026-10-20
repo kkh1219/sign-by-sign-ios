@@ -3,9 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "audio:typecast": "node scripts/generate-typecast-audio.mjs"
+    "audio:typecast": "node scripts/generate-typecast-audio.mjs",
+    "dev:web": "node scripts/web-server.mjs",
+    "build:ios": "node scripts/build-mobile.mjs",
+    "sync:ios": "npm run build:ios && cap sync ios",
+    "open:ios": "cap open ios"
   },
   "devDependencies": {
     "@neosapience/typecast-js": "0.4.15"
+  },
+  "dependencies": {
+    "@capacitor-mlkit/text-recognition": "^8.2.1",
+    "@capacitor-mlkit/translation": "^8.2.1",
+    "@capacitor/camera": "^8.2.6",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/ios": "^8.5.3",
+    "esbuild": "^0.25.12"
   }
 }
