@@ -29,3 +29,7 @@ xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
 ```
 
 The scheme runs the launch UI test. The Swift package runs the domain tests separately.
+
+## Photo analysis gateway (Phase 19)
+
+Set the Xcode build setting `SIGN_ANALYSIS_BASE_URL` to a trusted HTTPS gateway URL ending in `/v1/sign-analyses`. The app sends a normalized JPEG only after the user explicitly agrees on the photo preview screen. Its request includes a UUID and English/Japanese language tags. It carries no OpenAI key or server gateway secret. The gateway must authenticate iPhone requests and forward them with its own private credential to the Phase 17 backend. Without a configured URL, the preview reports that analysis is unavailable; the photo remains on device. Phase 20 adds an offline fallback and Phase 21 adds editing and saving of suggestions.

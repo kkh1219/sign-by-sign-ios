@@ -4,13 +4,19 @@ import SwiftUI
 import UIKit
 
 struct CaptureDraftView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let draft: PersonalPhotoDraft
+    let analysisFlow: SignAnalysisFlow
     let discardDraft: (PersonalPhotoDraft) async throws -> Void
     let onDiscarded: () -> Void
 
     @State private var isDiscarding = false
     @State private var discardFailed = false
+    @State private var consented = false
+    @State private var isAnalyzing = false
+    @State private var analysisResult: SignAnalysisResult?
+    @State private var analysisErrorKey: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -46,9 +52,7 @@ struct CaptureDraftView: View {
                             .accessibilityLabel(Text("capture.previewPhoto"))
                             .accessibilityIdentifier("capture.previewPhoto")
                     }
-                    Text("capture.previewNote")
-                        .font(SignType.caption)
-                        .foregroundStyle(theme.muted.color)
+                    analysisContent
                     if discardFailed {
                         Text("capture.discardError")
                             .foregroundStyle(theme.reviewIcon.color)
@@ -65,6 +69,93 @@ struct CaptureDraftView: View {
         }
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 12)
+        .onDisappear {
+            Task { await analysisFlow.cancel(draftID: draft.fileName) }
+        }
+    }
+
+    @ViewBuilder
+    private var analysisContent: some View {
+        if let analysisResult {
+            if analysisResult.found {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("capture.analysisSuggestion").font(SignType.caption)
+                        .foregroundStyle(theme.muted.color)
+                    Text(analysisResult.korean).font(SignType.heading)
+                    let language: AppLanguage = locale.identifier.hasPrefix("ja") ? .ja : .en
+                    if let meaning = analysisResult.localized[language] {
+                        Text(meaning.meaning).font(SignType.body)
+                        Text(meaning.context).font(SignType.caption)
+                            .foregroundStyle(theme.muted.color)
+                    }
+                    if analysisResult.uncertain {
+                        Text("capture.analysisUncertain").font(SignType.caption)
+                            .foregroundStyle(theme.reviewIcon.color)
+                    }
+                    Text("capture.analysisDraftNote").font(SignType.caption)
+                        .foregroundStyle(theme.muted.color)
+                }
+                .accessibilityIdentifier("capture.analysisResult")
+            } else {
+                Text("capture.analysisNoSign")
+                    .foregroundStyle(theme.reviewIcon.color)
+                    .accessibilityIdentifier("capture.analysisNoSign")
+            }
+        } else {
+            Text("capture.analysisDisclosure")
+                .font(SignType.caption)
+                .foregroundStyle(theme.muted.color)
+            Toggle("capture.analysisConsent", isOn: $consented)
+                .disabled(isAnalyzing)
+                .accessibilityIdentifier("capture.analysisConsent")
+        }
+        if isAnalyzing {
+            ProgressView("capture.analyzing")
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("capture.analysisProgress")
+        }
+        if let analysisErrorKey {
+            Text(LocalizedStringKey(analysisErrorKey))
+                .font(SignType.body)
+                .foregroundStyle(theme.reviewIcon.color)
+                .accessibilityIdentifier("capture.analysisError")
+        }
+        if consented {
+            SignPrimaryButton(analysisResult == nil && analysisErrorKey == nil
+                              ? "capture.analyze" : "capture.retryAnalysis", theme: theme,
+                              action: analyze)
+                .disabled(isAnalyzing)
+                .accessibilityIdentifier("capture.analyze")
+        }
+    }
+
+    private func analyze() {
+        guard consented && !isAnalyzing else { return }
+        isAnalyzing = true
+        analysisErrorKey = nil
+        analysisResult = nil
+        let fileName = draft.fileName
+        let data = draft.previewData
+        Task { @MainActor in
+            defer { isAnalyzing = false }
+            do {
+                if let result = try await analysisFlow.analyze(draftID: fileName, image: data,
+                                                                languages: [.en, .ja]) {
+                    analysisResult = result
+                }
+            } catch is CancellationError {
+                // Closing or replacing the photo should not show an error.
+            } catch let error as SignAnalysisError {
+                switch error {
+                case .offline: analysisErrorKey = "capture.analysisOffline"
+                case .timedOut: analysisErrorKey = "capture.analysisTimeout"
+                case .rateLimited: analysisErrorKey = "capture.analysisRateLimited"
+                case .unavailable: analysisErrorKey = "capture.analysisUnavailable"
+                case .rejected: analysisErrorKey = "capture.analysisRejected"
+                case .invalidResponse, .serverFailure: analysisErrorKey = "capture.analysisFailed"
+                }
+            } catch { analysisErrorKey = "capture.analysisFailed" }
+        }
     }
 
     private func discard() {
@@ -72,6 +163,7 @@ struct CaptureDraftView: View {
         isDiscarding = true
         discardFailed = false
         Task { @MainActor in
+            await analysisFlow.cancel(draftID: draft.fileName)
             defer { isDiscarding = false }
             do {
                 try await discardDraft(draft)

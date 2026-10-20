@@ -10,6 +10,7 @@ struct AppShellView: View {
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
+    let signAnalysisFlow: SignAnalysisFlow
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
     let onSettingsChanged: (AppPreferences) -> Void
@@ -195,11 +196,13 @@ struct AppShellView: View {
                             onReview: { navigation.select(.review) })
             } else if navigation.currentScreen == .analysis, let captureDraft {
                 CaptureDraftView(theme: theme, draft: captureDraft,
+                                 analysisFlow: signAnalysisFlow,
                                  discardDraft: { try await preparePersonalPhoto.discard($0) },
                                  onDiscarded: {
                     self.captureDraft = nil
                     navigation.back()
                 })
+                .id(captureDraft.fileName)
             } else {
                 immersivePlaceholder
             }

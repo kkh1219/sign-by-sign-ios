@@ -2,6 +2,7 @@ import Foundation
 import SignBySignCore
 import SignBySignContent
 import SignBySignPersistence
+import SignBySignNetwork
 
 @MainActor
 struct AppCompositionRoot {
@@ -25,6 +26,7 @@ struct AppCompositionRoot {
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
+    let signAnalysisFlow: SignAnalysisFlow
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
     let mediaLocator: StudyMediaLocator
@@ -77,6 +79,11 @@ struct AppCompositionRoot {
         preparePersonalPhoto = PreparePersonalPhoto(normalizer: UIImagePhotoNormalizer(),
                                                     storage: personalPhotoStorage,
                                                     idGenerator: idGenerator)
+        let endpointValue = Bundle.main.object(forInfoDictionaryKey: "SIGN_ANALYSIS_BASE_URL") as? String
+        let endpoint = endpointValue.flatMap(URL.init(string:))
+        let analyzer: any SignAnalyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
+            ?? UnavailableSignAnalyzer()
+        signAnalysisFlow = SignAnalysisFlow(analyzer: analyzer, idGenerator: idGenerator)
         mediaLocator = StudyMediaLocator(
             catalog: bundled,
             personalPhotosURL: support?.appendingPathComponent("SignBySign/photos", isDirectory: true)
@@ -143,6 +150,12 @@ struct AppCompositionRoot {
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
+    }
+}
+
+private struct UnavailableSignAnalyzer: SignAnalyzer {
+    func analyze(_ request: SignAnalysisRequest) async throws -> SignAnalysisResult {
+        throw SignAnalysisError.unavailable
     }
 }
 

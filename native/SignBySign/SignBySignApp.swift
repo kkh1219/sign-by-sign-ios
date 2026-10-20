@@ -31,6 +31,7 @@ struct SignBySignApp: App {
                            resetLearningHistory: composition.resetLearningHistory,
                            beginCameraCapture: composition.beginCameraCapture,
                            preparePersonalPhoto: composition.preparePersonalPhoto,
+                           signAnalysisFlow: composition.signAnalysisFlow,
                            personalPhotoStorage: composition.personalPhotoStorage,
                            loadPersonalSigns: composition.loadPersonalSigns,
                            completeOnboarding: composition.completeOnboarding,
@@ -60,6 +61,7 @@ private struct LaunchView: View {
     let resetLearningHistory: ResetLearningHistory
     let beginCameraCapture: BeginCameraCapture
     let preparePersonalPhoto: PreparePersonalPhoto
+    let signAnalysisFlow: SignAnalysisFlow
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
     let completeOnboarding: CompleteOnboarding
@@ -105,6 +107,7 @@ private struct LaunchView: View {
                                  resetLearningHistory: resetLearningHistory,
                                  beginCameraCapture: beginCameraCapture,
                                  preparePersonalPhoto: preparePersonalPhoto,
+                                 signAnalysisFlow: signAnalysisFlow,
                                  personalPhotoStorage: personalPhotoStorage,
                                  loadPersonalSigns: loadPersonalSigns,
                                  onSettingsChanged: { updated in

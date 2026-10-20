@@ -7,16 +7,19 @@ let package = Package(
     products: [
         .library(name: "SignBySignCore", targets: ["SignBySignCore"]),
         .library(name: "SignBySignPersistence", targets: ["SignBySignPersistence"]),
+        .library(name: "SignBySignNetwork", targets: ["SignBySignNetwork"]),
         .library(name: "SignBySignContent", targets: ["SignBySignContent"]),
         .library(name: "SignBySignDesignSystem", targets: ["SignBySignDesignSystem"])
     ],
     targets: [
         .target(name: "SignBySignCore"),
         .target(name: "SignBySignPersistence", dependencies: ["SignBySignCore"]),
+        .target(name: "SignBySignNetwork", dependencies: ["SignBySignCore"]),
         .target(name: "SignBySignContent", dependencies: ["SignBySignCore"], resources: [.copy("Resources")]),
         .target(name: "SignBySignDesignSystem", dependencies: ["SignBySignCore"]),
         .testTarget(name: "SignBySignCoreTests", dependencies: ["SignBySignCore"]),
         .testTarget(name: "SignBySignPersistenceTests", dependencies: ["SignBySignCore", "SignBySignPersistence"]),
+        .testTarget(name: "SignBySignNetworkTests", dependencies: ["SignBySignCore", "SignBySignNetwork"]),
         .testTarget(name: "SignBySignContentTests", dependencies: ["SignBySignCore", "SignBySignContent"]),
         .testTarget(name: "SignBySignDesignSystemTests", dependencies: ["SignBySignCore", "SignBySignDesignSystem"]),
         .executableTarget(name: "ValidateContent", dependencies: ["SignBySignContent"])
