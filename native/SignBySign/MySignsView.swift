@@ -123,9 +123,8 @@ struct MySignsView: View {
                 Text(card.korean).font(SignType.label)
                 let language = AppLanguage(rawValue: locale.language.languageCode?.identifier ?? "en") ?? .en
                 let meaning = card.meaning(for: language)
-                Text(meaning?.status == .missing || meaning == nil
-                     ? AppLocalization.string("mySigns.meaningPending", locale: locale)
-                     : meaning!.meaning)
+                let displayMeaning = meaning.flatMap { $0.status == .missing ? nil : $0.meaning }
+                Text(displayMeaning ?? AppLocalization.string("mySigns.meaningPending", locale: locale))
                     .font(SignType.caption)
                     .foregroundStyle(theme.muted.color)
                     .lineLimit(2)

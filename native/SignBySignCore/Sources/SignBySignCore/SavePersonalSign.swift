@@ -66,7 +66,8 @@ public struct SavePersonalSign: Sendable {
                                                        status: .userConfirmed)
             } else if let analysis, analysis.found, analysis.korean == korean,
                       let suggestion = analysis.localized[supported],
-                      !suggestion.meaning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                      !suggestion.meaning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      suggestion.meaning.count <= 120, suggestion.context.count <= 240 {
                 meanings[supported] = LocalizedMeaning(meaning: suggestion.meaning,
                                                        context: suggestion.context,
                                                        status: .aiDraft)
@@ -88,7 +89,10 @@ public struct SavePersonalSign: Sendable {
         do { try await learning.replace(with: snapshot) }
         catch {
             do { try await photos.restoreDraft(named: draft.fileName) }
-            catch { throw PersonalSignSaveError.rollbackFailed }
+            catch {
+                try? await photos.deletePhoto(named: draft.fileName)
+                throw PersonalSignSaveError.rollbackFailed
+            }
             throw PersonalSignSaveError.metadataFailed
         }
         return card

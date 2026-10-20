@@ -140,6 +140,22 @@ final class SavePersonalSignTests: XCTestCase {
                          input: validInput, language: .en, analysis: nil)
             XCTFail("Expected failed rollback")
         } catch { XCTAssertEqual(error as? PersonalSignSaveError, .rollbackFailed) }
+        let finalPhotoCleaned = await photos.isFinal(photoName)
+        XCTAssertFalse(finalPhotoCleaned)
+    }
+
+    func testOversizedOtherLanguageSuggestionIsNotPersisted() async throws {
+        let result = SignAnalysisResult(
+            requestID: UUID(), found: true, korean: "출구", category: .transport,
+            alternatives: [], uncertain: false, uncertaintyReason: "",
+            localized: [.en: SignAnalysisMeaning(meaning: "Exit", context: ""),
+                        .ja: SignAnalysisMeaning(meaning: String(repeating: "あ", count: 121),
+                                                 context: "")]
+        )
+        let card = try await makeUseCase(photos: SavePhotoStore(), learning: SaveLearningStore())
+            .execute(draft: PersonalPhotoDraft(fileName: photoName, previewData: Data([1])),
+                     input: validInput, language: .en, analysis: result)
+        XCTAssertEqual(card.meanings[.ja]?.status, .missing)
     }
 
     private var validInput: OfflineSignDraft {

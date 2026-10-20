@@ -27,9 +27,10 @@ struct CaptureDraftView: View {
     @State private var manualDraft = OfflineSignDraft()
     @State private var isSaving = false
     @State private var saveErrorKey: String?
+    @State private var mustRetakePhoto = false
 
     private var needsFallback: Bool {
-        analysisErrorKey != nil || analysisResult?.found == false || offlineOutcome != nil
+        mustRetakePhoto || analysisErrorKey != nil || analysisResult?.found == false || offlineOutcome != nil
     }
 
     var body: some View {
@@ -42,7 +43,7 @@ struct CaptureDraftView: View {
                 }
                 .accessibilityLabel(Text("common.close"))
                 .accessibilityIdentifier("capture.draftClose")
-                .disabled(isDiscarding)
+                .disabled(isDiscarding || isSaving)
                 Spacer()
                 Text("capture.draftHeader").font(SignType.label)
                 Spacer()
@@ -81,7 +82,7 @@ struct CaptureDraftView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 20)
             }
-            if showManualEntry {
+            if showManualEntry && !mustRetakePhoto {
                 SignPrimaryButton("capture.saveSign", theme: theme, action: save)
                     .disabled(isSaving || isAnalyzing || isDiscarding)
                     .accessibilityIdentifier("capture.saveSign")
@@ -375,14 +376,16 @@ struct CaptureDraftView: View {
                 case .koreanTooLong, .meaningTooLong, .placeTooLong, .noteTooLong:
                     saveErrorKey = "capture.saveTooLong"
                 case .duplicateID, .photoFailed, .metadataFailed: saveErrorKey = "capture.saveFailed"
-                case .rollbackFailed: saveErrorKey = "capture.saveRollbackFailed"
+                case .rollbackFailed:
+                    mustRetakePhoto = true
+                    saveErrorKey = "capture.saveRollbackFailed"
                 }
             } catch { saveErrorKey = "capture.saveFailed" }
         }
     }
 
     private func discard() {
-        guard !isDiscarding else { return }
+        guard !isDiscarding && !isSaving else { return }
         isDiscarding = true
         discardFailed = false
         Task { @MainActor in
