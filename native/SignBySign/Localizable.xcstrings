@@ -94,7 +94,18 @@
     "study.signPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean street sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角の看板写真"}}}},
     "study.photoUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo unavailable"}},"ja":{"stringUnit":{"state":"translated","value":"写真を表示できません"}}}},
     "study.audioError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Audio isn't available. You can still study the sign."}},"ja":{"stringUnit":{"state":"translated","value":"音声を再生できません。写真からの学習は続けられます。"}}}},
-    "study.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your answer. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"答えを保存できませんでした。もう一度お試しください。"}}}}
+    "study.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your answer. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"答えを保存できませんでした。もう一度お試しください。"}}}},
+    "common.cancel" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Cancel"}},"ja":{"stringUnit":{"state":"translated","value":"キャンセル"}}}},
+    "explanation.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't open this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板の説明を開けませんでした。もう一度お試しください。"}}}},
+    "explanation.markedKnown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Marked as known"}},"ja":{"stringUnit":{"state":"translated","value":"わかるに変更しました"}}}},
+    "explanation.savedForReview" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"あとで復習できます"}}}},
+    "explanation.missingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning is not available in your language yet."}},"ja":{"stringUnit":{"state":"translated","value":"この言語の説明はまだありません。"}}}},
+    "explanation.hearIt" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Hear it"}},"ja":{"stringUnit":{"state":"translated","value":"発音を聞く"}}}},
+    "explanation.currentChoice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your choice"}},"ja":{"stringUnit":{"state":"translated","value":"今回の選択"}}}},
+    "explanation.choiceUnknown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I don't know"}},"ja":{"stringUnit":{"state":"translated","value":"まだわからない"}}}},
+    "explanation.choiceKnown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I know"}},"ja":{"stringUnit":{"state":"translated","value":"わかる"}}}},
+    "explanation.changeChoice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Change choice"}},"ja":{"stringUnit":{"state":"translated","value":"選び直す"}}}},
+    "explanation.swipeHint" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Swipe up for the next sign"}},"ja":{"stringUnit":{"state":"translated","value":"上にスワイプして次の看板へ"}}}}
   },
   "version" : "1.0"
 }

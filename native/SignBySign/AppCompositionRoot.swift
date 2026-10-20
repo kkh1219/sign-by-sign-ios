@@ -15,6 +15,8 @@ struct AppCompositionRoot {
     let startStudySession: StartStudySession
     let loadStudyDeck: LoadStudyDeck
     let answerStudyCard: AnswerStudyCard
+    let loadExplanation: LoadExplanation
+    let explanationActions: ExplanationActions
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
@@ -42,6 +44,8 @@ struct AppCompositionRoot {
         startStudySession = StartStudySession(catalog: catalog, learning: learning, idGenerator: idGenerator)
         loadStudyDeck = LoadStudyDeck(catalog: catalog, learning: learning, preferences: preferences)
         answerStudyCard = AnswerStudyCard(learning: learning, clock: clock)
+        loadExplanation = LoadExplanation(catalog: catalog, learning: learning, preferences: preferences)
+        explanationActions = ExplanationActions(learning: learning, preferences: preferences, clock: clock)
         let bundled = (catalog as? BundledCatalogRepository) ?? .bundled()
         let support = FileManager.default.urls(for: .applicationSupportDirectory,
                                                 in: .userDomainMask).first

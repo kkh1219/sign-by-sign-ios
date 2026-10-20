@@ -187,6 +187,47 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
         app.buttons["home.resume"].tap()
         XCTAssertTrue(app.staticTexts["Look & learn"].waitForExistence(timeout: 5))
+        app.buttons["explanation.advance"].tap()
+        XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 3 of 8")
+    }
+
+    func testExplanationChoiceChangeAndNextCard() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.buttons["study.action.review"].waitForExistence(timeout: 5))
+        app.buttons["study.action.review"].tap()
+
+        XCTAssertTrue(app.staticTexts["explanation.korean"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["explanation.meaning"].exists)
+        XCTAssertTrue(app.buttons["explanation.photo"].exists)
+        XCTAssertTrue(app.buttons["explanation.listen"].exists)
+        app.buttons["explanation.changeChoice"].tap()
+        XCTAssertTrue(app.buttons["I know"].waitForExistence(timeout: 5))
+        app.buttons["I know"].tap()
+        XCTAssertTrue(app.staticTexts["I know"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["explanation.advance"].exists)
+        app.buttons["explanation.advance"].tap()
+        let position = app.staticTexts["session.currentProgress"]
+        let second = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "Sign 2 of 8"), object: position
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [second], timeout: 5), .completed)
+        app.buttons["study.action.review"].tap()
+        let meaning = app.staticTexts["explanation.meaning"]
+        XCTAssertTrue(meaning.waitForExistence(timeout: 5))
+        app.scrollViews.firstMatch.swipeUp()
+        let start = meaning.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -180)))
+        let third = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "Sign 3 of 8"), object: position
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [third], timeout: 5), .completed)
     }
 
     func testRightSwipeOnFinalCardCompletesSession() {

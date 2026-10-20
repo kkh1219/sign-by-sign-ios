@@ -29,7 +29,7 @@ public struct AppPreferences: Codable, Equatable, Sendable {
 
     public init(
         language: AppLanguage = .en, appearance: Appearance = .light,
-        autoPlay: Bool = true, completedOnboarding: Bool = false,
+        autoPlay: Bool = false, completedOnboarding: Bool = false,
         selectedFocus: TravelFocus = .mustKnow, selectedCategory: SignCategory? = nil
     ) {
         self.language = language

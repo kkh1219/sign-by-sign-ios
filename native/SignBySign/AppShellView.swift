@@ -13,6 +13,8 @@ struct AppShellView: View {
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let answerStudyCard: AnswerStudyCard
+    let loadExplanation: LoadExplanation
+    let explanationActions: ExplanationActions
     @State private var navigation = ShellNavigation()
     @State private var preparedSession: PreparedStudySession?
     @State private var activeSession: StudySession?
@@ -113,6 +115,25 @@ struct AppShellView: View {
                         navigation.push(.summary)
                     }
                 })
+            } else if navigation.currentScreen == .explanation, let activeSession {
+                ExplanationView(theme: theme, mode: .session(activeSession),
+                                load: loadExplanation, actions: explanationActions,
+                                photoURL: { mediaLocator.photoURL(for: $0) },
+                                onClose: { navigation.closeToLearn() },
+                                onListen: { try pronunciationPlayer.play($0) },
+                                onZoom: { navigation.push(.zoom) },
+                                onSessionChanged: { self.activeSession = $0 },
+                                onAdvanced: { outcome in
+                    switch outcome {
+                    case .nextCard(let next):
+                        self.activeSession = next
+                        navigation.back()
+                        if navigation.currentScreen != .card { navigation.push(.card) }
+                    case .completed:
+                        self.activeSession = nil
+                        navigation.push(.summary)
+                    }
+                }, onReadOnlyBack: { navigation.back() })
             } else {
                 immersivePlaceholder
             }
