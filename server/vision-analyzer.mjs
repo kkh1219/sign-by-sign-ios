@@ -99,12 +99,13 @@ export function createOpenAIResponseClient({ apiKey, fetchImpl = fetch, timeoutM
   return {
     async createResponse(payload) {
       let response;
+      const signal = AbortSignal.timeout(timeoutMs);
       try {
         response = await fetchImpl('https://api.openai.com/v1/responses', {
           method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload), signal: AbortSignal.timeout(timeoutMs)
+          body: JSON.stringify(payload), signal
         });
-      } catch (error) { throw new AnalysisError(error?.name === 'TimeoutError' ? 'provider_timeout' : 'provider_unavailable'); }
+      } catch (error) { throw new AnalysisError(signal.aborted || error?.name === 'TimeoutError' ? 'provider_timeout' : 'provider_unavailable'); }
       if (!response.ok) throw new AnalysisError(response.status === 429 ? 'provider_rate_limited' : 'provider_unavailable');
       try { return await response.json(); }
       catch { throw new AnalysisError('invalid_analysis'); }

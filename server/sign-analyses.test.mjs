@@ -149,3 +149,11 @@ test('provider throttling and timeout use stable retryable error codes', async (
     });
   }
 });
+
+test('malformed provider analysis retains invalid_analysis code', async () => {
+  await withServer({ analyzer: { analyze: async () => { throw new AnalysisError('invalid_analysis'); } } }, async base => {
+    const response = await post(base);
+    assert.equal(response.status, 502);
+    assert.equal((await response.json()).error.code, 'invalid_analysis');
+  });
+});

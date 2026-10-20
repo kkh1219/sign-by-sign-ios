@@ -105,4 +105,8 @@ test('provider limit and timeout are typed without exposing response content', a
   await assert.rejects(() => limited.createResponse({}), error => error.code === 'provider_rate_limited');
   const timedOut = createOpenAIResponseClient({ apiKey: 'server-secret', fetchImpl: async () => { throw Object.assign(new Error('private image'), { name: 'TimeoutError' }); } });
   await assert.rejects(() => timedOut.createResponse({}), error => error.code === 'provider_timeout');
+  const aborted = createOpenAIResponseClient({ apiKey: 'server-secret', timeoutMs: 1,
+    fetchImpl: async (_url, options) => { await new Promise(resolve => setTimeout(resolve, 5));
+      assert.equal(options.signal.aborted, true); throw Object.assign(new Error('aborted'), { name: 'AbortError' }); } });
+  await assert.rejects(() => aborted.createResponse({}), error => error.code === 'provider_timeout');
 });

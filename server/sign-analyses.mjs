@@ -175,6 +175,7 @@ export function createSignAnalysisServer({ authToken, analyzer, logger = () => {
       catch (cause) {
         if (cause?.code === 'provider_rate_limited') return error(429, 'analysis_rate_limited', 60);
         if (cause?.code === 'provider_timeout') return error(504, 'analysis_timeout');
+        if (cause?.code === 'invalid_analysis') return error(502, 'invalid_analysis');
         return error(502, 'analysis_failed');
       }
       if (!validResult(result, input.targetLanguages)) return error(502, 'invalid_analysis');
