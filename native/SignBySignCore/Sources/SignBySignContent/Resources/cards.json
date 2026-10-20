@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "cards": [
+    {"id":"exit","categoryID":"transport","korean":"출구","photo":"exit.jpg","audio":"exit.mp3","ordinal":1},
+    {"id":"takeout","categoryID":"cafe","korean":"포장 가능","photo":"takeout.jpg","audio":"takeout.mp3","ordinal":2},
+    {"id":"pharmacy","categoryID":"health","korean":"약국","photo":"pharmacy.jpg","audio":"pharmacy.mp3","ordinal":3},
+    {"id":"noentry","categoryID":"safety","korean":"출입 금지","photo":"noentry.jpg","audio":"noentry.mp3","ordinal":4},
+    {"id":"sale","categoryID":"shopping","korean":"할인","photo":"sale.jpg","audio":"sale.mp3","ordinal":5},
+    {"id":"checkin","categoryID":"stay","korean":"체크인","photo":"checkin.jpg","audio":"checkin.mp3","ordinal":6},
+    {"id":"transfer","categoryID":"transport","korean":"환승","photo":"transfer.jpg","audio":"transfer.mp3","ordinal":7},
+    {"id":"open","categoryID":"restaurant","korean":"영업중","photo":"open.jpg","audio":"open.mp3","ordinal":8},
+    {"id":"restroom","categoryID":"restroom","korean":"화장실","photo":"restroom.jpg","audio":"restroom.mp3","ordinal":9},
+    {"id":"nosmoking","categoryID":"safety","korean":"금연구역","photo":"nosmoking-v2.jpg","audio":null,"ordinal":10},
+    {"id":"slippery","categoryID":"safety","korean":"미끄럼 주의","photo":"slippery.jpg","audio":"slippery.mp3","ordinal":11},
+    {"id":"checkout","categoryID":"shopping","korean":"계산대","photo":"checkout.jpg","audio":"checkout.mp3","ordinal":12},
+    {"id":"frontdesk","categoryID":"stay","korean":"프런트","photo":"frontdesk.jpg","audio":"frontdesk.mp3","ordinal":13},
+    {"id":"moneyexchange","categoryID":"shopping","korean":"환전","photo":"moneyexchange.jpg","audio":"moneyexchange.mp3","ordinal":14},
+    {"id":"hanbokrental","categoryID":"sights","korean":"한복 대여","photo":"hanbokrental.jpg","audio":"hanbokrental.mp3","ordinal":15},
+    {"id":"ticket","categoryID":"sights","korean":"매표소","photo":"ticket.jpg","audio":"ticket.mp3","ordinal":16},
+    {"id":"traditionaltea","categoryID":"cafe","korean":"전통차","photo":"traditionaltea.jpg","audio":"traditionaltea.mp3","ordinal":17},
+    {"id":"noodles","categoryID":"restaurant","korean":"칼국수","photo":"noodles.jpg","audio":"noodles.mp3","ordinal":18},
+    {"id":"fishmarket","categoryID":"shopping","korean":"어시장","photo":"fishmarket.jpg","audio":"fishmarket.mp3","ordinal":19},
+    {"id":"beach","categoryID":"sights","korean":"해수욕장","photo":"beach.jpg","audio":"beach.mp3","ordinal":20},
+    {"id":"busstop","categoryID":"transport","korean":"버스 정류장","photo":"busstop.jpg","audio":"busstop.mp3","ordinal":21}
+  ]
+}

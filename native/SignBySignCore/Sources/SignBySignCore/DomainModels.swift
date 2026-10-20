@@ -16,7 +16,15 @@ public enum TravelFocus: String, Codable, CaseIterable, Sendable {
 }
 
 public enum SignCategory: String, Codable, CaseIterable, Sendable {
-    case transport, restrooms, safety, health, restaurants, cafes, shopping, sights, stay
+    case transport
+    case restrooms = "restroom"
+    case safety
+    case health
+    case restaurants = "restaurant"
+    case cafes = "cafe"
+    case shopping
+    case sights
+    case stay
 
     public var group: TravelFocus {
         switch self {
@@ -55,13 +63,14 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
     public let photo: PhotoReference
     public let audio: AudioReference
     public var meanings: [AppLanguage: LocalizedMeaning]
+    public var places: [AppLanguage: String]?
     public let source: CardSource
     public let ordinal: Int?
 
     public init(
         id: CardID, korean: String, category: SignCategory, photo: PhotoReference,
         audio: AudioReference, meanings: [AppLanguage: LocalizedMeaning],
-        source: CardSource, ordinal: Int?
+        source: CardSource, ordinal: Int?, places: [AppLanguage: String]? = nil
     ) {
         self.id = id
         self.korean = korean
@@ -69,12 +78,17 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
         self.photo = photo
         self.audio = audio
         self.meanings = meanings
+        self.places = places
         self.source = source
         self.ordinal = ordinal
     }
 
     public func meaning(for language: AppLanguage) -> LocalizedMeaning? {
         meanings[language]
+    }
+
+    public func place(for language: AppLanguage) -> String? {
+        places?[language]
     }
 }
 

@@ -1,18 +1,22 @@
 import Foundation
 import SignBySignCore
+import SignBySignContent
 import SignBySignPersistence
 
 struct AppCompositionRoot {
     let loadInitialDestination: LoadInitialDestination
+    let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
 
     init(
         onboardingStatus: any OnboardingStatusReading,
+        catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
     ) {
         loadInitialDestination = LoadInitialDestination(status: onboardingStatus)
+        self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator
     }
@@ -20,11 +24,13 @@ struct AppCompositionRoot {
     init(
         learning: any LearningRepository,
         preferences: any PreferencesRepository,
+        catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
     ) {
         self.init(
             onboardingStatus: PersistedOnboardingStatus(learning: learning, preferences: preferences),
+            catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
     }
@@ -37,6 +43,7 @@ struct AppCompositionRoot {
         ).first else {
             return AppCompositionRoot(
                 onboardingStatus: UnavailableOnboardingStatus(),
+                catalog: BundledCatalogRepository.bundled(),
                 clock: clock, idGenerator: idGenerator
             )
         }
@@ -44,6 +51,7 @@ struct AppCompositionRoot {
         return AppCompositionRoot(
             learning: FileLearningRepository(store: FileSnapshotDataStore(url: url)),
             preferences: UserDefaultsPreferencesRepository(),
+            catalog: BundledCatalogRepository.bundled(),
             clock: clock, idGenerator: idGenerator
         )
     }

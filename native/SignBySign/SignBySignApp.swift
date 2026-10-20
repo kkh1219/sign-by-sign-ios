@@ -17,24 +17,24 @@ private struct LaunchView: View {
     let loadInitialDestination: LoadInitialDestination
 
     @State private var destination: LaunchDestination?
-    @State private var failureMessage: String?
+    @State private var failureKey: String?
     @State private var loadAttempt = 0
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Sign by Sign")
+            Text("brand.title")
                 .font(.largeTitle.bold())
                 .accessibilityIdentifier("brand.title")
 
-            if let failureMessage {
-                Text(failureMessage)
+            if let failureKey {
+                Text(LocalizedStringKey(failureKey))
                     .accessibilityIdentifier("launch.error")
-                Button("Try again") {
+                Button("common.retry") {
                     loadAttempt += 1
                 }
                 .accessibilityIdentifier("launch.retry")
             } else if let destination {
-                Text(destination == .onboarding ? "Read the city, one sign at a time." : "Continue learning")
+                Text(LocalizedStringKey(destination == .onboarding ? "launch.tagline" : "launch.continue"))
                     .accessibilityIdentifier("launch.destination")
             } else {
                 ProgressView()
@@ -44,17 +44,17 @@ private struct LaunchView: View {
         .padding()
         .task(id: loadAttempt) {
             destination = nil
-            failureMessage = nil
+            failureKey = nil
             do {
                 destination = try await loadInitialDestination.execute()
             } catch PersistenceError.corruptSnapshot {
-                failureMessage = "Saved learning data could not be read. The file has been preserved. Try again or restore a backup."
+                failureKey = "launch.error.corruptSnapshot"
             } catch PersistenceError.corruptPreferences {
-                failureMessage = "App settings could not be read. Try again."
+                failureKey = "launch.error.corruptPreferences"
             } catch PersistenceError.unsupportedSchema {
-                failureMessage = "Saved data uses a newer format. Update the app to continue."
+                failureKey = "launch.error.unsupportedSchema"
             } catch {
-                failureMessage = "Unable to open learning progress. Try again."
+                failureKey = "launch.error.generic"
             }
         }
     }

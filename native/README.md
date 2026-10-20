@@ -1,10 +1,12 @@
-# Native iPhone app (Phases 1–3)
+# Native iPhone app (Phases 1–4)
 
 Open `SignBySign.xcodeproj` and select the shared `SignBySign` scheme. This SwiftUI project is separate from the existing Capacitor prototype. Its development bundle ID is `com.signbysign.native.dev`.
 
 `SignBySignCore` is a local Swift package. Phase 2 adds language-independent card, category, progress, session, summary, screen, and overlay models plus repository, clock, and ID ports. Phase 3 adds a separate `SignBySignPersistence` adapter target: a versioned learning snapshot under Application Support and settings in UserDefaults. `AppCompositionRoot` injects these adapters and the clock/ID services at launch.
 
 The learning file is `Application Support/SignBySign/learning.json` inside the app container. Its `schemaVersion` is currently 1. A corrupt or unsupported file is preserved and reported at startup; it is never silently replaced by an empty snapshot.
+
+Phase 4 adds a separate `SignBySignContent` adapter with the prototype's 21 stable card IDs, 21 bundled photos, 20 Typecast MP3 files, and independent en/ja learning text. `nosmoking` uses Korean TTS. `Localizable.xcstrings` contains en/ja UI text. Japanese learning text is a draft based on the Korean signs and photo context; native-speaker review is scheduled in Phase 23.
 
 ## Verify
 
@@ -13,6 +15,7 @@ From the repository root, point commands at Xcode (especially when `xcode-select
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 xcrun swift test --package-path native/SignBySignCore
+xcrun swift run --package-path native/SignBySignCore ValidateContent native/SignBySign/Localizable.xcstrings
 xcodebuild -project native/SignBySign.xcodeproj -target SignBySignUITests -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
 ```
 

@@ -1,0 +1,26 @@
+{
+  "languageTag": "en",
+  "cards": {
+    "exit": {"meaning":"Exit","context":"Follow this sign to leave a station or building.","place":"Myeongdong · Seoul"},
+    "takeout": {"meaning":"Takeaway available","context":"You can order food or drinks to take away.","place":"Seongsu · Seoul"},
+    "pharmacy": {"meaning":"Pharmacy","context":"Look for this word when you need medicine.","place":"Myeongdong · Seoul"},
+    "noentry": {"meaning":"No entry","context":"Do not go through this entrance or into this area.","place":"Bukchon · Seoul"},
+    "sale": {"meaning":"Sale / discount","context":"A price reduction is available here.","place":"Myeongdong · Seoul"},
+    "checkin": {"meaning":"Check-in","context":"Go here when you arrive at your hotel.","place":"Haeundae · Busan"},
+    "transfer": {"meaning":"Transfer","context":"Follow this sign to change trains or lines.","place":"Jongno · Seoul"},
+    "open": {"meaning":"Open","context":"This shop or restaurant is open for business.","place":"Hongdae · Seoul"},
+    "restroom": {"meaning":"Restroom","context":"Follow this sign to find a toilet.","place":"Gwangjang Market · Seoul"},
+    "nosmoking": {"meaning":"No-smoking area","context":"Do not smoke in this public park area.","place":"Han River park · Seoul"},
+    "slippery": {"meaning":"Caution: slippery","context":"Walk carefully because the floor may be slippery.","place":"Ikseon-dong · Seoul"},
+    "checkout": {"meaning":"Checkout counter","context":"Pay for your items at this counter.","place":"Namdaemun Market · Seoul"},
+    "frontdesk": {"meaning":"Front desk","context":"Ask the guesthouse staff for help at the front desk.","place":"Bukchon · Seoul"},
+    "moneyexchange": {"meaning":"Currency exchange","context":"Exchange your money for Korean won here.","place":"Myeongdong · Seoul"},
+    "hanbokrental": {"meaning":"Hanbok rental","context":"Rent traditional Korean clothing to wear during your visit.","place":"Gyeongbokgung · Seoul"},
+    "ticket": {"meaning":"Ticket office","context":"Buy an admission ticket at this window.","place":"Gyeongbokgung · Seoul"},
+    "traditionaltea": {"meaning":"Traditional tea","context":"Find Korean tea served in a traditional style.","place":"Insadong · Seoul"},
+    "noodles": {"meaning":"Knife-cut noodles","context":"Order a bowl of Korean handmade noodle soup here.","place":"Gwangjang Market · Seoul"},
+    "fishmarket": {"meaning":"Fish market","context":"Explore stalls selling fresh seafood.","place":"Jagalchi · Busan"},
+    "beach": {"meaning":"Beach","context":"This sign points toward a public swimming beach.","place":"Haeundae · Busan"},
+    "busstop": {"meaning":"Bus stop","context":"Wait here for a local bus.","place":"Jeju coast"}
+  }
+}
