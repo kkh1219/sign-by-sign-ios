@@ -14,6 +14,22 @@ import SignBySignCore
     #expect(cards.map(\.ordinal) == Array(1...21).map(Optional.some))
     #expect(cards.filter { $0.category.group == .mustKnow }.count == 8)
     #expect(cards.filter { $0.category.group == .exploreMore }.count == 13)
+    let expectedKorean = [
+        "출구", "포장 가능", "약국", "출입 금지", "할인", "체크인", "환승", "영업중",
+        "화장실", "금연구역", "미끄럼 주의", "계산대", "프런트", "환전", "한복 대여",
+        "매표소", "전통차", "칼국수", "어시장", "해수욕장", "버스 정류장"
+    ]
+    #expect(cards.map(\.korean) == expectedKorean)
+    let categoryCounts = Dictionary(grouping: cards, by: \.category).mapValues(\.count)
+    #expect(categoryCounts[.transport] == 3)
+    #expect(categoryCounts[.restrooms] == 1)
+    #expect(categoryCounts[.safety] == 3)
+    #expect(categoryCounts[.health] == 1)
+    #expect(categoryCounts[.restaurants] == 2)
+    #expect(categoryCounts[.cafes] == 2)
+    #expect(categoryCounts[.shopping] == 4)
+    #expect(categoryCounts[.sights] == 3)
+    #expect(categoryCounts[.stay] == 2)
 }
 
 @Test func everyCardHasIndependentEnglishAndJapaneseContent() async throws {
@@ -86,9 +102,55 @@ import SignBySignCore
 }
 
 @Test func appStringCatalogHasEnglishAndJapaneseWithoutEmptyValues() throws {
-    let native = URL(fileURLWithPath: #filePath)
+    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 38)
+}
+
+private func appStringCatalogURL() -> URL {
+    URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent()
-    let url = native.appendingPathComponent("SignBySign/Localizable.xcstrings")
-    #expect(try UIStringCatalogValidator.validate(at: url) >= 30)
+        .appendingPathComponent("SignBySign/Localizable.xcstrings")
+}
+
+@Test func mismatchedPhotoFilenameIsRejectedEvenWhenAllAssetsExist() async throws {
+    let source = BundledCatalogRepository.bundled().resourcesURL
+    let temp = FileManager.default.temporaryDirectory.appendingPathComponent("signbysign-content-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.copyItem(at: source, to: temp)
+    defer { try? FileManager.default.removeItem(at: temp) }
+    let url = temp.appendingPathComponent("cards.json")
+    var root = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    var cards = try #require(root["cards"] as? [[String: Any]])
+    cards[1]["photo"] = "exit.jpg"
+    root["cards"] = cards
+    try JSONSerialization.data(withJSONObject: root).write(to: url)
+
+    await #expect(throws: CatalogError.assetIDMismatch("takeout")) {
+        try await BundledCatalogRepository(resourcesURL: temp).loadBundledCards()
+    }
+}
+
+@Test func futureManifestVersionIsIdentifiedBeforeItsCardsAreDecoded() async throws {
+    let source = BundledCatalogRepository.bundled().resourcesURL
+    let temp = FileManager.default.temporaryDirectory.appendingPathComponent("signbysign-content-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.copyItem(at: source, to: temp)
+    defer { try? FileManager.default.removeItem(at: temp) }
+    try Data(#"{"schemaVersion":99,"cards":{}}"#.utf8).write(to: temp.appendingPathComponent("cards.json"))
+
+    await #expect(throws: CatalogError.unsupportedSchema(99)) {
+        try await BundledCatalogRepository(resourcesURL: temp).loadBundledCards()
+    }
+}
+
+@Test func deletingAWholeUIStringKeyFailsValidation() throws {
+    let temp = FileManager.default.temporaryDirectory.appendingPathComponent("signbysign-ui-\(UUID().uuidString).xcstrings")
+    defer { try? FileManager.default.removeItem(at: temp) }
+    var root = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: appStringCatalogURL())) as? [String: Any])
+    var strings = try #require(root["strings"] as? [String: Any])
+    strings.removeValue(forKey: "launch.tagline")
+    root["strings"] = strings
+    try JSONSerialization.data(withJSONObject: root).write(to: temp)
+
+    #expect(throws: UIStringCatalogError.missingKey("launch.tagline")) {
+        try UIStringCatalogValidator.validate(at: temp)
+    }
 }

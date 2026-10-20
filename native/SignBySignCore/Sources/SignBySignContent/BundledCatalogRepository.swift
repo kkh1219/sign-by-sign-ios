@@ -10,6 +10,7 @@ public enum CatalogError: Error, Equatable, Sendable {
     case missingLocalization(String, AppLanguage)
     case unexpectedLocalization(String, AppLanguage)
     case missingAsset(String)
+    case assetIDMismatch(String)
     case invalidAssetCount
 }
 
@@ -32,10 +33,12 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
     }
 
     public func loadBundledCards() async throws -> [SignCard] {
-        let manifest: CardManifest = try decode("cards.json")
-        guard manifest.schemaVersion == 1 else {
-            throw CatalogError.unsupportedSchema(manifest.schemaVersion)
+        let manifestData = try read("cards.json")
+        let header: ManifestHeader = try decode(manifestData)
+        guard header.schemaVersion == 1 else {
+            throw CatalogError.unsupportedSchema(header.schemaVersion)
         }
+        let manifest: CardManifest = try decode(manifestData)
         guard manifest.cards.count == 21 else { throw CatalogError.invalidManifest }
 
         let localized: [AppLanguage: LocalizedCatalog] = try Dictionary(
@@ -69,12 +72,17 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
                   isSafeFilename(entry.photo, extension: "jpg") else {
                 throw CatalogError.invalidCard(entry.id)
             }
+            let expectedPhoto = entry.id == "nosmoking" ? "nosmoking-v2.jpg" : "\(entry.id).jpg"
+            guard entry.photo == expectedPhoto else { throw CatalogError.assetIDMismatch(entry.id) }
             let photoPath = "signs/\(entry.photo)"
             guard resourceURL(for: photoPath) != nil else { throw CatalogError.missingAsset(photoPath) }
             let audio: AudioReference
             if let audioFile = entry.audio {
                 guard isSafeFilename(audioFile, extension: "mp3") else {
                     throw CatalogError.invalidCard(entry.id)
+                }
+                guard entry.id != "nosmoking", audioFile == "\(entry.id).mp3" else {
+                    throw CatalogError.assetIDMismatch(entry.id)
                 }
                 let audioPath = "audio/typecast/\(audioFile)"
                 guard resourceURL(for: audioPath) != nil else { throw CatalogError.missingAsset(audioPath) }
@@ -114,12 +122,24 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
     }
 
     private func decode<T: Decodable>(_ name: String) throws -> T {
+        try decode(read(name))
+    }
+
+    private func read(_ name: String) throws -> Data {
         let url = resourcesURL.appendingPathComponent(name)
         guard FileManager.default.fileExists(atPath: url.path) else {
             throw CatalogError.missingResource(name)
         }
         do {
-            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+            return try Data(contentsOf: url)
+        } catch {
+            throw CatalogError.invalidManifest
+        }
+    }
+
+    private func decode<T: Decodable>(_ data: Data) throws -> T {
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
         } catch {
             throw CatalogError.invalidManifest
         }
@@ -138,6 +158,8 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
         URL(fileURLWithPath: name).pathExtension.lowercased() == fileExtension
     }
 }
+
+private struct ManifestHeader: Decodable { let schemaVersion: Int }
 
 private struct CardManifest: Decodable {
     let schemaVersion: Int
