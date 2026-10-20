@@ -381,7 +381,7 @@
       const session=data.session, card=activeCard();
       if(!session||!card) { ui.screen='home'; return renderHome(); }
       const index=session.index+1, total=session.cardIds.length;
-      return `<section class="screen card-screen"><div class="session-head">${topbar(`Sign ${index} of ${total}`)}<div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${session.index/total*100}%"></span></div></div><div class="screen-scroll"><div class="card-intro"><h1>Daily sign goal</h1><span class="lesson-count">${index}/${total} Signs ✨</span></div><div class="card-stage" id="card-stage"><div class="photo-card" id="swipe-card" role="button" tabindex="0" aria-label="Sign reading ${escapeHtml(card.ko)}. Tap to enlarge; swipe left to save for review or right if you know it.">${photo(card)}<div class="photo-topline"><span class="photo-pill">📍 ${escapeHtml(card.place)}</span><span class="photo-pill essential">✦ Street Korean</span></div><div class="photo-caption"><span>Look & learn</span><h2>What does this sign mean?</h2><p>Swipe to choose, then reveal the meaning</p></div><span class="swipe-badge left">Save for review</span><span class="swipe-badge right">I know this</span></div></div><div class="card-hint">Tap photo to zoom · Swipe left or right to decide</div></div><div class="action-area"><div class="choice-row"><button class="choice-btn unknown" data-action="choose" data-choice="unknown" aria-label="I don't know. Save for review and show the meaning"><span class="dock-disc">${icon('close')}</span><small>Review</small></button><button class="dock-btn audio" data-action="audio" data-id="${card.id}" aria-label="Listen to pronunciation"><span class="dock-disc">${icon('sound')}</span><small>Listen</small></button><button class="dock-btn zoom" data-action="zoom" aria-label="Enlarge sign photo"><span class="dock-disc">${icon('zoom')}</span><small>Zoom</small></button><button class="choice-btn known" data-action="choose" data-choice="known" aria-label="I know this sign"><span class="dock-disc">${icon('heart')}</span><small>I know</small></button></div></div></section>`;
+      return `<section class="screen card-screen"><div class="session-head">${topbar(`Sign ${index} of ${total}`)}<div class="session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="${session.index}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${session.index/total*100}%"></span></div></div><div class="screen-scroll"><div class="card-intro"><h1>Daily sign goal</h1><span class="lesson-count">${index}/${total} Signs ✨</span></div><div class="card-stage" id="card-stage"><div class="photo-card" id="swipe-card" role="button" tabindex="0" aria-label="Sign reading ${escapeHtml(card.ko)}. Tap to enlarge; swipe left to see the meaning and save for review, or right to go to the next sign.">${photo(card)}<div class="photo-topline"><span class="photo-pill">📍 ${escapeHtml(card.place)}</span><span class="photo-pill essential">✦ Street Korean</span></div><div class="photo-caption"><span>Look & learn</span><h2>What does this sign mean?</h2><p>Swipe left to learn · right for next sign</p></div><span class="swipe-badge left">Save for review</span><span class="swipe-badge right">I know this</span></div></div><div class="card-hint">Tap photo to zoom · Left to learn · Right to skip</div></div><div class="action-area"><div class="choice-row"><button class="choice-btn unknown" data-action="choose" data-choice="unknown" aria-label="I don't know. Save for review and show the meaning"><span class="dock-disc">${icon('close')}</span><small>Review</small></button><button class="dock-btn audio" data-action="audio" data-id="${card.id}" aria-label="Listen to pronunciation"><span class="dock-disc">${icon('sound')}</span><small>Listen</small></button><button class="dock-btn zoom" data-action="zoom" aria-label="Enlarge sign photo"><span class="dock-disc">${icon('zoom')}</span><small>Zoom</small></button><button class="choice-btn known" data-action="choose" data-choice="known" aria-label="I know this sign. Go to the next sign"><span class="dock-disc">${icon('heart')}</span><small>I know</small></button></div></div></section>`;
     }
     function renderExplanation() {
       const detail=!!ui.detailId, card=detail?findCard(ui.detailId):activeCard(), session=data.session;
@@ -446,11 +446,28 @@
     function choose(choice) {
       const session=data.session, card=activeCard();
       if(!session||!card||session.phase!=='card'||ui.gestureLock) return;
-      const oldProgress=data.progress[card.id], oldPhase=session.phase;
+      const oldProgress=data.progress[card.id], oldPhase=session.phase, oldIndex=session.index;
+      const hadResponse=Object.prototype.hasOwnProperty.call(session.responses,card.id), oldResponse=session.responses[card.id], oldSummary=data.lastSummary;
+      const isKnown=choice==='known', isLast=session.index>=session.cardIds.length-1;
       data.progress[card.id]={choice,needsReview:choice==='unknown',at:Date.now()};
-      session.responses[card.id]=choice; session.phase='explanation';
-      if(!save()) { if(oldProgress) data.progress[card.id]=oldProgress; else delete data.progress[card.id];delete session.responses[card.id];session.phase=oldPhase;render();return; }
-      ui.audioError=false;ui.screen='explanation';render();focusHeading();announce(choice==='unknown'?'Saved for review. Meaning: '+card.en:'You knew it. Meaning: '+card.en);autoPlay(card);
+      session.responses[card.id]=choice;
+      if(!isKnown) session.phase='explanation';
+      else if(!isLast) {session.index++;session.phase='card';}
+      else {
+        const ids=Object.keys(session.responses), unknownIds=ids.filter(id=>session.responses[id]==='unknown');
+        data.lastSummary={completed:ids.length,known:ids.length-unknownIds.length,unknown:unknownIds.length,unknownIds};
+        data.session=null;
+      }
+      if(!save()) {
+        if(oldProgress) data.progress[card.id]=oldProgress; else delete data.progress[card.id];
+        if(hadResponse) session.responses[card.id]=oldResponse; else delete session.responses[card.id];
+        session.index=oldIndex;session.phase=oldPhase;data.session=session;data.lastSummary=oldSummary;ui.screen='card';
+        render();return;
+      }
+      if(currentAudio){currentAudio.pause();currentAudio=null;}
+      ui.audioError=false;ui.screen=isKnown?(isLast?'summary':'card'):'explanation';render();focusHeading();
+      if(isKnown) announce(isLast?'Session complete. '+data.lastSummary.unknown+' signs to review.':'Marked as known. Sign '+(session.index+1)+' of '+session.cardIds.length);
+      else {announce('Saved for review. Meaning: '+card.en);autoPlay(card);}
     }
     function setChoice(choice) {
       const card=activeCard(); if(!card||!data.session) return;
