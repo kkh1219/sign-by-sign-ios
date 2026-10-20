@@ -33,7 +33,10 @@ struct SignBySignApp: App {
                            loadHomeOverview: composition.loadHomeOverview,
                            selectHomeScope: composition.selectHomeScope,
                            prepareStudySession: composition.prepareStudySession,
-                           startStudySession: composition.startStudySession)
+                           startStudySession: composition.startStudySession,
+                           loadStudyDeck: composition.loadStudyDeck,
+                           mediaLocator: composition.mediaLocator,
+                           pronunciationPlayer: composition.pronunciationPlayer)
             }
         }
     }
@@ -49,6 +52,9 @@ private struct LaunchView: View {
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
     let startStudySession: StartStudySession
+    let loadStudyDeck: LoadStudyDeck
+    let mediaLocator: StudyMediaLocator
+    let pronunciationPlayer: any PronunciationPlaying
 
     @State private var destination: LaunchDestination?
     @State private var failureKey: String?
@@ -72,7 +78,9 @@ private struct LaunchView: View {
                 case .home:
                     AppShellView(theme: theme, homeHeroPhotoURL: homeHeroPhotoURL,
                                  loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope,
-                                 prepareStudySession: prepareStudySession, startStudySession: startStudySession)
+                                 prepareStudySession: prepareStudySession, startStudySession: startStudySession,
+                                 loadStudyDeck: loadStudyDeck, mediaLocator: mediaLocator,
+                                 pronunciationPlayer: pronunciationPlayer)
                 }
             } else {
                 ProgressView()

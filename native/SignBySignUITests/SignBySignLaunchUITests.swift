@@ -132,7 +132,12 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sessionSetup.choice.10"].waitForExistence(timeout: 5))
         app.buttons["sessionSetup.start"].tap()
         XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "1 / 10")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
+        XCTAssertTrue(app.images["study.photo.current"].exists)
+        XCTAssertTrue(app.buttons["study.action.review"].exists)
+        XCTAssertTrue(app.buttons["study.action.listen"].exists)
+        XCTAssertTrue(app.buttons["study.action.zoom"].exists)
+        XCTAssertTrue(app.buttons["study.action.known"].exists)
         app.buttons["shell.dismiss"].tap()
         XCTAssertTrue(app.buttons["home.chooseNewPractice"].waitForExistence(timeout: 5))
         app.buttons["home.chooseNewPractice"].tap()
@@ -151,7 +156,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
         app.buttons["home.resume"].tap()
         XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "1 / 10")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
     }
 
     func testDesignSystemWorksInBothThemes() {

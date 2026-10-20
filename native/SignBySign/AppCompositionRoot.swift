@@ -13,6 +13,9 @@ struct AppCompositionRoot {
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
     let startStudySession: StartStudySession
+    let loadStudyDeck: LoadStudyDeck
+    let mediaLocator: StudyMediaLocator
+    let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
@@ -36,6 +39,15 @@ struct AppCompositionRoot {
         selectHomeScope = SelectHomeScope(preferences: preferences)
         prepareStudySession = PrepareStudySession(catalog: catalog, learning: learning, preferences: preferences)
         startStudySession = StartStudySession(catalog: catalog, learning: learning, idGenerator: idGenerator)
+        loadStudyDeck = LoadStudyDeck(catalog: catalog, learning: learning, preferences: preferences)
+        let bundled = (catalog as? BundledCatalogRepository) ?? .bundled()
+        let support = FileManager.default.urls(for: .applicationSupportDirectory,
+                                                in: .userDomainMask).first
+        mediaLocator = StudyMediaLocator(
+            catalog: bundled,
+            personalPhotosURL: support?.appendingPathComponent("SignBySign/photos", isDirectory: true)
+        )
+        pronunciationPlayer = NativePronunciationPlayer(audioURL: { bundled.resourceURL(for: $0) })
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator

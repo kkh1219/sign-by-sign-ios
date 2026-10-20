@@ -87,7 +87,13 @@
     "sessionSetup.empty" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"There are no signs to practice here yet."}},"ja":{"stringUnit":{"state":"translated","value":"この範囲には、まだ練習できる看板がありません。"}}}},
     "sessionSetup.error.load" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load signs. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
     "sessionSetup.error.save" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't start practice. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"練習を始められませんでした。もう一度お試しください。"}}}},
-    "sessionSetup.error.changed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The available signs changed. Go back and choose again."}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板が変わりました。戻って選び直してください。"}}}}
+    "sessionSetup.error.changed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The available signs changed. Go back and choose again."}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板が変わりました。戻って選び直してください。"}}}},
+    "study.signPosition" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sign %1$lld of %2$lld"}},"ja":{"stringUnit":{"state":"translated","value":"%2$lld枚中%1$lld枚目"}}}},
+    "study.cardHint" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Tap to zoom · Swipe left to learn · Right if you know"}},"ja":{"stringUnit":{"state":"translated","value":"写真をタップして拡大 · 左へスワイプで復習 · わかれば右へ"}}}},
+    "study.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
+    "study.signPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean street sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角の看板写真"}}}},
+    "study.photoUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo unavailable"}},"ja":{"stringUnit":{"state":"translated","value":"写真を表示できません"}}}},
+    "study.audioError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Audio isn't available. You can still study the sign."}},"ja":{"stringUnit":{"state":"translated","value":"音声を再生できません。写真からの学習は続けられます。"}}}}
   },
   "version" : "1.0"
 }

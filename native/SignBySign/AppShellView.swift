@@ -9,6 +9,9 @@ struct AppShellView: View {
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
     let startStudySession: StartStudySession
+    let loadStudyDeck: LoadStudyDeck
+    let mediaLocator: StudyMediaLocator
+    let pronunciationPlayer: any PronunciationPlaying
     @State private var navigation = ShellNavigation()
     @State private var preparedSession: PreparedStudySession?
     @State private var activeSession: StudySession?
@@ -87,6 +90,12 @@ struct AppShellView: View {
                     activeSession = session
                     navigation.push(.card)
                 })
+            } else if navigation.currentScreen == .card, let activeSession {
+                StudyCardView(theme: theme, session: activeSession, loadDeck: loadStudyDeck,
+                              photoURL: { mediaLocator.photoURL(for: $0) },
+                              onClose: { navigation.closeToLearn() },
+                              onListen: { try pronunciationPlayer.play($0) },
+                              onZoom: { navigation.push(.zoom) })
             } else {
                 immersivePlaceholder
             }

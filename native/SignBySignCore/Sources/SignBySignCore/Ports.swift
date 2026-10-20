@@ -62,3 +62,7 @@ public protocol Clock: Sendable {
 public protocol IDGenerator: Sendable {
     func newID() -> UUID
 }
+
+public protocol PronunciationPlaying: AnyObject {
+    func play(_ card: SignCard) throws
+}
