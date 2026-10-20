@@ -93,7 +93,8 @@
     "study.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
     "study.signPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean street sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角の看板写真"}}}},
     "study.photoUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo unavailable"}},"ja":{"stringUnit":{"state":"translated","value":"写真を表示できません"}}}},
-    "study.audioError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Audio isn't available. You can still study the sign."}},"ja":{"stringUnit":{"state":"translated","value":"音声を再生できません。写真からの学習は続けられます。"}}}}
+    "study.audioError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Audio isn't available. You can still study the sign."}},"ja":{"stringUnit":{"state":"translated","value":"音声を再生できません。写真からの学習は続けられます。"}}}},
+    "study.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your answer. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"答えを保存できませんでした。もう一度お試しください。"}}}}
   },
   "version" : "1.0"
 }

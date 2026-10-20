@@ -12,6 +12,7 @@ struct AppShellView: View {
     let loadStudyDeck: LoadStudyDeck
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
+    let answerStudyCard: AnswerStudyCard
     @State private var navigation = ShellNavigation()
     @State private var preparedSession: PreparedStudySession?
     @State private var activeSession: StudySession?
@@ -95,7 +96,23 @@ struct AppShellView: View {
                               photoURL: { mediaLocator.photoURL(for: $0) },
                               onClose: { navigation.closeToLearn() },
                               onListen: { try pronunciationPlayer.play($0) },
-                              onZoom: { navigation.push(.zoom) })
+                              onZoom: { navigation.push(.zoom) },
+                              onAnswer: { decision in
+                    try await answerStudyCard.execute(
+                        expected: activeSession,
+                        choice: decision == .review ? .unknown : .known
+                    )
+                }, onAnswered: { outcome in
+                    switch outcome {
+                    case .nextCard(let next): self.activeSession = next
+                    case .explanation(let next):
+                        self.activeSession = next
+                        navigation.push(.explanation)
+                    case .completed:
+                        self.activeSession = nil
+                        navigation.push(.summary)
+                    }
+                })
             } else {
                 immersivePlaceholder
             }

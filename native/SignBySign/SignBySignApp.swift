@@ -35,6 +35,7 @@ struct SignBySignApp: App {
                            prepareStudySession: composition.prepareStudySession,
                            startStudySession: composition.startStudySession,
                            loadStudyDeck: composition.loadStudyDeck,
+                           answerStudyCard: composition.answerStudyCard,
                            mediaLocator: composition.mediaLocator,
                            pronunciationPlayer: composition.pronunciationPlayer)
             }
@@ -53,6 +54,7 @@ private struct LaunchView: View {
     let prepareStudySession: PrepareStudySession
     let startStudySession: StartStudySession
     let loadStudyDeck: LoadStudyDeck
+    let answerStudyCard: AnswerStudyCard
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
 
@@ -80,7 +82,8 @@ private struct LaunchView: View {
                                  loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope,
                                  prepareStudySession: prepareStudySession, startStudySession: startStudySession,
                                  loadStudyDeck: loadStudyDeck, mediaLocator: mediaLocator,
-                                 pronunciationPlayer: pronunciationPlayer)
+                                 pronunciationPlayer: pronunciationPlayer,
+                                 answerStudyCard: answerStudyCard)
                 }
             } else {
                 ProgressView()

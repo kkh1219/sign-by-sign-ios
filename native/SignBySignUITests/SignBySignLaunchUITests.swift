@@ -159,6 +159,64 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
     }
 
+    func testKnownSkipsExplanationAndReviewResumesSameExplanation() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.buttons["study.action.known"].waitForExistence(timeout: 5))
+        app.buttons["study.action.known"].tap()
+        let position = app.staticTexts["session.currentProgress"]
+        let secondCard = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "Sign 2 of 8"), object: position
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [secondCard], timeout: 5), .completed)
+        XCTAssertFalse(app.staticTexts["shell.screenTitle"].exists)
+
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.staticTexts["Look & learn"].waitForExistence(timeout: 5))
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        app.buttons["home.resume"].tap()
+        XCTAssertTrue(app.staticTexts["Look & learn"].waitForExistence(timeout: 5))
+    }
+
+    func testRightSwipeOnFinalCardCompletesSession() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.start"].tap()
+        for position in 2...8 {
+            let known = app.buttons["study.action.known"]
+            XCTAssertTrue(known.waitForExistence(timeout: 5))
+            known.tap()
+            let next = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Sign \(position) of 8"),
+                object: app.staticTexts["session.currentProgress"]
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [next], timeout: 5), .completed)
+        }
+        let photo = app.images["study.photo.current"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 5))
+        let start = photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 180, dy: 0)))
+        XCTAssertTrue(app.staticTexts["Session complete"].waitForExistence(timeout: 5))
+        app.buttons["shell.dismiss"].tap()
+        XCTAssertFalse(app.buttons["home.resume"].exists)
+    }
+
     func testDesignSystemWorksInBothThemes() {
         let app = XCUIApplication()
         app.launchArguments = ["-design-system-preview"]

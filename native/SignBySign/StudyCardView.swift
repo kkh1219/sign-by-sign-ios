@@ -10,13 +10,16 @@ struct StudyCardView: View {
     let onClose: () -> Void
     let onListen: (SignCard) throws -> Void
     let onZoom: () -> Void
+    let onAnswer: (CardSwipeDecision) async throws -> AnswerStudyCardOutcome
+    let onAnswered: (AnswerStudyCardOutcome) -> Void
 
     @State private var deck: StudyDeck?
     @State private var loadFailed = false
     @State private var dragX: CGFloat = 0
     @State private var dragY: CGFloat = 0
-    @State private var animating = false
+    @State private var isAnswering = false
     @State private var audioFailed = false
+    @State private var saveFailed = false
     private let swipePolicy = CardSwipePolicy()
 
     var body: some View {
@@ -35,6 +38,12 @@ struct StudyCardView: View {
                         .font(SignType.caption)
                         .foregroundStyle(theme.reviewIcon.color)
                         .accessibilityIdentifier("study.audioError")
+                }
+                if saveFailed {
+                    Text("study.saveError")
+                        .font(SignType.caption)
+                        .foregroundStyle(theme.reviewIcon.color)
+                        .accessibilityIdentifier("study.saveError")
                 }
                 controls(deck)
             } else if loadFailed {
@@ -136,11 +145,11 @@ struct StudyCardView: View {
                     .offset(x: dragX, y: dragY * 0.15)
                     .rotationEffect(.degrees(Double(dragX / 25)))
                     .contentShape(Rectangle())
-                    .onTapGesture(perform: onZoom)
+                    .onTapGesture { if !isAnswering { onZoom() } }
                     .gesture(
                         DragGesture(minimumDistance: 8)
                             .onChanged { value in
-                                guard !animating else { return }
+                                guard !isAnswering else { return }
                                 dragX = value.translation.width
                                 dragY = value.translation.height
                             }
@@ -149,7 +158,7 @@ struct StudyCardView: View {
                                     horizontal: Double(value.translation.width),
                                     vertical: Double(value.translation.height)
                                 )
-                                if let decision { animateChoice(decision) }
+                                if let decision { submit(decision) }
                                 else { resetDrag() }
                             }
                     )
@@ -184,7 +193,7 @@ struct StudyCardView: View {
 
     private func controls(_ deck: StudyDeck) -> some View {
         HStack(spacing: 0) {
-            action(.review, "study.review") { animateChoice(.review) }
+            action(.review, "study.review") { submit(.review) }
             Spacer(minLength: 2)
             action(.audio, "study.listen") {
                 do { try onListen(deck.current); audioFailed = false }
@@ -193,7 +202,7 @@ struct StudyCardView: View {
             Spacer(minLength: 2)
             action(.zoom, "study.zoom", action: onZoom)
             Spacer(minLength: 2)
-            action(.known, "study.known") { animateChoice(.known) }
+            action(.known, "study.known") { submit(.known) }
         }
         .padding(.top, 8)
         .padding(.bottom, 8)
@@ -202,7 +211,7 @@ struct StudyCardView: View {
     private func action(_ kind: SignRoundActionKind, _ title: LocalizedStringKey,
                         action: @escaping () -> Void) -> some View {
         SignRoundActionButton(kind: kind, title: title, theme: theme, action: action)
-            .disabled(animating)
+            .disabled(isAnswering)
             .accessibilityIdentifier(actionIdentifier(kind))
     }
 
@@ -215,17 +224,27 @@ struct StudyCardView: View {
         }
     }
 
-    private func animateChoice(_ decision: CardSwipeDecision) {
-        guard !animating else { return }
-        animating = true
-        withAnimation(.easeOut(duration: 0.22)) { dragX = decision == .review ? -650 : 650 }
+    private func submit(_ decision: CardSwipeDecision) {
+        guard !isAnswering else { return }
+        isAnswering = true
+        saveFailed = false
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(230))
-            withAnimation(.spring(response: 0.36, dampingFraction: 0.78)) {
+            do {
+                let outcome = try await onAnswer(decision)
+                withAnimation(.easeOut(duration: 0.22)) {
+                    dragX = decision == .review ? -650 : 650
+                    dragY = 0
+                }
+                try? await Task.sleep(for: .milliseconds(230))
                 dragX = 0
                 dragY = 0
+                isAnswering = false
+                onAnswered(outcome)
+            } catch {
+                saveFailed = true
+                resetDrag()
+                isAnswering = false
             }
-            animating = false
         }
     }
 
