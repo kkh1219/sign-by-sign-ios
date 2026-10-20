@@ -5,6 +5,8 @@
   "scripts": {
     "audio:typecast": "node scripts/generate-typecast-audio.mjs",
     "dev:web": "node scripts/web-server.mjs",
+    "server:sign-analyses": "node server/main.mjs",
+    "test:server": "node --test server/*.test.mjs",
     "build:ios": "node scripts/build-mobile.mjs",
     "sync:ios": "npm run build:ios && cap sync ios",
     "open:ios": "cap open ios"
