@@ -4,6 +4,9 @@ import SignBySignDesignSystem
 
 struct AppShellView: View {
     let theme: SignTheme
+    let homeHeroPhotoURL: URL?
+    let loadHomeOverview: LoadHomeOverview
+    let selectHomeScope: SelectHomeScope
     @State private var navigation = ShellNavigation()
     @ScaledMetric(relativeTo: .caption) private var scaledTabSize = 11
 
@@ -32,38 +35,25 @@ struct AppShellView: View {
     }
 
     private var tabPage: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        Group {
             if navigation.selectedTab == .learn {
-                HStack(spacing: 9) {
-                    Text("가")
-                        .font(SignType.label)
-                        .foregroundStyle(.white)
-                        .frame(width: 32, height: 32)
-                        .background(LinearGradient(colors: [theme.primaryStart.color, theme.primaryEnd.color],
-                                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                                    in: RoundedRectangle(cornerRadius: 10))
-                    Text("brand.title")
-                        .font(SignType.label)
-                        .accessibilityIdentifier("brand.title")
-                }
-                .padding(.bottom, 14)
-                Text("home.headline")
-                    .font(SignType.title)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("home.subtitle")
-                    .font(SignType.body)
-                    .foregroundStyle(theme.muted.color)
-                    .fixedSize(horizontal: false, vertical: true)
+                HomeView(theme: theme, heroPhotoURL: homeHeroPhotoURL,
+                         loadOverview: loadHomeOverview, selectScope: selectHomeScope,
+                         onPractice: { navigation.push(.countPicker) },
+                         onReview: { navigation.select(.review) },
+                         onResume: { phase in navigation.push(phase == .explanation ? .explanation : .card) })
             } else {
+                VStack(alignment: .leading, spacing: 12) {
                 Text(title(for: navigation.currentScreen))
                     .font(SignType.title)
                     .accessibilityIdentifier("shell.screenTitle")
+                    Spacer()
+                }
+                .padding(.horizontal, SignMetrics.horizontalInset)
+                .padding(.top, 24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-            Spacer()
         }
-        .padding(.horizontal, SignMetrics.horizontalInset)
-        .padding(.top, 24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     private var immersivePage: some View {

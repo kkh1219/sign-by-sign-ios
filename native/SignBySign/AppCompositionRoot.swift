@@ -8,14 +8,19 @@ struct AppCompositionRoot {
     let loadAppearance: LoadAppearance
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
+    let homeHeroPhotoURL: URL?
+    let loadHomeOverview: LoadHomeOverview
+    let selectHomeScope: SelectHomeScope
     let catalog: any CatalogRepository
     let clock: any Clock
     let idGenerator: any IDGenerator
 
     init(
         onboardingStatus: any OnboardingStatusReading,
+        learning: any LearningRepository,
         preferences: any PreferencesRepository,
         onboardingPhotoURL: URL?,
+        homeHeroPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
@@ -24,6 +29,9 @@ struct AppCompositionRoot {
         loadAppearance = LoadAppearance(preferences: preferences)
         completeOnboarding = CompleteOnboarding(preferences: preferences)
         self.onboardingPhotoURL = onboardingPhotoURL
+        self.homeHeroPhotoURL = homeHeroPhotoURL
+        loadHomeOverview = LoadHomeOverview(catalog: catalog, learning: learning, preferences: preferences)
+        selectHomeScope = SelectHomeScope(preferences: preferences)
         self.catalog = catalog
         self.clock = clock
         self.idGenerator = idGenerator
@@ -33,14 +41,17 @@ struct AppCompositionRoot {
         learning: any LearningRepository,
         preferences: any PreferencesRepository,
         onboardingPhotoURL: URL?,
+        homeHeroPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
     ) {
         self.init(
             onboardingStatus: PersistedOnboardingStatus(learning: learning, preferences: preferences),
+            learning: learning,
             preferences: preferences,
             onboardingPhotoURL: onboardingPhotoURL,
+            homeHeroPhotoURL: homeHeroPhotoURL,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
@@ -51,13 +62,16 @@ struct AppCompositionRoot {
         let idGenerator = SystemIDGenerator()
         let catalog = BundledCatalogRepository.bundled()
         let onboardingPhotoURL = catalog.resourceURL(for: "signs/takeout.jpg")
+        let homeHeroPhotoURL = catalog.resourceURL(for: "signs/restroom.jpg")
         guard let support = FileManager.default.urls(
             for: .applicationSupportDirectory, in: .userDomainMask
         ).first else {
             return AppCompositionRoot(
                 onboardingStatus: UnavailableOnboardingStatus(),
+                learning: UnavailableLearningRepository(),
                 preferences: UserDefaultsPreferencesRepository(),
                 onboardingPhotoURL: onboardingPhotoURL,
+                homeHeroPhotoURL: homeHeroPhotoURL,
                 catalog: catalog,
                 clock: clock, idGenerator: idGenerator
             )
@@ -67,10 +81,16 @@ struct AppCompositionRoot {
             learning: FileLearningRepository(store: FileSnapshotDataStore(url: url)),
             preferences: UserDefaultsPreferencesRepository(),
             onboardingPhotoURL: onboardingPhotoURL,
+            homeHeroPhotoURL: homeHeroPhotoURL,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
     }
+}
+
+private struct UnavailableLearningRepository: LearningRepository {
+    func load() async throws -> LearningSnapshot { throw PersistenceError.storageUnavailable }
+    func replace(with snapshot: LearningSnapshot) async throws { throw PersistenceError.storageUnavailable }
 }
 
 private struct UnavailableOnboardingStatus: OnboardingStatusReading {

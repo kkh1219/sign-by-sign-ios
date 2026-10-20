@@ -23,6 +23,8 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["onboarding.start"].tap()
         XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["tab.learn"].label, "学ぶ")
+        XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
     }
 
     func testOnboardingPersistsOnlyAfterStart() {
@@ -78,6 +80,34 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(closeExplanation.label, "Close")
         closeExplanation.tap()
         XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
+    }
+
+    func testHomeCountsFiltersAndSavedScope() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+
+        XCTAssertTrue(app.staticTexts["home.progressCount"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/21")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "8 signs")
+        XCTAssertTrue(app.buttons["home.category.transport"].exists)
+
+        app.buttons["home.category.transport"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "3 signs")
+        app.buttons["home.focus.explore_more"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "13 signs")
+        XCTAssertFalse(app.buttons["home.category.transport"].exists)
+
+        app.buttons["home.focus.all"].tap()
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        attachScreenshot(of: app, named: "Home · all signs")
     }
 
     func testDesignSystemWorksInBothThemes() {
