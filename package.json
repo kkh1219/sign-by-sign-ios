@@ -1,0 +1,11 @@
+{
+  "name": "sign-by-sign-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audio:typecast": "node scripts/generate-typecast-audio.mjs"
+  },
+  "devDependencies": {
+    "@neosapience/typecast-js": "0.4.15"
+  }
+}
