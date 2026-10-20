@@ -24,6 +24,8 @@ struct AppShellView: View {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-shell-route-preview-card") {
                 navigation.push(.card)
+            } else if ProcessInfo.processInfo.arguments.contains("-shell-route-preview-explanation") {
+                navigation.push(.explanation)
             }
             #endif
         }
@@ -73,12 +75,12 @@ struct AppShellView: View {
                     default: navigation.back()
                     }
                 } label: {
-                    Image(systemName: navigation.currentScreen == .card ? "xmark" : "chevron.left")
+                    Image(systemName: closesToLearn ? "xmark" : "chevron.left")
                         .font(.headline)
                         .frame(width: 44, height: 44)
                         .background(theme.secondaryFill.color, in: Circle())
                 }
-                .accessibilityLabel(Text(LocalizedStringKey(navigation.currentScreen == .card ? "common.close" : "common.back")))
+                .accessibilityLabel(Text(LocalizedStringKey(closesToLearn ? "common.close" : "common.back")))
                 .accessibilityIdentifier("shell.dismiss")
                 Spacer()
             }
@@ -90,6 +92,13 @@ struct AppShellView: View {
         .padding(.horizontal, SignMetrics.horizontalInset)
         .padding(.top, 15)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var closesToLearn: Bool {
+        switch navigation.currentScreen {
+        case .card, .explanation, .summary: true
+        default: false
+        }
     }
 
     private var tabBar: some View {

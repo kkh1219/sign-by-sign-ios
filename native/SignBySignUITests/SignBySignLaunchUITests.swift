@@ -69,6 +69,15 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["shell.dismiss"].tap()
         XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["tab.learn"].isSelected)
+
+        app.terminate()
+        app.launchArguments = ["-shell-route-preview-explanation"]
+        app.launch()
+        let closeExplanation = app.buttons["shell.dismiss"]
+        XCTAssertTrue(closeExplanation.waitForExistence(timeout: 5))
+        XCTAssertEqual(closeExplanation.label, "Close")
+        closeExplanation.tap()
+        XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
     }
 
     func testDesignSystemWorksInBothThemes() {

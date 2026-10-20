@@ -120,7 +120,7 @@ private struct LaunchView: View {
             } catch PersistenceError.unsupportedSchema {
                 onboardingErrorKey = "launch.error.unsupportedSchema"
             } catch {
-                onboardingErrorKey = "launch.error.generic"
+                onboardingErrorKey = "onboarding.error.save"
             }
         }
     }

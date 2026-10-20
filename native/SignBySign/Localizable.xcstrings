@@ -10,6 +10,7 @@
     "onboarding.start" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start learning"}},"ja":{"stringUnit":{"state":"translated","value":"学習を始める"}}}},
     "onboarding.note" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Study offline · translation may need setup"}},"ja":{"stringUnit":{"state":"translated","value":"オフラインで学習できます · 翻訳には準備が必要な場合があります"}}}},
     "onboarding.photoDescription" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"A Korean street sign outside a shop"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角にある店の看板"}}}},
+    "onboarding.error.save" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your start. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"開始の記録を保存できませんでした。もう一度お試しください。"}}}},
     "common.close" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Close"}},"ja":{"stringUnit":{"state":"translated","value":"閉じる"}}}},
     "common.back" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Back"}},"ja":{"stringUnit":{"state":"translated","value":"戻る"}}}},
     "shell.practice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Practice"}},"ja":{"stringUnit":{"state":"translated","value":"練習"}}}},
