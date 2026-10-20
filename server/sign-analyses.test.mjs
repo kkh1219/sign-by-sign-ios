@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createSignAnalysisServer } from './sign-analyses.mjs';
 
 const token = 'test-only-gateway-token';
 const id = '9ca9eaae-7a80-4c31-a6c8-d1c223a4bb6b';
-const jpeg = new Blob([Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 0xff, 0xd9])], { type: 'image/jpeg' });
+const jpeg = new Blob([readFileSync(new URL('../assets/signs/restroom.jpg', import.meta.url))], { type: 'image/jpeg' });
 const result = {
   found: true, korean: '포장 가능', categoryID: 'cafe', alternatives: [], uncertain: false,
   uncertaintyReason: '', localized: {
@@ -102,6 +103,24 @@ test('invalid analyzer output is not sent to the app', async () => {
     const response = await post(base);
     assert.equal(response.status, 502);
     assert.equal((await response.json()).error.code, 'invalid_analysis');
+  });
+});
+
+test('analyzer cannot override the contract envelope or add private fields', async () => {
+  const tampered = { ...result, schemaVersion: 99, requestId: 'wrong', secret: 'private response text' };
+  await withServer({ analyzer: { analyze: async () => tampered } }, async base => {
+    const response = await post(base);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { schemaVersion: 1, requestId: id, ...result });
+  });
+});
+
+test('fake JPEG wrapper without a frame is rejected', async () => {
+  const fake = new Blob([Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, 0xff, 0xd9])], { type: 'image/jpeg' });
+  await withServer({ analyzer: { analyze: async () => result } }, async base => {
+    const response = await post(base, form({ image: fake }));
+    assert.equal(response.status, 415);
+    assert.equal((await response.json()).error.code, 'unsupported_image');
   });
 });
 

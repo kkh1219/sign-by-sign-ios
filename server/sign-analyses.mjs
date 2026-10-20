@@ -46,6 +46,37 @@ function authorized(header, secret) {
   return supplied.length === expected.length && timingSafeEqual(supplied, expected);
 }
 
+function isJpeg(bytes) {
+  if (bytes.length < 12 || bytes.readUInt16BE(0) !== 0xffd8 ||
+      bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) return false;
+  let offset = 2;
+  let hasFrame = false;
+  while (offset + 4 <= bytes.length) {
+    if (bytes[offset++] !== 0xff) return false;
+    while (bytes[offset] === 0xff) offset++;
+    const marker = bytes[offset++];
+    if (marker === 0xda) {
+      if (offset + 2 > bytes.length) return false;
+      const scanLength = bytes.readUInt16BE(offset);
+      return hasFrame && scanLength >= 6 && offset + scanLength < bytes.length - 2;
+    }
+    if (marker === 0xd9 || marker === 0xd8 || marker === 0x00 ||
+        (marker >= 0xd0 && marker <= 0xd7)) return false;
+    if (offset + 2 > bytes.length) return false;
+    const length = bytes.readUInt16BE(offset);
+    if (length < 2 || offset + length > bytes.length - 2) return false;
+    if ([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(marker)) {
+      if (length < 8) return false;
+      const height = bytes.readUInt16BE(offset + 3);
+      const width = bytes.readUInt16BE(offset + 5);
+      if (!width || !height || width * height > 40_000_000) return false;
+      hasFrame = true;
+    }
+    offset += length;
+  }
+  return false;
+}
+
 function readLimited(req, limit) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -92,8 +123,7 @@ async function parseRequest(req, body, maxImageBytes) {
   }
   if (image.size > maxImageBytes) throw new ApiError(413, 'image_too_large');
   const bytes = Buffer.from(await image.arrayBuffer());
-  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8 ||
-      bytes[bytes.length - 2] !== 0xff || bytes[bytes.length - 1] !== 0xd9) {
+  if (!isJpeg(bytes)) {
     throw new ApiError(415, 'unsupported_image');
   }
   return { requestId, image: bytes, targetLanguages: languages, focusKorean };
@@ -142,7 +172,13 @@ export function createSignAnalysisServer({ authToken, analyzer, logger = () => {
       try { result = await analyzer.analyze(input); }
       catch { return error(502, 'analysis_failed'); }
       if (!validResult(result, input.targetLanguages)) return error(502, 'invalid_analysis');
-      return send(200, { schemaVersion: 1, requestId, ...result });
+      const localized = Object.fromEntries(input.targetLanguages.map(language => [language, {
+        meaning: result.localized[language].meaning, context: result.localized[language].context
+      }]));
+      return send(200, { schemaVersion: 1, requestId, found: result.found,
+        korean: result.korean, categoryID: result.categoryID,
+        alternatives: result.alternatives, uncertain: result.uncertain,
+        uncertaintyReason: result.uncertaintyReason, localized });
     } catch (cause) {
       if (cause instanceof ApiError) return error(cause.status, cause.code);
       return error(500, 'analysis_failed');
