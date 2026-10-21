@@ -32,7 +32,7 @@ The scheme runs the full UI regression suite. The Swift package runs the domain 
 
 ## Phase 25 release checks
 
-Run `npm run test:release-audit` and `npm run test:server` for the release audit and gateway contracts. Run `npm run release:audit` after configuring `SIGN_ANALYSIS_BASE_URL` to the real public HTTPS `/v1/sign-analyses` endpoint. It deliberately fails while the gateway is unavailable. The app icon is generated from the existing coral brand mark with `xcrun swift scripts/generate-app-icon.swift` and included in the Xcode asset catalog.
+Run `npm run test:release-audit` and `npm run test:server` for the release audit and gateway contracts. After building with a real public HTTPS `/v1/sign-analyses` endpoint, set `SIGN_ANALYSIS_BASE_URL` and `SIGN_ANALYSIS_APP_PATH` (the built `.app` directory), then run `npm run release:audit`. The audit compares the configured URL to the actual app `Info.plist` and checks the bundled icon. It deliberately fails while the gateway is unavailable. The app icon is generated from the existing coral brand mark with `xcrun swift scripts/generate-app-icon.swift` and included in the Xcode asset catalog.
 
 After deploying the gateway with private credentials, use `SIGN_ANALYSIS_SMOKE_URL`, `SIGN_ANALYSIS_GATEWAY_TOKEN`, and `SIGN_ANALYSIS_SMOKE_IMAGE` (a local JPEG fixture) with `npm run release:smoke`. The smoke checks unauthenticated rejection, malformed-photo rejection, and a real image analysis response. These variables belong in the shell or a secret store, not the repository. See [the Phase 25 check record](PHASE25_RELEASE_CHECK.md) for commands and outstanding gates.
 

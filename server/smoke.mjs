@@ -17,12 +17,13 @@ export async function runBackendSmoke({ endpoint, token, image, fetchImpl = fetc
   form.set('targetLanguages', JSON.stringify(['en', 'ja']));
   form.set('image', new Blob([image], { type: 'image/jpeg' }), 'sign.jpg');
 
-  const unauthorized = await fetchImpl(url, { method: 'POST', body: form, redirect: 'error' });
+  const unauthorized = await fetchImpl(url, { method: 'POST', body: form, redirect: 'error',
+    signal: AbortSignal.timeout(10_000) });
   if (unauthorized.status !== 401) throw new Error('smoke_auth_gate_failed');
 
   const malformed = await fetchImpl(url, { method: 'POST', headers: {
     authorization: `Bearer ${token}`, 'content-type': 'text/plain'
-  }, body: 'not multipart', redirect: 'error' });
+  }, body: 'not multipart', redirect: 'error', signal: AbortSignal.timeout(10_000) });
   if (malformed.status !== 415) throw new Error('smoke_error_contract_failed');
 
   const success = await fetchImpl(url, { method: 'POST', headers: {

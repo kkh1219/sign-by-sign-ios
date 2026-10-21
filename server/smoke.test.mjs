@@ -20,6 +20,7 @@ test('production smoke checks authentication, errors, and a localized analysis',
   assert.equal(calls[0].headers, undefined);
   assert.equal(calls[1].headers.authorization, 'Bearer test-only-gateway-token');
   assert.deepEqual(JSON.parse(calls[2].body.get('targetLanguages')), ['en', 'ja']);
+  assert.ok(calls.every(call => call.signal && typeof call.signal.aborted === 'boolean'));
 });
 
 test('smoke refuses missing credentials and insecure endpoints', async () => {

@@ -11,7 +11,6 @@ xcrun swift test --package-path native/SignBySignCore
 xcrun swift run --package-path native/SignBySignCore ValidateContent native/SignBySign/Localizable.xcstrings
 npm run test:server
 npm run test:release-audit
-npm run release:audit
 xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
   -destination 'platform=iOS Simulator,name=Sign by Sign iPhone 16' \
   -derivedDataPath /private/tmp/signbysign-phase25-ui \
@@ -22,16 +21,23 @@ xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
   CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
 ```
 
-The first four checks passed locally: 91 XCTest and 49 Swift Testing cases, 241 translated en/ja UI strings, 21 cards/photos and 20 Typecast MP3, 26 server contract cases, and 5 release audit cases. The iPhone 16 simulator suite passed **27/27 UI cases**, and an unsigned Release simulator build including `AppIcon` passed. The static release audit **fails closed** with `analysis_endpoint_invalid`, as no operational HTTPS endpoint is configured.
+The first four checks passed locally: 91 XCTest and 49 Swift Testing cases, 241 translated en/ja UI strings, 21 cards/photos and 20 Typecast MP3, 26 server contract cases, and 6 release audit cases. The iPhone 16 simulator suite passed **27/27 UI cases**, and an unsigned Release simulator build including `AppIcon` passed. After the `Info.plist` correction, a focused simulator launch test passed **1/1**. A separate unsigned build with a **test-only** HTTPS URL confirmed that `SIGN_ANALYSIS_BASE_URL` is present in the compiled `Info.plist` and the static audit reads it. That URL is not an operational service or live-smoke result. Without a real endpoint, the static release audit **fails closed** with `analysis_endpoint_invalid`.
 
 The learning snapshot and preferences use schema version 1. There is no earlier native snapshot schema to migrate. Corrupt or unsupported files preserve their original bytes and surface a recovery error; tests cover both. Startup photo cleanup preserves referenced personal photos and removes orphan photos; its relaunch test passes.
 
 ## Operational smoke and device gates
 
-After a trusted production HTTPS gateway is deployed and its private backend credentials are configured, set the Xcode build setting `SIGN_ANALYSIS_BASE_URL` to its `/v1/sign-analyses` URL. Rebuild the app, then run:
+After a trusted production HTTPS gateway is deployed and its private backend credentials are configured, set the Xcode build setting `SIGN_ANALYSIS_BASE_URL` to its `/v1/sign-analyses` URL. Rebuild the app, then audit the built `.app` and run the gateway smoke:
 
 ```sh
-SIGN_ANALYSIS_BASE_URL='https://YOUR-HOST/v1/sign-analyses' npm run release:audit
+xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
+  -configuration Release -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /private/tmp/signbysign-phase25-release \
+  CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+  SIGN_ANALYSIS_BASE_URL='https://YOUR-HOST/v1/sign-analyses' build
+SIGN_ANALYSIS_BASE_URL='https://YOUR-HOST/v1/sign-analyses' \
+  SIGN_ANALYSIS_APP_PATH='/private/tmp/signbysign-phase25-release/Build/Products/Release-iphonesimulator/SignBySign.app' \
+  npm run release:audit
 SIGN_ANALYSIS_SMOKE_URL='https://YOUR-HOST/v1/sign-analyses' \
   SIGN_ANALYSIS_GATEWAY_TOKEN='FROM_SECRET_STORE' \
   SIGN_ANALYSIS_SMOKE_IMAGE='/absolute/path/to/sign.jpg' npm run release:smoke

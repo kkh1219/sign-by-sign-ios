@@ -39,9 +39,12 @@ function validAppIcon(icon) {
     bytes[25] === 2);
 }
 
-export function auditReleaseInputs({ endpoint, strings, trackedPaths = [], sourceFiles = [], icon }) {
+export function auditReleaseInputs({ endpoint, bundledEndpoint, bundledIconName,
+  strings, trackedPaths = [], sourceFiles = [], icon }) {
   const issues = [];
   if (!validEndpoint(endpoint)) issues.push('analysis_endpoint_invalid');
+  if (!validEndpoint(bundledEndpoint) || bundledEndpoint !== endpoint) issues.push('built_endpoint_mismatch');
+  if (bundledIconName !== 'AppIcon') issues.push('built_app_icon_missing');
   if (!completePrivacyCopy(strings)) issues.push('privacy_copy_incomplete');
   if (!validAppIcon(icon)) issues.push('app_icon_invalid');
   if (trackedPaths.some(path => /(^|\/)\.env($|\.)|\.(p12|p8|pem|key)$/i.test(path) && path !== '.env.example')) {
@@ -67,8 +70,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     icon = { manifest: JSON.parse(readFileSync(resolve(directory, 'Contents.json'), 'utf8')),
       bytes: readFileSync(resolve(directory, 'AppIcon.png')) };
   } catch { /* A missing icon is reported by the audit result. */ }
+  const appPath = process.env.SIGN_ANALYSIS_APP_PATH;
+  const plist = appPath ? resolve(appPath, 'Info.plist') : null;
+  const readPlistValue = key => {
+    if (!plist) return null;
+    try { return execFileSync('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, plist],
+      { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); }
+    catch { return null; }
+  };
   const issues = auditReleaseInputs({
-    endpoint: process.env.SIGN_ANALYSIS_BASE_URL, strings, trackedPaths: paths, sourceFiles, icon
+    endpoint: process.env.SIGN_ANALYSIS_BASE_URL,
+    bundledEndpoint: readPlistValue('SIGN_ANALYSIS_BASE_URL'),
+    bundledIconName: readPlistValue('CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName'),
+    strings, trackedPaths: paths, sourceFiles, icon
   });
   if (issues.length) {
     process.stderr.write(`Release audit failed: ${issues.join(', ')}\n`);

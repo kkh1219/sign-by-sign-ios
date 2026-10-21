@@ -26,6 +26,7 @@ const icon = { manifest: { images: [{ filename: 'AppIcon.png', idiom: 'universal
   platform: 'ios', size: '1024x1024' }] }, bytes: iconBytes };
 
 const valid = { endpoint: 'https://signs.signbysign.app/v1/sign-analyses', strings,
+  bundledEndpoint: 'https://signs.signbysign.app/v1/sign-analyses', bundledIconName: 'AppIcon',
   trackedPaths: ['native/SignBySign/SignBySignApp.swift'], sourceFiles: [], icon };
 
 test('release audit accepts a configured HTTPS gateway and localized disclosure', () => {
@@ -44,6 +45,13 @@ test('release audit catches missing privacy copy in either language', () => {
   const missing = structuredClone(strings);
   delete missing.strings['capture.analysisConsent'].localizations.ja;
   assert.ok(auditReleaseInputs({ ...valid, strings: missing }).includes('privacy_copy_incomplete'));
+});
+
+test('release audit rejects a missing or stale built app configuration', () => {
+  for (const bundledEndpoint of [null, '', 'https://old.signbysign.app/v1/sign-analyses']) {
+    assert.ok(auditReleaseInputs({ ...valid, bundledEndpoint }).includes('built_endpoint_mismatch'));
+  }
+  assert.ok(auditReleaseInputs({ ...valid, bundledIconName: null }).includes('built_app_icon_missing'));
 });
 
 test('release audit catches tracked credentials without printing their value', () => {
