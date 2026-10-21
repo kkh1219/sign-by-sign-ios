@@ -110,6 +110,7 @@ struct CaptureDraftView: View {
                     Text("capture.analysisSuggestion").font(SignType.caption)
                         .foregroundStyle(theme.muted.color)
                     Text(analysisResult.korean).font(SignType.heading)
+                        .koreanSpeech(analysisResult.korean)
                     let language: AppLanguage = locale.identifier.hasPrefix("ja") ? .ja : .en
                     if let meaning = analysisResult.localized[language] {
                         Text(meaning.meaning).font(SignType.body)

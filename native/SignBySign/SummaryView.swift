@@ -122,6 +122,7 @@ private struct FlowPreview: View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(cards) { card in
                 Text(card.korean)
+                    .koreanSpeech(card.korean)
                     .font(SignType.label)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)

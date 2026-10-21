@@ -130,7 +130,7 @@ struct ExplanationView: View {
                 }
                 Text(value.card.korean)
                     .font(SignType.title)
-                    .accessibilityIdentifier("explanation.korean")
+                    .koreanSpeech(value.card.korean, identifier: "explanation.korean")
                 if let place = value.place {
                     Label(place, systemImage: "mappin.circle.fill")
                         .font(SignType.caption)

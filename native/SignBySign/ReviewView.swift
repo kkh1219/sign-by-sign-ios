@@ -85,6 +85,7 @@ struct ReviewView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(item.card.korean).font(SignType.label)
+                        .koreanSpeech(item.card.korean)
                     let displayMeaning = item.meaning.flatMap {
                         $0.status == .missing ? nil : $0.meaning
                     }

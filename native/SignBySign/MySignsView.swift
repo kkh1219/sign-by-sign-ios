@@ -90,6 +90,7 @@ struct MySignsView: View {
                         photo(card)
                             .frame(maxHeight: 390)
                         Text(card.korean).font(SignType.title)
+                            .koreanSpeech(card.korean)
                         if let meaning = card.meaning(for: language), meaning.status != .missing {
                             Text(meaning.meaning).font(SignType.heading)
                             if meaning.status == .aiDraft {
@@ -185,6 +186,7 @@ struct MySignsView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 5) {
                 Text(card.korean).font(SignType.label)
+                    .koreanSpeech(card.korean)
                 let meaning = card.meaning(for: language)
                 let displayMeaning = meaning.flatMap { $0.status == .missing ? nil : $0.meaning }
                 Text(displayMeaning ?? AppLocalization.string("mySigns.meaningPending", locale: locale))

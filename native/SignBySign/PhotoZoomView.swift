@@ -24,6 +24,7 @@ struct PhotoZoomView: View {
                 .accessibilityIdentifier("zoom.close")
                 Spacer()
                 Text(card.korean)
+                    .koreanSpeech(card.korean)
                     .font(.headline)
                     .foregroundStyle(.white)
                     .lineLimit(1)

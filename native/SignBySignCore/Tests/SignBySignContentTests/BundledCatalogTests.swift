@@ -154,19 +154,25 @@ import SignBySignCore
     let files = try FileManager.default.contentsOfDirectory(at: appDirectory,
                                                             includingPropertiesForKeys: nil)
         .filter { $0.pathExtension == "swift" && $0.lastPathComponent != "DesignSystemPreview.swift" }
-    let pattern = #"(?:Text|Button|SignPrimaryButton|SignSecondaryButton|TextField|Label|\.alert|\.confirmationDialog|\.navigationTitle)\(\s*"([a-zA-Z]+\.[A-Za-z0-9.]+)""#
+    let pattern = #"(?:Text|Button|SignPrimaryButton|SignSecondaryButton|TextField|Label|LocalizedStringKey|AppLocalization\.string|\.alert|\.confirmationDialog|\.navigationTitle)\(\s*"([a-zA-Z]+\.[A-Za-z0-9.]+)"|key:\s*"([a-zA-Z]+\.[A-Za-z0-9.]+)""#
     let regex = try NSRegularExpression(pattern: pattern)
     let catalog = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: appStringCatalogURL())) as? [String: Any])
     let strings = try #require(catalog["strings"] as? [String: Any])
+    var referencedKeys: Set<String> = []
     for file in files {
         let source = try String(contentsOf: file)
         let range = NSRange(source.startIndex..<source.endIndex, in: source)
         for match in regex.matches(in: source, range: range) {
-            let keyRange = try #require(Range(match.range(at: 1), in: source))
+            let captured = match.range(at: 1).location == NSNotFound ? 2 : 1
+            let keyRange = try #require(Range(match.range(at: captured), in: source))
             let key = String(source[keyRange])
+            referencedKeys.insert(key)
             #expect(strings[key] != nil, "\(file.lastPathComponent) references missing key \(key)")
         }
     }
+    #expect(referencedKeys.contains("settings.version"))
+    #expect(referencedKeys.contains("study.signPosition"))
+    #expect(referencedKeys.contains("home.allInFocus"))
 }
 
 @Test func signCountersReadNaturallyAtZeroOneAndTwentyOne() throws {
