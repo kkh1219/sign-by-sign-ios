@@ -145,6 +145,7 @@ struct MySignsView: View {
                 .navigationTitle(Text("mySigns.detailTitle"))
                 .toolbar { ToolbarItem(placement: .confirmationAction) {
                     Button("common.close") { selectedCard = nil }
+                        .disabled(isBusy)
                 } }
                 .alert("mySigns.deleteConfirmTitle", isPresented: $showDeleteConfirmation) {
                     Button("common.cancel", role: .cancel) {}
@@ -264,7 +265,9 @@ struct MySignsView: View {
         defer { isBusy = false }
         do {
             let outcome = try await deleteSign.execute(cardID: cardID)
-            if case .deleted(_, let pending) = outcome { photoCleanupPending = pending }
+            if case .deleted(_, let pending) = outcome {
+                photoCleanupPending = photoCleanupPending || pending
+            }
             cards?.removeAll { $0.id == cardID }
             selectedCard = nil
             onDeleted(cardID)
