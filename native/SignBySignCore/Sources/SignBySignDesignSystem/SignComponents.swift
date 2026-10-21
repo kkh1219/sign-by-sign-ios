@@ -235,11 +235,27 @@ public struct SignModalSurface<Content: View>: View {
 }
 
 public struct SignPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
-            .animation(.easeOut(duration: 0.16), value: configuration.isPressed)
+        let motion = SignMotionPolicy(reduceMotion: reduceMotion)
+        return configuration.label
+            .scaleEffect(configuration.isPressed ? motion.pressedScale : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: configuration.isPressed)
+    }
+}
+
+public struct SignMotionPolicy: Sendable {
+    public let reduceMotion: Bool
+
+    public init(reduceMotion: Bool) { self.reduceMotion = reduceMotion }
+
+    public var pressedScale: CGFloat { reduceMotion ? 1 : 0.96 }
+    public var cardExitDuration: Double { reduceMotion ? 0 : 0.22 }
+    public var cardExitDelay: Double { reduceMotion ? 0 : 0.23 }
+    public func cardRotationDegrees(horizontal: Double) -> Double {
+        reduceMotion ? 0 : horizontal / 25
     }
 }

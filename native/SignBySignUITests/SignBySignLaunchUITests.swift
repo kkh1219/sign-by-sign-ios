@@ -726,6 +726,56 @@ final class SignBySignLaunchUITests: XCTestCase {
         attachScreenshot(of: app, named: "Large text")
     }
 
+    func testLargeTextCanStartAndAnswerWithoutSwiping() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ui-testing-reset", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["onboarding.start"].isHittable)
+        app.buttons["onboarding.start"].tap()
+        XCTAssertTrue(app.buttons["home.focus.must_know"].waitForExistence(timeout: 5))
+        for _ in 0..<4 where !app.buttons["home.focus.must_know"].isHittable {
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        XCTAssertTrue(app.buttons["home.focus.must_know"].isHittable)
+        XCTAssertTrue(app.buttons["home.practice"].isHittable)
+        app.buttons["home.practice"].tap()
+        XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.buttons["study.action.review"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["study.action.review"].isHittable)
+        XCTAssertTrue(app.buttons["study.action.known"].isHittable)
+        app.buttons["study.action.review"].tap()
+        XCTAssertTrue(app.buttons["explanation.advance"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["explanation.advance"].isHittable)
+        app.buttons["explanation.advance"].tap()
+        XCTAssertTrue(app.buttons["study.action.known"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["study.action.known"].isHittable)
+    }
+
+    func testFullMustKnowSessionCanFinishWithButtonsOnly() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+
+        let position = app.staticTexts["session.currentProgress"]
+        for index in 1...8 {
+            let current = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Sign \(index) of 8"), object: position
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [current], timeout: 5), .completed)
+            let known = app.buttons["study.action.known"]
+            XCTAssertTrue(known.isHittable)
+            known.tap()
+        }
+        XCTAssertTrue(app.staticTexts["summary.title"].waitForExistence(timeout: 5))
+    }
+
     private func attachScreenshot(of app: XCUIApplication, named name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name

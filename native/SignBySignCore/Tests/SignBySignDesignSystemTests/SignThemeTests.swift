@@ -34,4 +34,18 @@ final class SignThemeTests: XCTestCase {
         XCTAssertEqual(SignMetrics.cardCornerRadius, 28)
         XCTAssertEqual(SignMetrics.roundActionDiameter, 58)
     }
+
+    func testReducedMotionRemovesPressAndCardTransitionEffects() {
+        let regular = SignMotionPolicy(reduceMotion: false)
+        XCTAssertEqual(regular.pressedScale, 0.96)
+        XCTAssertEqual(regular.cardExitDuration, 0.22)
+        XCTAssertEqual(regular.cardExitDelay, 0.23)
+        XCTAssertEqual(regular.cardRotationDegrees(horizontal: 50), 2)
+
+        let reduced = SignMotionPolicy(reduceMotion: true)
+        XCTAssertEqual(reduced.pressedScale, 1)
+        XCTAssertEqual(reduced.cardExitDuration, 0)
+        XCTAssertEqual(reduced.cardExitDelay, 0)
+        XCTAssertEqual(reduced.cardRotationDegrees(horizontal: 50), 0)
+    }
 }

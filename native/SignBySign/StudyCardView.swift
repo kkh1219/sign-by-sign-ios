@@ -4,6 +4,7 @@ import SignBySignDesignSystem
 
 struct StudyCardView: View {
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let theme: SignTheme
     let session: StudySession
     let loadDeck: LoadStudyDeck
@@ -152,7 +153,8 @@ struct StudyCardView: View {
                         }
                     }
                     .offset(x: dragX, y: dragY * 0.15)
-                    .rotationEffect(.degrees(Double(dragX / 25)))
+                    .rotationEffect(.degrees(SignMotionPolicy(reduceMotion: reduceMotion)
+                        .cardRotationDegrees(horizontal: Double(dragX))))
                     .contentShape(Rectangle())
                     .onTapGesture { if !isAnswering { onZoom(deck.current) } }
                     .gesture(
@@ -240,11 +242,14 @@ struct StudyCardView: View {
         Task { @MainActor in
             do {
                 let outcome = try await onAnswer(decision)
-                withAnimation(.easeOut(duration: 0.22)) {
-                    dragX = decision == .review ? -650 : 650
-                    dragY = 0
+                let motion = SignMotionPolicy(reduceMotion: reduceMotion)
+                if motion.cardExitDuration > 0 {
+                    withAnimation(.easeOut(duration: motion.cardExitDuration)) {
+                        dragX = decision == .review ? -650 : 650
+                        dragY = 0
+                    }
+                    try? await Task.sleep(for: .seconds(motion.cardExitDelay))
                 }
-                try? await Task.sleep(for: .milliseconds(230))
                 dragX = 0
                 dragY = 0
                 isAnswering = false
@@ -258,9 +263,14 @@ struct StudyCardView: View {
     }
 
     private func resetDrag() {
-        withAnimation(.spring(response: 0.32, dampingFraction: 0.72)) {
+        if reduceMotion {
             dragX = 0
             dragY = 0
+        } else {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.72)) {
+                dragX = 0
+                dragY = 0
+            }
         }
     }
 
