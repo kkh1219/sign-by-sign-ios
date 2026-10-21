@@ -7,6 +7,9 @@
     "dev:web": "node scripts/web-server.mjs",
     "server:sign-analyses": "node server/main.mjs",
     "test:server": "node --test server/*.test.mjs",
+    "test:release-audit": "node --test scripts/release-audit.test.mjs",
+    "release:audit": "node scripts/release-audit.mjs",
+    "release:smoke": "node server/smoke.mjs",
     "build:ios": "node scripts/build-mobile.mjs",
     "sync:ios": "npm run build:ios && cap sync ios",
     "open:ios": "cap open ios"
