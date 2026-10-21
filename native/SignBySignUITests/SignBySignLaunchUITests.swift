@@ -25,6 +25,11 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(app.buttons["tab.learn"].label, "学ぶ")
         XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        let progress = app.descendants(matching: .any)["study.progressBar"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.label, "学習の進み具合")
     }
 
     func testOnboardingPersistsOnlyAfterStart() {
@@ -149,7 +154,8 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sessionSetup.choice.20"].isSelected)
         app.buttons["shell.dismiss"].tap()
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["home.resume"].label.contains("1 / 10"))
+        XCTAssertTrue(app.buttons["home.resume"].label.contains("Sign 1 of 10"),
+                      app.buttons["home.resume"].label)
         app.terminate()
         app.launchArguments = []
         app.launch()
@@ -745,6 +751,9 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
         app.buttons["sessionSetup.start"].tap()
         XCTAssertTrue(app.buttons["study.action.review"].waitForExistence(timeout: 5))
+        let progress = app.descendants(matching: .any)["study.progressBar"]
+        XCTAssertEqual(progress.label, "Study progress")
+        XCTAssertEqual(progress.value as? String, "0%")
         XCTAssertTrue(app.buttons["study.action.review"].isHittable)
         XCTAssertTrue(app.buttons["study.action.known"].isHittable)
         app.buttons["study.action.review"].tap()

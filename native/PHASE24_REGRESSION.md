@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 학습 진입, 장수 선택, 스와이프, 설명, 복습, 재개 | `SignBySignLaunchUITests`의 홈·세션·설명·복습 테스트 | 작은/큰 iPhone에서 한 손 조작감 |
 | 손동작 없는 전체 학습 | `testFullMustKnowSessionCanFinishWithButtonsOnly` | VoiceOver 켠 상태에서 버튼 순서와 포커스 이동 |
+| 진행률의 VoiceOver 이름 | 큰 글씨 UI 테스트의 영어 이름, 일본어 실행 UI 테스트의 일본어 이름 | 실기기 음성 낭독 순서 |
 | 큰 글씨와 작은 화면 | iPhone SE, 접근성 XXXL `testLargeTextCanStartAndAnswerWithoutSwiping` | 화면별 줄바꿈과 모달의 실제 가독성 |
 | 밝음/어두움, 영어/일본어 | 테마·언어 UI 테스트, 디자인 시스템 대비 테스트, 21장 현지화/자산 검사 | 양 언어 원어민 검수와 실기기 색 대비 |
 | 움직임 줄이기 | `SignThemeTests.testReducedMotionRemovesPressAndCardTransitionEffects` | iOS 설정을 켠 상태에서 전환 체감 |

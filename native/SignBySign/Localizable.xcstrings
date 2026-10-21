@@ -94,6 +94,7 @@
     "sessionSetup.error.changed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The available signs changed. Go back and choose again."}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板が変わりました。戻って選び直してください。"}}}},
     "study.progressCompact.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%1$lld/%2$lld sign"}},"ja":{"stringUnit":{"state":"translated","value":"%1$lld／%2$lld枚"}}}},
     "study.progressCompact" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%1$lld/%2$lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"%1$lld／%2$lld枚"}}}},
+    "study.progressLabel" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Study progress"}},"ja":{"stringUnit":{"state":"translated","value":"学習の進み具合"}}}},
     "study.signPosition" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sign %1$lld of %2$lld"}},"ja":{"stringUnit":{"state":"translated","value":"%2$lld枚中%1$lld枚目"}}}},
     "study.cardHint" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Tap to zoom · Swipe left to learn · Right if you know"}},"ja":{"stringUnit":{"state":"translated","value":"写真をタップして拡大 · 左へスワイプで復習 · わかれば右へ"}}}},
     "study.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},

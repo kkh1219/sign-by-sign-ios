@@ -85,6 +85,7 @@ struct StudyCardView: View {
                 Color.clear.frame(width: 44, height: 44)
             }
             SignProgressBar(progress: Double(session.index) / Double(session.cardIDs.count), theme: theme)
+                .accessibilityLabel(Text("study.progressLabel"))
                 .accessibilityIdentifier("study.progressBar")
         }
     }
