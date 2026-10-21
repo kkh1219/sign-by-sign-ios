@@ -8,7 +8,7 @@
     "sale": {"meaning":"Sale / discount","context":"A price reduction is available here.","place":"Myeongdong · Seoul"},
     "checkin": {"meaning":"Check-in","context":"Go here when you arrive at your hotel.","place":"Haeundae · Busan"},
     "transfer": {"meaning":"Transfer","context":"Follow this sign to change trains or lines.","place":"Jongno · Seoul"},
-    "open": {"meaning":"Open","context":"This shop or restaurant is open for business.","place":"Hongdae · Seoul"},
+    "open": {"meaning":"Open for business","context":"This shop or restaurant is open for business.","place":"Hongdae · Seoul"},
     "restroom": {"meaning":"Restroom","context":"Follow this sign to find a toilet.","place":"Gwangjang Market · Seoul"},
     "nosmoking": {"meaning":"No-smoking area","context":"Do not smoke in this public park area.","place":"Han River park · Seoul"},
     "slippery": {"meaning":"Caution: slippery","context":"Walk carefully because the floor may be slippery.","place":"Ikseon-dong · Seoul"},
@@ -20,7 +20,7 @@
     "traditionaltea": {"meaning":"Traditional tea","context":"Find Korean tea served in a traditional style.","place":"Insadong · Seoul"},
     "noodles": {"meaning":"Knife-cut noodles","context":"Order a bowl of Korean handmade noodle soup here.","place":"Gwangjang Market · Seoul"},
     "fishmarket": {"meaning":"Fish market","context":"Explore stalls selling fresh seafood.","place":"Jagalchi · Busan"},
-    "beach": {"meaning":"Beach","context":"This sign points toward a public swimming beach.","place":"Haeundae · Busan"},
+    "beach": {"meaning":"Swimming beach","context":"Follow the arrow to a beach where you can swim.","place":"Haeundae · Busan"},
     "busstop": {"meaning":"Bus stop","context":"Wait here for a local bus.","place":"Jeju coast"}
   }
 }

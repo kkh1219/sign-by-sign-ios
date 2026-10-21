@@ -39,7 +39,9 @@ struct HomeView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text("home.continueSession").font(SignType.label)
-                                    Text("\(session.index + 1) / \(session.cardIDs.count)")
+                                    Text(AppLocalization.position(session.index + 1,
+                                                                  total: session.cardIDs.count,
+                                                                  key: "study.signPosition", locale: locale))
                                         .font(SignType.caption)
                                         .foregroundStyle(theme.muted.color)
                                 }

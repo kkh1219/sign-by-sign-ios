@@ -3,6 +3,7 @@ import SignBySignCore
 import SignBySignDesignSystem
 
 struct AppShellView: View {
+    @Environment(\.locale) private var locale
     let theme: SignTheme
     let homeHeroPhotoURL: URL?
     let loadAppSettings: LoadAppSettings
@@ -252,7 +253,9 @@ struct AppShellView: View {
                 .font(SignType.title)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if navigation.currentScreen == .card, let activeSession {
-                Text("\(activeSession.index + 1) / \(activeSession.cardIDs.count)")
+                Text(AppLocalization.position(activeSession.index + 1,
+                                              total: activeSession.cardIDs.count,
+                                              key: "study.signPosition", locale: locale))
                     .accessibilityIdentifier("session.currentProgress")
             }
             Spacer()

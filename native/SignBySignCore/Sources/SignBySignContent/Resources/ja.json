@@ -2,13 +2,13 @@
   "languageTag": "ja",
   "cards": {
     "exit": {"meaning":"出口","context":"駅や建物から外に出るとき、この表示の方向へ進みます。","place":"明洞・ソウル"},
-    "takeout": {"meaning":"持ち帰りできます","context":"店内で食べずに、飲み物や料理を持ち帰りたいときに使えます。","place":"聖水・ソウル"},
+    "takeout": {"meaning":"持ち帰りできます","context":"この店では、料理や飲み物を持ち帰りで注文できます。","place":"聖水・ソウル"},
     "pharmacy": {"meaning":"薬局","context":"旅行中に薬が必要になったら、この表示を探しましょう。","place":"明洞・ソウル"},
     "noentry": {"meaning":"立入禁止","context":"この先には入れません。別の入口や通路を探してください。","place":"北村・ソウル"},
     "sale": {"meaning":"割引","context":"表示のある商品は、通常より安い価格で買えることがあります。","place":"明洞・ソウル"},
     "checkin": {"meaning":"チェックイン","context":"宿に着いたら、ここで受付を済ませます。","place":"海雲台・釜山"},
     "transfer": {"meaning":"乗り換え","context":"地下鉄で別の路線に移るとき、この案内に従って進みます。","place":"鍾路・ソウル"},
-    "open": {"meaning":"営業中","context":"お店や飲食店が今、利用できることを示します。","place":"弘大・ソウル"},
+    "open": {"meaning":"営業中","context":"お店や飲食店が営業しています。入店できます。","place":"弘大・ソウル"},
     "restroom": {"meaning":"トイレ","context":"トイレを探すときは、この表示の方向へ進みます。","place":"広蔵市場・ソウル"},
     "nosmoking": {"meaning":"禁煙エリア","context":"この区域ではたばこを吸えません。","place":"漢江公園・ソウル"},
     "slippery": {"meaning":"滑りやすいので注意","context":"床や路面が滑るおそれがあります。足元に気をつけてください。","place":"益善洞・ソウル"},
@@ -20,7 +20,7 @@
     "traditionaltea": {"meaning":"伝統茶","context":"韓国ならではのお茶を飲める店の目印です。","place":"仁寺洞・ソウル"},
     "noodles": {"meaning":"カルグクス","context":"手打ち麺を温かいスープで食べる韓国料理です。","place":"広蔵市場・ソウル"},
     "fishmarket": {"meaning":"魚市場","context":"魚や貝などの海産物を扱う市場です。","place":"チャガルチ・釜山"},
-    "beach": {"meaning":"海水浴場","context":"海で泳げる公共のビーチを示す案内です。","place":"海雲台・釜山"},
+    "beach": {"meaning":"海水浴場","context":"矢印の先に、海水浴を楽しめる浜辺があります。","place":"海雲台・釜山"},
     "busstop": {"meaning":"バス停","context":"路線バスに乗るときは、ここで待ちます。","place":"済州島の海岸"}
   }
 }

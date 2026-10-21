@@ -94,19 +94,26 @@ struct StudyCardView: View {
                 Text(groupTitle(deck.current.category.group))
                     .font(SignType.label)
                 Spacer()
-                Text("\(deck.position)/\(deck.total) ✨")
+                Text(AppLocalization.position(deck.position, total: deck.total,
+                                              key: "study.progressCompact", locale: locale))
                     .font(SignType.caption)
                     .foregroundStyle(theme.selectedText.color)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityLabel(Text(AppLocalization.position(
+                        deck.position, total: deck.total, key: "study.signPosition", locale: locale)))
+                    .accessibilityIdentifier("study.progressCompact")
             }
-            HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 5) {
                 if let place = deck.current.place(for: deck.language) {
                     Label(place, systemImage: "mappin.circle.fill")
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(categorySymbol(deck.current.category))
-                Text(categoryTitle(deck.current.category))
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    Text(categorySymbol(deck.current.category))
+                    Text(categoryTitle(deck.current.category))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .font(SignType.caption)
             .foregroundStyle(theme.ink.color)

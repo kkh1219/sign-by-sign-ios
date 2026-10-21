@@ -10,11 +10,17 @@ enum AppLocalization {
     }
 
     static func count(_ value: Int, key: String, locale: Locale) -> String {
-        String(format: string(key, locale: locale), locale: locale, Int64(value))
+        let oneKey = "\(key).one"
+        let singular = string(oneKey, locale: locale)
+        let format = value == 1 && singular != oneKey ? singular : string(key, locale: locale)
+        return String(format: format, locale: locale, Int64(value))
     }
 
     static func position(_ position: Int, total: Int, key: String, locale: Locale) -> String {
-        String(format: string(key, locale: locale), locale: locale,
+        let oneKey = "\(key).one"
+        let singular = string(oneKey, locale: locale)
+        let format = total == 1 && singular != oneKey ? singular : string(key, locale: locale)
+        return String(format: format, locale: locale,
                Int64(position), Int64(total))
     }
 }

@@ -48,6 +48,33 @@ import SignBySignCore
     #expect(cards.first { $0.id == "takeout" }?.meaning(for: .ja)?.meaning == "持ち帰りできます")
 }
 
+@Test func allBundledExplanationsLoadOfflineInBothLanguages() async throws {
+    let catalog = BundledCatalogRepository.bundled()
+    let cards = try await catalog.loadBundledCards()
+    let learning = OfflineLearningRepository()
+    for language in AppLanguage.allCases {
+        let loader = LoadExplanation(catalog: catalog, learning: learning,
+                                     preferences: OfflineLanguagePreferences(language: language))
+        for card in cards {
+            let explanation = try await loader.execute(mode: .readOnly(card.id))
+            #expect(explanation.card.id == card.id)
+            #expect(explanation.language == language)
+            #expect(explanation.meaning?.status == .curated)
+            #expect(explanation.meaning?.meaning == card.meanings[language]?.meaning)
+            #expect(explanation.place == card.places?[language])
+        }
+    }
+}
+
+@Test func ambiguousSignMeaningsNameTheTravelerAction() async throws {
+    let cards = try await BundledCatalogRepository.bundled().loadBundledCards()
+    let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+    #expect(byID["open"]?.meaning(for: .en)?.meaning == "Open for business")
+    #expect(byID["beach"]?.meaning(for: .en)?.meaning == "Swimming beach")
+    #expect(byID["noentry"]?.meaning(for: .ja)?.meaning == "立入禁止")
+    #expect(byID["takeout"]?.meaning(for: .ja)?.meaning == "持ち帰りできます")
+}
+
 @Test func everyBundledPhotoAndAudioReferenceResolves() async throws {
     let repository = BundledCatalogRepository.bundled()
     let cards = try await repository.loadBundledCards()
@@ -119,7 +146,59 @@ import SignBySignCore
 }
 
 @Test func appStringCatalogHasEnglishAndJapaneseWithoutEmptyValues() throws {
-        #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) == 231)
+    #expect(try UIStringCatalogValidator.validate(at: appStringCatalogURL()) >= 231)
+}
+
+@Test func everyLiteralUIStringKeyUsedByViewsExistsInBothLanguages() throws {
+    let appDirectory = appStringCatalogURL().deletingLastPathComponent()
+    let files = try FileManager.default.contentsOfDirectory(at: appDirectory,
+                                                            includingPropertiesForKeys: nil)
+        .filter { $0.pathExtension == "swift" && $0.lastPathComponent != "DesignSystemPreview.swift" }
+    let pattern = #"(?:Text|Button|SignPrimaryButton|SignSecondaryButton|TextField|Label|\.alert|\.confirmationDialog|\.navigationTitle)\(\s*"([a-zA-Z]+\.[A-Za-z0-9.]+)""#
+    let regex = try NSRegularExpression(pattern: pattern)
+    let catalog = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: appStringCatalogURL())) as? [String: Any])
+    let strings = try #require(catalog["strings"] as? [String: Any])
+    for file in files {
+        let source = try String(contentsOf: file)
+        let range = NSRange(source.startIndex..<source.endIndex, in: source)
+        for match in regex.matches(in: source, range: range) {
+            let keyRange = try #require(Range(match.range(at: 1), in: source))
+            let key = String(source[keyRange])
+            #expect(strings[key] != nil, "\(file.lastPathComponent) references missing key \(key)")
+        }
+    }
+}
+
+@Test func signCountersReadNaturallyAtZeroOneAndTwentyOne() throws {
+    let root = try #require(JSONSerialization.jsonObject(
+        with: Data(contentsOf: appStringCatalogURL())) as? [String: Any])
+    let entries = try #require(root["strings"] as? [String: Any])
+    func formatted(_ key: String, language: String, count: Int) throws -> String {
+        let selectedKey = count == 1 ? "\(key).one" : key
+        let entry = try #require(entries[selectedKey] as? [String: Any])
+        let localizations = try #require(entry["localizations"] as? [String: Any])
+        let localized = try #require(localizations[language] as? [String: Any])
+        let unit = try #require(localized["stringUnit"] as? [String: Any])
+        let format = try #require(unit["value"] as? String)
+        return String(format: format, locale: Locale(identifier: language), Int64(count))
+    }
+    #expect(try formatted("mySigns.count", language: "en", count: 0) == "0 signs collected")
+    #expect(try formatted("mySigns.count", language: "en", count: 1) == "1 sign collected")
+    #expect(try formatted("mySigns.count", language: "en", count: 21) == "21 signs collected")
+    #expect(try formatted("sessionSetup.all", language: "en", count: 1) == "All 1 sign")
+    #expect(try formatted("mySigns.count", language: "ja", count: 1) == "集めた看板 1 枚")
+    #expect(try formatted("mySigns.count", language: "ja", count: 21) == "集めた看板 21 枚")
+}
+
+private actor OfflineLearningRepository: LearningRepository {
+    func load() -> LearningSnapshot { LearningSnapshot() }
+    func replace(with snapshot: LearningSnapshot) {}
+}
+
+private struct OfflineLanguagePreferences: PreferencesRepository {
+    let language: AppLanguage
+    func load() -> AppPreferences { AppPreferences(language: language) }
+    func replace(with preferences: AppPreferences) {}
 }
 
 private func appStringCatalogURL() -> URL {

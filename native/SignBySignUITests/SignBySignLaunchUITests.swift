@@ -356,6 +356,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["home.practice"].tap()
         app.buttons["sessionSetup.start"].tap()
         XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "Sign 1 of 8")
         app.buttons["shell.dismiss"].tap()
         app.buttons["tab.settings"].tap()
         XCTAssertTrue(app.buttons["settings.theme.night"].waitForExistence(timeout: 5))
@@ -366,6 +367,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
         app.buttons["home.resume"].tap()
         XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "8枚中1枚目")
+        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "8枚中1枚目")
         app.buttons["shell.dismiss"].tap()
         app.terminate()
         app.launchArguments = []
@@ -531,7 +533,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["capture.saveSign"].tap()
         XCTAssertTrue(app.staticTexts["mySigns.title"].waitForExistence(timeout: 10),
                       app.debugDescription)
-        XCTAssertTrue(app.staticTexts["1 signs collected"].exists)
+        XCTAssertTrue(app.staticTexts["1 sign collected"].exists)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'"))
             .firstMatch.exists)
 
@@ -539,7 +541,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.launchArguments = []
         app.launch()
         app.buttons["tab.mySigns"].tap()
-        XCTAssertTrue(app.staticTexts["1 signs collected"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["1 sign collected"].waitForExistence(timeout: 5))
         app.buttons["tab.learn"].tap()
         app.buttons["home.focus.all"].tap()
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "22 signs")
@@ -547,6 +549,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["mySigns.practice"].tap()
         XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["sessionSetup.choice.1"].exists)
+        XCTAssertTrue(app.buttons["sessionSetup.choice.1"].label.contains("All 1 sign"))
         app.buttons["shell.dismiss"].tap()
         let personalCard = app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'")).firstMatch
