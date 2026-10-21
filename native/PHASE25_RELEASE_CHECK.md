@@ -21,7 +21,7 @@ xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
   CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
 ```
 
-The first four checks passed locally: 91 XCTest and 49 Swift Testing cases, 241 translated en/ja UI strings, 21 cards/photos and 20 Typecast MP3, 26 server contract cases, and 6 release audit cases. The iPhone 16 simulator suite passed **27/27 UI cases**, and an unsigned Release simulator build including `AppIcon` passed. After the `Info.plist` correction, a focused simulator launch test passed **1/1**. A separate unsigned build with a **test-only** HTTPS URL confirmed that `SIGN_ANALYSIS_BASE_URL` is present in the compiled `Info.plist` and the static audit reads it. That URL is not an operational service or live-smoke result. Without a real endpoint, the static release audit **fails closed** with `analysis_endpoint_invalid`.
+The first four checks passed locally: 91 XCTest and 49 Swift Testing cases, 241 translated en/ja UI strings, 21 cards/photos and 20 Typecast MP3, 26 server contract cases, and 6 release audit cases. The iPhone 16 simulator suite passed **27/27 UI cases**; unsigned Release builds for both simulator and iPhone passed, including `AppIcon`. After the `Info.plist` correction, a focused simulator launch test passed **1/1**. A separate unsigned build with a **test-only** HTTPS URL confirmed that `SIGN_ANALYSIS_BASE_URL` is present in the compiled `Info.plist` and the static audit reads it. That URL is not an operational service or live-smoke result. Without a real endpoint, the static release audit **fails closed** with `analysis_endpoint_invalid`.
 
 The learning snapshot and preferences use schema version 1. There is no earlier native snapshot schema to migrate. Corrupt or unsupported files preserve their original bytes and surface a recovery error; tests cover both. Startup photo cleanup preserves referenced personal photos and removes orphan photos; its relaunch test passes.
 
@@ -48,7 +48,7 @@ The smoke verifies unauthenticated 401, authenticated invalid-photo 415, and an 
 ## Open release gates
 
 1. No operational HTTPS gateway URL exists yet. Production authentication, live AI result, TLS, and error-response smoke cannot be certified. The app deliberately shows analysis unavailable when no URL is configured.
-2. The connected iPhone currently reports Developer Mode disabled, and this Mac has no valid code-signing identity. Signed installation and real-device continuous learning/capture checks remain open.
+2. The connected iPhone is paired and Developer Mode is enabled. This Mac has no valid Apple Development code-signing identity or selected team. Signed installation and real-device continuous learning/capture checks remain open.
 3. Independent native-speaker signoff of all English/Japanese learning explanations remains open from Phase 23.
 
 Do not approve an App Store candidate until these gates pass. Secret values and photographed content should not be copied into this record.
