@@ -36,6 +36,9 @@ struct SignBySignApp: App {
                            offlineTextCandidates: composition.offlineTextCandidates,
                            personalPhotoStorage: composition.personalPhotoStorage,
                            loadPersonalSigns: composition.loadPersonalSigns,
+                           editPersonalSign: composition.editPersonalSign,
+                           deletePersonalSign: composition.deletePersonalSign,
+                           cleanupOrphanedPersonalPhotos: composition.cleanupOrphanedPersonalPhotos,
                            completeOnboarding: composition.completeOnboarding,
                            onboardingPhotoURL: composition.onboardingPhotoURL,
                            homeHeroPhotoURL: composition.homeHeroPhotoURL,
@@ -68,6 +71,9 @@ private struct LaunchView: View {
     let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
+    let editPersonalSign: EditPersonalSign
+    let deletePersonalSign: DeletePersonalSign
+    let cleanupOrphanedPersonalPhotos: CleanupOrphanedPersonalPhotos
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
     let homeHeroPhotoURL: URL?
@@ -116,6 +122,9 @@ private struct LaunchView: View {
                                  offlineTextCandidates: offlineTextCandidates,
                                  personalPhotoStorage: personalPhotoStorage,
                                  loadPersonalSigns: loadPersonalSigns,
+                                 editPersonalSign: editPersonalSign,
+                                 deletePersonalSign: deletePersonalSign,
+                                 cleanupOrphanedPersonalPhotos: cleanupOrphanedPersonalPhotos,
                                  onSettingsChanged: { updated in
                                      appearance = updated.appearance
                                      language = updated.language
@@ -146,6 +155,7 @@ private struct LaunchView: View {
             do {
                 try await personalPhotoStorage.cleanupAbandonedDrafts()
                 let loadedDestination = try await loadInitialDestination.execute()
+                try? await cleanupOrphanedPersonalPhotos.execute()
                 let settings = try await loadAppSettings.execute()
                 appearance = settings.appearance
                 language = settings.language

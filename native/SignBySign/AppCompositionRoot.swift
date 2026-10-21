@@ -32,6 +32,9 @@ struct AppCompositionRoot {
     let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
+    let editPersonalSign: EditPersonalSign
+    let deletePersonalSign: DeletePersonalSign
+    let cleanupOrphanedPersonalPhotos: CleanupOrphanedPersonalPhotos
     let mediaLocator: StudyMediaLocator
     let pronunciationPlayer: any PronunciationPlaying
     let catalog: any CatalogRepository
@@ -79,6 +82,10 @@ struct AppCompositionRoot {
         } else {
             personalPhotoStorage = UnavailablePersonalPhotoStore()
         }
+        editPersonalSign = EditPersonalSign(learning: learning)
+        deletePersonalSign = DeletePersonalSign(learning: learning, photos: personalPhotoStorage)
+        cleanupOrphanedPersonalPhotos = CleanupOrphanedPersonalPhotos(
+            learning: learning, photos: personalPhotoStorage)
         preparePersonalPhoto = PreparePersonalPhoto(normalizer: UIImagePhotoNormalizer(),
                                                     storage: personalPhotoStorage,
                                                     idGenerator: idGenerator)
@@ -206,6 +213,7 @@ private actor UnavailablePersonalPhotoStore: PersonalPhotoStoring {
     func restoreDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
     func discardDraft(named name: String) throws { throw PersistenceError.storageUnavailable }
     func deletePhoto(named name: String) throws { throw PersistenceError.storageUnavailable }
+    func cleanupOrphanedPhotos(keeping names: Set<String>) throws { throw PersistenceError.storageUnavailable }
     func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/dev/null") }
     func photoURL(named name: String) -> URL { URL(fileURLWithPath: "/dev/null") }
     func cleanupAbandonedDrafts() throws { throw PersistenceError.storageUnavailable }

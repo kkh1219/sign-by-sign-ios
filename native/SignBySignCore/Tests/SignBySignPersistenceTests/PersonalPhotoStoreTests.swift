@@ -104,6 +104,41 @@ private let photoName = "00000000-0000-0000-0000-000000000123.jpg"
     #expect(!FileManager.default.fileExists(atPath: await photos.photoURL(named: photoName).path))
 }
 
+@Test func deletedPersonalSignAndPhotoStayRemovedAfterRelaunch() async throws {
+    let root = try photoRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let photos = FilePersonalPhotoStore(rootURL: root)
+    let learningURL = root.appendingPathComponent("learning.json")
+    let repository = FileLearningRepository(store: FileSnapshotDataStore(url: learningURL))
+    try await photos.stage(Data([1, 2, 3]), named: photoName)
+    let card = try await SavePersonalSign(
+        learning: repository, catalog: EmptyPersonalCatalog(), photos: photos,
+        idGenerator: FixedPersonalID(), clock: FixedPersonalClock()
+    ).execute(draft: PersonalPhotoDraft(fileName: photoName, previewData: Data([1, 2, 3])),
+              input: OfflineSignDraft(korean: "출구", meaning: "Exit", category: .transport),
+              language: .en, analysis: nil)
+    let outcome = try await DeletePersonalSign(learning: repository, photos: photos)
+        .execute(cardID: card.id)
+    #expect(outcome == .deleted(activeSessionEnded: false, photoCleanupPending: false))
+    let reopened = FileLearningRepository(store: FileSnapshotDataStore(url: learningURL))
+    #expect(try await reopened.load().personalCards.isEmpty)
+    #expect(!FileManager.default.fileExists(atPath: await photos.photoURL(named: photoName).path))
+}
+
+@Test func orphanPhotoCleanupPreservesReferencedPhotoAfterRelaunch() async throws {
+    let root = try photoRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let photos = FilePersonalPhotoStore(rootURL: root)
+    let other = "00000000-0000-0000-0000-000000000124.jpg"
+    try await photos.stage(Data([1]), named: photoName)
+    try await photos.commitDraft(named: photoName)
+    try await photos.stage(Data([2]), named: other)
+    try await photos.commitDraft(named: other)
+    try await photos.cleanupOrphanedPhotos(keeping: [photoName])
+    #expect(FileManager.default.fileExists(atPath: await photos.photoURL(named: photoName).path))
+    #expect(!FileManager.default.fileExists(atPath: await photos.photoURL(named: other).path))
+}
+
 private struct EmptyPersonalCatalog: CatalogRepository {
     func loadBundledCards() async throws -> [SignCard] { [] }
 }

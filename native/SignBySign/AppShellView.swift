@@ -15,6 +15,9 @@ struct AppShellView: View {
     let offlineTextCandidates: LoadOfflineTextCandidates
     let personalPhotoStorage: any PersonalPhotoStoring
     let loadPersonalSigns: LoadPersonalSigns
+    let editPersonalSign: EditPersonalSign
+    let deletePersonalSign: DeletePersonalSign
+    let cleanupOrphanedPersonalPhotos: CleanupOrphanedPersonalPhotos
     let onSettingsChanged: (AppPreferences) -> Void
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
@@ -95,8 +98,19 @@ struct AppShellView: View {
                 })
             } else if navigation.selectedTab == .mySigns {
                 MySignsView(theme: theme, loadSigns: loadPersonalSigns,
+                            editSign: editPersonalSign, deleteSign: deletePersonalSign,
+                            cleanupPhotos: cleanupOrphanedPersonalPhotos,
                             photoURL: { mediaLocator.photoURL(for: $0) },
-                            onCapture: { navigation.select(.capture) })
+                            onCapture: { navigation.select(.capture) },
+                            onPractice: { openSetup(.personal) },
+                            onDeleted: { id in
+                                if activeSession?.cardIDs.contains(id) == true { activeSession = nil }
+                                if preparedSession?.cardIDs.contains(id) == true {
+                                    preparedSession = nil
+                                }
+                                if detailCardID == id { detailCardID = nil }
+                                if zoomCard?.id == id { zoomCard = nil }
+                            })
             } else if navigation.selectedTab == .settings {
                 SettingsView(theme: theme, loadSettings: loadAppSettings,
                              changeSettings: changeAppSettings, resetHistory: resetLearningHistory,

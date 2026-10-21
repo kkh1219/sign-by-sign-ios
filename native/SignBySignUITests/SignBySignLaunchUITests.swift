@@ -543,6 +543,25 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["tab.learn"].tap()
         app.buttons["home.focus.all"].tap()
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "22 signs")
+        app.buttons["tab.mySigns"].tap()
+        app.buttons["mySigns.practice"].tap()
+        XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["sessionSetup.choice.1"].exists)
+        app.buttons["shell.dismiss"].tap()
+        let personalCard = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'")).firstMatch
+        personalCard.tap()
+        app.buttons["mySigns.delete"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.staticTexts["Exit"].exists)
+        app.buttons["mySigns.delete"].tap()
+        app.alerts.buttons["Delete sign"].tap()
+        XCTAssertTrue(app.staticTexts["Your collection starts outside."].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launch()
+        app.buttons["tab.mySigns"].tap()
+        XCTAssertTrue(app.staticTexts["Your collection starts outside."].waitForExistence(timeout: 5))
     }
 
     func testAISuggestionCanBeEditedAndOtherLanguageRemainsAIDraft() {
@@ -575,6 +594,18 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["settings.language.ja"].tap()
         app.buttons["tab.mySigns"].tap()
         XCTAssertTrue(app.staticTexts["AIの下書き・利用前に確認"].waitForExistence(timeout: 5))
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'"))
+            .firstMatch.tap()
+        app.buttons["mySigns.edit"].tap()
+        let japaneseMeaning = app.textFields["mySigns.meaningInput"]
+        XCTAssertTrue(japaneseMeaning.waitForExistence(timeout: 5))
+        japaneseMeaning.tap()
+        japaneseMeaning.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                                         count: (japaneseMeaning.value as? String ?? "").count) + "出口")
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["mySigns.saveChanges"].tap()
+        XCTAssertTrue(app.staticTexts["出口"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["AIの下書き・利用前に確認"].exists)
     }
 
     func testCancelingPhotoPickerReturnsToCaptureWithoutPreview() {

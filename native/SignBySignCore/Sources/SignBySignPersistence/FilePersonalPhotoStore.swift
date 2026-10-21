@@ -61,6 +61,16 @@ public actor FilePersonalPhotoStore: PersonalPhotoStoring {
         if files.fileExists(atPath: url.path) { try files.removeItem(at: url) }
     }
 
+    public func cleanupOrphanedPhotos(keeping names: Set<String>) throws {
+        let directory = rootURL.appendingPathComponent("photos", isDirectory: true)
+        guard files.fileExists(atPath: directory.path) else { return }
+        for url in try files.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
+            if !names.contains(url.lastPathComponent) {
+                try files.removeItem(at: url)
+            }
+        }
+    }
+
     public func draftURL(named name: String) -> URL {
         rootURL.appendingPathComponent("drafts", isDirectory: true).appendingPathComponent(name)
     }

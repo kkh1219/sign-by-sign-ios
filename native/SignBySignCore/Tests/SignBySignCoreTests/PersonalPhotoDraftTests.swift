@@ -89,6 +89,7 @@ private actor MemoryPhotoStorage: PersonalPhotoStoring {
     func restoreDraft(named name: String) throws {}
     func discardDraft(named name: String) throws { files.removeValue(forKey: name) }
     func deletePhoto(named name: String) throws { files.removeValue(forKey: name) }
+    func cleanupOrphanedPhotos(keeping names: Set<String>) {}
     func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }
     func photoURL(named name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }
     func cleanupAbandonedDrafts() throws { files.removeAll() }

@@ -15,6 +15,7 @@ public protocol PersonalPhotoStoring: Sendable {
     func restoreDraft(named name: String) async throws
     func discardDraft(named name: String) async throws
     func deletePhoto(named name: String) async throws
+    func cleanupOrphanedPhotos(keeping names: Set<String>) async throws
     func draftURL(named name: String) async -> URL
     func photoURL(named name: String) async -> URL
     func cleanupAbandonedDrafts() async throws

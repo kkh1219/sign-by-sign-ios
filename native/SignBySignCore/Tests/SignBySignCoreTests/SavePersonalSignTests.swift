@@ -214,6 +214,7 @@ private actor SavePhotoStore: PersonalPhotoStoring {
     }
     func discardDraft(named name: String) { draftNames.remove(name) }
     func deletePhoto(named name: String) { finalNames.remove(name) }
+    func cleanupOrphanedPhotos(keeping names: Set<String>) {}
     func draftURL(named name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }
     func photoURL(named name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }
     func cleanupAbandonedDrafts() {}
