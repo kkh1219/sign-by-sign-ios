@@ -6,7 +6,7 @@
     {"id":"pharmacy","categoryID":"health","korean":"약국","photo":"pharmacy.jpg","audio":"pharmacy.mp3","ordinal":3},
     {"id":"noentry","categoryID":"safety","korean":"출입 금지","photo":"noentry.jpg","audio":"noentry.mp3","ordinal":4},
     {"id":"sale","categoryID":"shopping","korean":"할인","photo":"sale.jpg","audio":"sale.mp3","ordinal":5},
-    {"id":"checkin","categoryID":"stay","korean":"체크인","photo":"checkin.jpg","audio":"checkin.mp3","ordinal":6},
+    {"id":"checkin","categoryID":"stay","korean":"체크인","photo":"checkin.jpg","photoFocus":{"scale":2.4,"x":0.6,"y":0.38},"audio":"checkin.mp3","ordinal":6},
     {"id":"transfer","categoryID":"transport","korean":"환승","photo":"transfer.jpg","audio":"transfer.mp3","ordinal":7},
     {"id":"open","categoryID":"restaurant","korean":"영업중","photo":"open.jpg","audio":"open.mp3","ordinal":8},
     {"id":"restroom","categoryID":"restroom","korean":"화장실","photo":"restroom.jpg","audio":"restroom.mp3","ordinal":9},

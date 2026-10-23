@@ -99,6 +99,32 @@ import SignBySignCore
     #expect(audioCount == 20)
 }
 
+@Test func checkinPhotoUsesAReadableCardFocusWithoutChangingItsOriginalPhoto() async throws {
+    let cards = try await BundledCatalogRepository.bundled().loadBundledCards()
+    let checkin = try #require(cards.first { $0.id == "checkin" })
+    #expect(checkin.photoFocus == PhotoFocus(scale: 2.4, x: 0.6, y: 0.38))
+    #expect(cards.filter { $0.id != "checkin" }.allSatisfy { $0.photoFocus == nil })
+    #expect(checkin.photo == .bundled("signs/checkin.jpg"))
+}
+
+@Test func invalidPhotoFocusIsRejectedBeforeItCanHideAStudySign() async throws {
+    let source = BundledCatalogRepository.bundled().resourcesURL
+    let temp = FileManager.default.temporaryDirectory.appendingPathComponent(
+        "signbysign-content-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.copyItem(at: source, to: temp)
+    defer { try? FileManager.default.removeItem(at: temp) }
+    let url = temp.appendingPathComponent("cards.json")
+    var root = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    var cards = try #require(root["cards"] as? [[String: Any]])
+    cards[5]["photoFocus"] = ["scale": 9, "x": 0.6, "y": 0.38]
+    root["cards"] = cards
+    try JSONSerialization.data(withJSONObject: root).write(to: url)
+
+    await #expect(throws: CatalogError.invalidCard("checkin")) {
+        try await BundledCatalogRepository(resourcesURL: temp).loadBundledCards()
+    }
+}
+
 @Test func typecastClipsAreNonemptyMP3sAndOnlyNoSmokingUsesTTS() async throws {
     let repository = BundledCatalogRepository.bundled()
     let cards = try await repository.loadBundledCards()
@@ -191,7 +217,7 @@ import SignBySignCore
     #expect(try formatted("mySigns.count", language: "en", count: 0) == "0 signs collected")
     #expect(try formatted("mySigns.count", language: "en", count: 1) == "1 sign collected")
     #expect(try formatted("mySigns.count", language: "en", count: 21) == "21 signs collected")
-    #expect(try formatted("sessionSetup.all", language: "en", count: 1) == "All 1 sign")
+    #expect(try formatted("sessionSetup.all", language: "en", count: 1) == "All available (1 sign)")
     #expect(try formatted("mySigns.count", language: "ja", count: 1) == "集めた看板 1 枚")
     #expect(try formatted("mySigns.count", language: "ja", count: 21) == "集めた看板 21 枚")
 }

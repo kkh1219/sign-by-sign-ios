@@ -44,6 +44,18 @@ public enum AudioReference: Codable, Equatable, Sendable {
     case synthesizedKorean
 }
 
+public struct PhotoFocus: Codable, Equatable, Sendable {
+    public let scale: Double
+    public let x: Double
+    public let y: Double
+
+    public init(scale: Double, x: Double, y: Double) {
+        self.scale = scale
+        self.x = x
+        self.y = y
+    }
+}
+
 public struct LocalizedMeaning: Codable, Equatable, Sendable {
     public let meaning: String
     public let context: String
@@ -61,6 +73,7 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
     public let korean: String
     public let category: SignCategory
     public let photo: PhotoReference
+    public let photoFocus: PhotoFocus?
     public let audio: AudioReference
     public var meanings: [AppLanguage: LocalizedMeaning]
     public var places: [AppLanguage: String]?
@@ -73,12 +86,14 @@ public struct SignCard: Codable, Equatable, Identifiable, Sendable {
         id: CardID, korean: String, category: SignCategory, photo: PhotoReference,
         audio: AudioReference, meanings: [AppLanguage: LocalizedMeaning],
         source: CardSource, ordinal: Int?, places: [AppLanguage: String]? = nil,
-        notes: [AppLanguage: String]? = nil, createdAt: Date? = nil
+        notes: [AppLanguage: String]? = nil, createdAt: Date? = nil,
+        photoFocus: PhotoFocus? = nil
     ) {
         self.id = id
         self.korean = korean
         self.category = category
         self.photo = photo
+        self.photoFocus = photoFocus
         self.audio = audio
         self.meanings = meanings
         self.places = places

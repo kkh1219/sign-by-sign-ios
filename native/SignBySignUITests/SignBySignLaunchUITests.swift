@@ -99,8 +99,11 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "8 signs")
         XCTAssertTrue(app.buttons["home.category.transport"].exists)
 
-        app.buttons["home.category.transport"].tap()
+        let transport = app.buttons["home.category.transport"]
+        scrollHomeTo(transport, in: app)
+        transport.tap()
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "3 signs")
+        scrollHomeTo(app.buttons["home.focus.explore_more"], in: app)
         app.buttons["home.focus.explore_more"].tap()
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "13 signs")
         XCTAssertFalse(app.buttons["home.category.transport"].exists)
@@ -113,6 +116,44 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
         attachScreenshot(of: app, named: "Home · all signs")
+    }
+
+    func testHomeBrandRemainsVisibleBelowStatusBarAfterScrolling() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        let brand = app.staticTexts["brand.title"]
+        XCTAssertTrue(brand.waitForExistence(timeout: 5))
+        app.scrollViews.firstMatch.swipeUp()
+        XCTAssertTrue(brand.isHittable, app.debugDescription)
+        let statusBar = app.statusBars.firstMatch
+        if statusBar.exists { XCTAssertGreaterThanOrEqual(brand.frame.minY, statusBar.frame.maxY) }
+    }
+
+    func testCheckinStudyCardKeepsReadableFocusAndOriginalZoom() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["home.focus.explore_more"].tap()
+        let stay = app.buttons["home.category.stay"]
+        XCTAssertTrue(stay.waitForExistence(timeout: 5))
+        app.scrollViews.firstMatch.swipeUp()
+        let categories = app.scrollViews["home.categoryStrip"]
+        XCTAssertTrue(categories.exists)
+        for _ in 0..<5 { categories.swipeLeft() }
+        stay.tap()
+        app.buttons["home.practice"].tap()
+        app.buttons["sessionSetup.start"].tap()
+        XCTAssertTrue(app.images["study.photo.current"].waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: "Check-in focused study card")
+        app.buttons["study.action.zoom"].tap()
+        XCTAssertTrue(app.images["zoom.photo"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["체크인"].exists)
+        attachScreenshot(of: app, named: "Check-in original zoom")
     }
 
     func testCountPickerAndReplacementCancellation() {
@@ -429,8 +470,13 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Check the suggested meaning"].exists)
         XCTAssertTrue(app.staticTexts["Save and practice"].exists)
         app.buttons["capture.takePhoto"].tap()
-        XCTAssertTrue(app.staticTexts["capture.error"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["capture.choosePhoto"].exists)
+        let cameraError = app.staticTexts["capture.error"]
+        XCTAssertTrue(cameraError.waitForExistence(timeout: 5))
+        let photoChoice = app.buttons["capture.choosePhoto"]
+        XCTAssertTrue(photoChoice.isHittable,
+                      "The suggested photo-library action should be visible with the error")
+        XCTAssertLessThanOrEqual(photoChoice.frame.minY - cameraError.frame.maxY, 30,
+                                 "The photo-library action should sit immediately below the error")
         app.terminate()
         app.launchArguments = []
         app.launch()
@@ -485,10 +531,14 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["capture.analysisError"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["capture.discard"].label.contains("Try a new photo"))
         app.scrollViews.firstMatch.swipeUp()
-        XCTAssertTrue(app.buttons.matching(identifier: "capture.ocrCandidate").count > 0
-                      || app.staticTexts["capture.ocrNoText"].exists
-                      || app.staticTexts["capture.ocrUnavailable"].exists
-                      || app.staticTexts["capture.ocrFailed"].exists)
+        let ocrFinished = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            app.buttons.matching(identifier: "capture.ocrCandidate").count > 0
+                || app.staticTexts["capture.ocrNoText"].exists
+                || app.staticTexts["capture.ocrUnavailable"].exists
+                || app.staticTexts["capture.ocrFailed"].exists
+        }, object: app)
+        XCTAssertEqual(XCTWaiter.wait(for: [ocrFinished], timeout: 10), .completed,
+                       app.debugDescription)
         XCTAssertTrue(app.buttons["capture.enterManually"].exists)
         app.buttons["capture.enterManually"].tap()
         app.scrollViews.firstMatch.swipeUp()
@@ -555,7 +605,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["mySigns.practice"].tap()
         XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["sessionSetup.choice.1"].exists)
-        XCTAssertTrue(app.buttons["sessionSetup.choice.1"].label.contains("All 1 sign"))
+        XCTAssertTrue(app.buttons["sessionSetup.choice.1"].label.contains("All available (1 sign)"))
         app.buttons["shell.dismiss"].tap()
         let personalCard = app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH 'mySigns.card.'")).firstMatch
@@ -742,10 +792,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["onboarding.start"].isHittable)
         app.buttons["onboarding.start"].tap()
         XCTAssertTrue(app.buttons["home.focus.must_know"].waitForExistence(timeout: 5))
-        for _ in 0..<4 where !app.buttons["home.focus.must_know"].isHittable {
-            app.scrollViews.firstMatch.swipeUp()
-        }
-        XCTAssertTrue(app.buttons["home.focus.must_know"].isHittable)
+        scrollHomeTo(app.buttons["home.focus.must_know"], in: app)
         XCTAssertTrue(app.buttons["home.practice"].isHittable)
         app.buttons["home.practice"].tap()
         XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
@@ -783,6 +830,21 @@ final class SignBySignLaunchUITests: XCTestCase {
             known.tap()
         }
         XCTAssertTrue(app.staticTexts["summary.title"].waitForExistence(timeout: 5))
+    }
+
+    private func scrollHomeTo(_ target: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews["home.scroll"]
+        XCTAssertTrue(scroll.exists)
+        for _ in 0..<12 {
+            let top = scroll.frame.minY + 8
+            let bottom = min(scroll.frame.maxY, app.buttons["home.practice"].frame.minY) - 8
+            if target.frame.minY >= top, target.frame.maxY <= bottom, target.isHittable {
+                return
+            }
+            if target.frame.minY < top { scroll.swipeDown() }
+            else { scroll.swipeUp() }
+        }
+        XCTFail("Home control is not visible after scrolling: \(target.identifier)\n\(app.debugDescription)")
     }
 
     private func attachScreenshot(of app: XCUIApplication, named name: String) {

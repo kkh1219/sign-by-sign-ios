@@ -184,11 +184,19 @@ struct StudyCardView: View {
         ZStack {
             theme.overlay.color
             if let url = photoURL(card.photo), let image = StudyPhotoCache.image(at: url) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .accessibilityLabel(Text("study.signPhoto"))
-                    .accessibilityIdentifier(current ? "study.photo.current" : "study.photo.next")
+                GeometryReader { geometry in
+                    let focus = card.photoFocus
+                    let scale = focus?.scale ?? 1
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .scaleEffect(scale)
+                        .offset(x: (0.5 - (focus?.x ?? 0.5)) * scale * geometry.size.width,
+                                y: (0.5 - (focus?.y ?? 0.5)) * scale * geometry.size.height)
+                }
+                .accessibilityLabel(Text("study.signPhoto"))
+                .accessibilityIdentifier(current ? "study.photo.current" : "study.photo.next")
             } else {
                 Text("study.photoUnavailable")
                     .font(SignType.label)

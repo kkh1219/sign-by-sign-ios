@@ -20,57 +20,65 @@ struct HomeView: View {
     @State private var isSaving = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 19) {
-                brand
-                Text("home.headline")
-                    .font(SignType.title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("home.headline")
-                Text("home.subtitle")
-                    .font(SignType.body)
-                    .foregroundStyle(theme.muted.color)
+        VStack(spacing: 0) {
+            brand
+                .padding(.horizontal, SignMetrics.horizontalInset)
+                .padding(.top, 20)
+                .padding(.bottom, 12)
+                .background(theme.background.color)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 19) {
+                    Text("home.headline")
+                        .font(SignType.title)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("home.headline")
+                    Text("home.subtitle")
+                        .font(SignType.body)
+                        .foregroundStyle(theme.muted.color)
 
-                if let overview {
-                    hero(overview)
-                    progress(overview)
-                    if let session = overview.activeSession {
-                        Button { onResume(session) } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("home.continueSession").font(SignType.label)
-                                    Text(AppLocalization.position(session.index + 1,
-                                                                  total: session.cardIDs.count,
-                                                                  key: "study.signPosition", locale: locale))
-                                        .font(SignType.caption)
-                                        .foregroundStyle(theme.muted.color)
+                    if let overview {
+                        hero(overview)
+                        progress(overview)
+                        if let session = overview.activeSession {
+                            Button { onResume(session) } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("home.continueSession").font(SignType.label)
+                                        Text(AppLocalization.position(session.index + 1,
+                                                                      total: session.cardIDs.count,
+                                                                      key: "study.signPosition", locale: locale))
+                                            .font(SignType.caption)
+                                            .foregroundStyle(theme.muted.color)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
                                 }
-                                Spacer()
-                                Image(systemName: "chevron.right")
+                                .padding(16)
+                                .background(theme.surface.color, in: RoundedRectangle(cornerRadius: 18))
                             }
-                            .padding(16)
-                            .background(theme.surface.color, in: RoundedRectangle(cornerRadius: 18))
+                            .accessibilityIdentifier("home.resume")
                         }
-                        .accessibilityIdentifier("home.resume")
+                        focusSection(overview)
+                        if overview.reviewCount > 0 { reviewEntry(overview.reviewCount) }
+                    } else if errorKey == nil {
+                        ProgressView().frame(maxWidth: .infinity).padding(.top, 30)
                     }
-                    focusSection(overview)
-                    if overview.reviewCount > 0 { reviewEntry(overview.reviewCount) }
-                } else if errorKey == nil {
-                    ProgressView().frame(maxWidth: .infinity).padding(.top, 30)
-                }
 
-                if let errorKey {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(LocalizedStringKey(errorKey))
-                            .foregroundStyle(theme.reviewIcon.color)
-                            .accessibilityIdentifier("home.error")
-                        SignSecondaryButton("common.retry", theme: theme) { reloadVersion += 1 }
+                    if let errorKey {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(LocalizedStringKey(errorKey))
+                                .foregroundStyle(theme.reviewIcon.color)
+                                .accessibilityIdentifier("home.error")
+                            SignSecondaryButton("common.retry", theme: theme) { reloadVersion += 1 }
+                        }
                     }
                 }
+                .padding(.horizontal, SignMetrics.horizontalInset)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
-            .padding(.horizontal, SignMetrics.horizontalInset)
-            .padding(.top, 20)
-            .padding(.bottom, 20)
+            .accessibilityIdentifier("home.scroll")
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let overview, overview.selectedCount > 0 {
@@ -208,6 +216,7 @@ struct HomeView: View {
                 }
                 .padding(.vertical, 2)
             }
+            .accessibilityIdentifier("home.categoryStrip")
         }
     }
 

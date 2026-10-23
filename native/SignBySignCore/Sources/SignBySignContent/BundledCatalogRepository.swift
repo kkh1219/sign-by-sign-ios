@@ -69,6 +69,8 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
                   !entry.korean.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                   let category = SignCategory(rawValue: entry.categoryID),
                   entry.ordinal > 0,
+                  entry.photoFocus.map({ (1...3).contains($0.scale) &&
+                      (0...1).contains($0.x) && (0...1).contains($0.y) }) ?? true,
                   isSafeFilename(entry.photo, extension: "jpg") else {
                 throw CatalogError.invalidCard(entry.id)
             }
@@ -109,7 +111,8 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
             return SignCard(
                 id: entry.id, korean: entry.korean, category: category,
                 photo: .bundled(photoPath), audio: audio, meanings: meanings,
-                source: .bundled, ordinal: entry.ordinal, places: places
+                source: .bundled, ordinal: entry.ordinal, places: places,
+                photoFocus: entry.photoFocus
             )
         }
         guard cards.map(\.ordinal) == Array(1...21).map(Optional.some) else {
@@ -171,6 +174,7 @@ private struct CardEntry: Decodable {
     let categoryID: String
     let korean: String
     let photo: String
+    let photoFocus: PhotoFocus?
     let audio: String?
     let ordinal: Int
 }

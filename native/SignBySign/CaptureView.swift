@@ -112,7 +112,10 @@ struct CaptureView: View {
                 ProgressView().frame(maxWidth: .infinity)
                     .accessibilityIdentifier("capture.loading")
             }
-            if let errorKey { errorText(errorKey) }
+            if let errorKey {
+                errorText(errorKey)
+                photoPicker
+            }
             if cameraDenied {
                 SignSecondaryButton("capture.openSettings", theme: theme) {
                     guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
@@ -123,18 +126,22 @@ struct CaptureView: View {
             SignPrimaryButton("capture.takePhoto", theme: theme) { startCamera() }
                 .disabled(isOpeningCamera || isImporting || isPreparing)
                 .accessibilityIdentifier("capture.takePhoto")
-            PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
-                Text("capture.choosePhoto")
-                    .font(SignType.label)
-                    .foregroundStyle(theme.secondaryText.color)
-                    .frame(maxWidth: .infinity, minHeight: SignMetrics.minimumTapTarget)
-                    .background(theme.secondaryFill.color, in: Capsule())
-                    .overlay(Capsule().strokeBorder(theme.secondaryBorder.color))
-            }
-            .buttonStyle(SignPressStyle())
-            .disabled(isOpeningCamera || isImporting || isPreparing)
-            .accessibilityIdentifier("capture.choosePhoto")
+            if errorKey == nil { photoPicker }
         }
+    }
+
+    private var photoPicker: some View {
+        PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
+            Text("capture.choosePhoto")
+                .font(SignType.label)
+                .foregroundStyle(theme.secondaryText.color)
+                .frame(maxWidth: .infinity, minHeight: SignMetrics.minimumTapTarget)
+                .background(theme.secondaryFill.color, in: Capsule())
+                .overlay(Capsule().strokeBorder(theme.secondaryBorder.color))
+        }
+        .buttonStyle(SignPressStyle())
+        .disabled(isOpeningCamera || isImporting || isPreparing)
+        .accessibilityIdentifier("capture.choosePhoto")
     }
 
     private func step(_ number: String, _ title: LocalizedStringKey) -> some View {
