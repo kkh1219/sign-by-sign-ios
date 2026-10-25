@@ -3,6 +3,15 @@ import Testing
 import SignBySignCore
 @testable import SignBySignContent
 
+@Test func curatedPhotoCollectionLoadsAll145Cards() async throws {
+    let cards = try await BundledCatalogRepository.bundled().loadBundledCards()
+    #expect(cards.count == 145)
+    #expect(Set(cards.map(\.id)).count == 145)
+    #expect(cards.map(\.ordinal) == Array(1...145).map(Optional.some))
+    #expect(cards.contains { $0.korean == "케이블카" })
+    #expect(!cards.contains { $0.korean == "매표창구" })
+}
+
 @Test func bundledCatalogMatchesPrototypeIDsAndOrder() async throws {
     let cards = try await BundledCatalogRepository.bundled().loadBundledCards()
     let expected = [
@@ -10,25 +19,26 @@ import SignBySignCore
         "restroom", "nosmoking", "slippery", "checkout", "frontdesk", "moneyexchange",
         "hanbokrental", "ticket", "traditionaltea", "noodles", "fishmarket", "beach", "busstop"
     ]
-    #expect(cards.map(\.id) == expected)
-    #expect(cards.map(\.ordinal) == Array(1...21).map(Optional.some))
-    #expect(cards.filter { $0.category.group == .mustKnow }.count == 8)
-    #expect(cards.filter { $0.category.group == .exploreMore }.count == 13)
+    #expect(Array(cards.prefix(expected.count)).map(\.id) == expected)
+    #expect(cards.map(\.ordinal) == Array(1...145).map(Optional.some))
+    #expect(cards.filter { $0.category.group == .mustKnow }.count == 51)
+    #expect(cards.filter { $0.category.group == .exploreMore }.count == 94)
     let expectedKorean = [
         "출구", "포장 가능", "약국", "출입 금지", "할인", "체크인", "환승", "영업중",
         "화장실", "금연구역", "미끄럼 주의", "계산대", "프런트", "환전", "한복 대여",
         "매표소", "전통차", "칼국수", "어시장", "해수욕장", "버스 정류장"
     ]
-    #expect(cards.map(\.korean) == expectedKorean)
+    #expect(Array(cards.prefix(expectedKorean.count)).map(\.korean) == expectedKorean)
     let categoryCounts = Dictionary(grouping: cards, by: \.category).mapValues(\.count)
-    #expect(categoryCounts[.transport] == 3)
-    #expect(categoryCounts[.restrooms] == 1)
-    #expect(categoryCounts[.safety] == 3)
-    #expect(categoryCounts[.health] == 1)
-    #expect(categoryCounts[.restaurants] == 2)
-    #expect(categoryCounts[.cafes] == 2)
-    #expect(categoryCounts[.shopping] == 4)
-    #expect(categoryCounts[.sights] == 3)
+    #expect(categoryCounts[.transport] == 23)
+    #expect(categoryCounts[.restrooms] == 2)
+    #expect(categoryCounts[.safety] == 22)
+    #expect(categoryCounts[.health] == 4)
+    #expect(categoryCounts[.amenities] == 15)
+    #expect(categoryCounts[.restaurants] == 23)
+    #expect(categoryCounts[.cafes] == 5)
+    #expect(categoryCounts[.shopping] == 25)
+    #expect(categoryCounts[.sights] == 24)
     #expect(categoryCounts[.stay] == 2)
 }
 
@@ -92,10 +102,10 @@ import SignBySignCore
             #expect(repository.resourceURL(for: audio) != nil)
             audioCount += 1
         case .synthesizedKorean:
-            #expect(card.id == "nosmoking")
+            #expect(card.id == "nosmoking" || (card.ordinal ?? 0) > 21)
         }
     }
-    #expect(photoCount == 21)
+    #expect(photoCount == 145)
     #expect(audioCount == 20)
 }
 
@@ -125,7 +135,7 @@ import SignBySignCore
     }
 }
 
-@Test func typecastClipsAreNonemptyMP3sAndOnlyNoSmokingUsesTTS() async throws {
+@Test func typecastClipsAreNonemptyMP3sAndNewCardsUseKoreanTTS() async throws {
     let repository = BundledCatalogRepository.bundled()
     let cards = try await repository.loadBundledCards()
     for card in cards {
@@ -137,7 +147,7 @@ import SignBySignCore
             #expect(data.starts(with: Data("ID3".utf8)) ||
                     (data.count > 2 && data[0] == 0xFF && data[1] & 0xE0 == 0xE0))
         case .synthesizedKorean:
-            #expect(card.id == "nosmoking")
+            #expect(card.id == "nosmoking" || (card.ordinal ?? 0) > 21)
         }
     }
 }
@@ -198,7 +208,7 @@ import SignBySignCore
     }
     #expect(referencedKeys.contains("settings.version"))
     #expect(referencedKeys.contains("study.signPosition"))
-    #expect(referencedKeys.contains("home.allInFocus"))
+    #expect(referencedKeys.contains("home.allCategories"))
 }
 
 @Test func signCountersReadNaturallyAtZeroOneAndTwentyOne() throws {

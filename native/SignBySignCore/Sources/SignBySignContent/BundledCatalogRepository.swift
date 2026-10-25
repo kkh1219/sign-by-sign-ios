@@ -39,7 +39,7 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
             throw CatalogError.unsupportedSchema(header.schemaVersion)
         }
         let manifest: CardManifest = try decode(manifestData)
-        guard manifest.cards.count == 21 else { throw CatalogError.invalidManifest }
+        guard !manifest.cards.isEmpty else { throw CatalogError.invalidManifest }
 
         let localized: [AppLanguage: LocalizedCatalog] = try Dictionary(
             uniqueKeysWithValues: AppLanguage.allCases.map { language in
@@ -90,7 +90,6 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
                 guard resourceURL(for: audioPath) != nil else { throw CatalogError.missingAsset(audioPath) }
                 audio = .bundled(audioPath)
             } else {
-                guard entry.id == "nosmoking" else { throw CatalogError.invalidCard(entry.id) }
                 audio = .synthesizedKorean
             }
 
@@ -115,12 +114,18 @@ public struct BundledCatalogRepository: CatalogRepository, Sendable {
                 photoFocus: entry.photoFocus
             )
         }
-        guard cards.map(\.ordinal) == Array(1...21).map(Optional.some) else {
+        guard cards.map(\.ordinal) == Array(1...cards.count).map(Optional.some) else {
             throw CatalogError.invalidManifest
         }
         let photos = try countFiles(in: "signs", extension: "jpg")
         let audios = try countFiles(in: "audio/typecast", extension: "mp3")
-        guard photos == 21, audios == 20 else { throw CatalogError.invalidAssetCount }
+        let bundledAudioCount = cards.filter {
+            if case .bundled = $0.audio { return true }
+            return false
+        }.count
+        guard photos == cards.count, audios == bundledAudioCount else {
+            throw CatalogError.invalidAssetCount
+        }
         return cards
     }
 

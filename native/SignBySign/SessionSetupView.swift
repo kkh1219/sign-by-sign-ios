@@ -104,6 +104,7 @@ struct SessionSetupView: View {
                 case .restrooms: "category.restrooms"
                 case .safety: "category.safety"
                 case .health: "category.health"
+                case .amenities: "category.amenities"
                 case .restaurants: "category.restaurants"
                 case .cafes: "category.cafes"
                 case .shopping: "category.shopping"

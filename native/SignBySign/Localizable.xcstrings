@@ -1,247 +1,4373 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "brand.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sign by Sign"}},"ja":{"stringUnit":{"state":"translated","value":"Sign by Sign"}}}},
-    "onboarding.eyebrow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Welcome to sign by sign"}},"ja":{"stringUnit":{"state":"translated","value":"街の看板から始めよう"}}}},
-    "onboarding.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Read Korean out in the world."}},"ja":{"stringUnit":{"state":"translated","value":"街で見つけた韓国語を、読めるように。"}}}},
-    "onboarding.body" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"See a sign. Decide if you know it. Discover what it means in real life."}},"ja":{"stringUnit":{"state":"translated","value":"看板を見て、意味がわかるか選ぶ。旅先で使える言葉を少しずつ覚えましょう。"}}}},
-    "onboarding.unknown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I don't know"}},"ja":{"stringUnit":{"state":"translated","value":"まだわからない"}}}},
-    "onboarding.known" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I know"}},"ja":{"stringUnit":{"state":"translated","value":"わかる"}}}},
-    "onboarding.start" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start learning"}},"ja":{"stringUnit":{"state":"translated","value":"学習を始める"}}}},
-    "onboarding.note" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Study offline · Photo analysis needs internet and your consent"}},"ja":{"stringUnit":{"state":"translated","value":"看板はオフラインで学べます · 写真の解析には通信と同意が必要です"}}}},
-    "onboarding.photoDescription" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"A Korean street sign outside a shop"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角にある店の看板"}}}},
-    "onboarding.error.save" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your start. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"開始の記録を保存できませんでした。もう一度お試しください。"}}}},
-    "common.close" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Close"}},"ja":{"stringUnit":{"state":"translated","value":"閉じる"}}}},
-    "common.back" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Back"}},"ja":{"stringUnit":{"state":"translated","value":"戻る"}}}},
-    "shell.practice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Practice"}},"ja":{"stringUnit":{"state":"translated","value":"練習"}}}},
-    "shell.explanation" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Look & learn"}},"ja":{"stringUnit":{"state":"translated","value":"看板の意味を知る"}}}},
-    "shell.summary" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Session complete"}},"ja":{"stringUnit":{"state":"translated","value":"今回の学習結果"}}}},
-    "shell.zoom" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Look closer"}},"ja":{"stringUnit":{"state":"translated","value":"看板を拡大"}}}},
-    "shell.analysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check your sign"}},"ja":{"stringUnit":{"state":"translated","value":"読み取り結果を確認"}}}},
-    "launch.tagline" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Read the city, one sign at a time."}},"ja":{"stringUnit":{"state":"translated","value":"街を歩きながら、看板から韓国語を覚えよう。"}}}},
-    "launch.continue" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Continue learning"}},"ja":{"stringUnit":{"state":"translated","value":"学習のつづきへ"}}}},
-    "launch.error.corruptSnapshot" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saved learning data could not be read. The file has been preserved. Try again or restore a backup."}},"ja":{"stringUnit":{"state":"translated","value":"学習データを読み込めませんでした。元のファイルは保護されています。再試行するか、バックアップから復元してください。"}}}},
-    "launch.error.corruptPreferences" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"App settings could not be read. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"アプリの設定を読み込めませんでした。もう一度お試しください。"}}}},
-    "launch.error.unsupportedSchema" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saved data uses a newer format. Update the app to continue."}},"ja":{"stringUnit":{"state":"translated","value":"保存データは新しい形式です。アプリを更新してからお使いください。"}}}},
-    "launch.error.generic" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Unable to open learning progress. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を開けませんでした。もう一度お試しください。"}}}},
-    "common.retry" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Try again"}},"ja":{"stringUnit":{"state":"translated","value":"再試行"}}}},
-    "tab.learn" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learn"}},"ja":{"stringUnit":{"state":"translated","value":"学ぶ"}}}},
-    "tab.capture" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Capture"}},"ja":{"stringUnit":{"state":"translated","value":"撮影"}}}},
-    "tab.mySigns" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"My signs"}},"ja":{"stringUnit":{"state":"translated","value":"自分の看板"}}}},
-    "tab.review" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Review"}},"ja":{"stringUnit":{"state":"translated","value":"復習"}}}},
-    "tab.settings" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Settings"}},"ja":{"stringUnit":{"state":"translated","value":"設定"}}}},
-    "home.headline" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Read the city, one sign at a time."}},"ja":{"stringUnit":{"state":"translated","value":"街の看板で、韓国語を少しずつ。"}}}},
-    "home.subtitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Travel signs, sorted by what you need first."}},"ja":{"stringUnit":{"state":"translated","value":"旅先で役立つ看板から、順番に学べます。"}}}},
-    "home.practice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Practice signs"}},"ja":{"stringUnit":{"state":"translated","value":"看板で練習する"}}}},
-    "home.signsCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"看板 %lld 枚"}}}},
-    "home.signCount.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld sign"}},"ja":{"stringUnit":{"state":"translated","value":"看板 %lld 枚"}}}},
-    "home.heroLabel" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your travel deck"}},"ja":{"stringUnit":{"state":"translated","value":"旅先で役立つ看板"}}}},
-    "home.heroTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"See it outside.\nKnow it inside."}},"ja":{"stringUnit":{"state":"translated","value":"街で見つけて、\n意味がわかる。"}}}},
-    "home.explored" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Signs explored"}},"ja":{"stringUnit":{"state":"translated","value":"学んだ看板"}}}},
-    "home.chooseFocus" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose your travel focus"}},"ja":{"stringUnit":{"state":"translated","value":"旅に合わせて選ぶ"}}}},
-    "home.focus.mustKnowDescription" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Signs you may need right away"}},"ja":{"stringUnit":{"state":"translated","value":"移動中や困ったときに役立つ看板"}}}},
-    "home.focus.exploreDescription" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Places to enjoy on your trip"}},"ja":{"stringUnit":{"state":"translated","value":"旅の楽しみが広がる看板"}}}},
-    "home.focus.allDescription" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The full collection"}},"ja":{"stringUnit":{"state":"translated","value":"すべての看板から選べます"}}}},
-    "home.allInFocus" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"All in this focus"}},"ja":{"stringUnit":{"state":"translated","value":"この範囲をすべて"}}}},
-    "home.reviewSaved" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Review the signs you saved"}},"ja":{"stringUnit":{"state":"translated","value":"あとで見る看板を復習"}}}},
-    "home.reviewCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld to review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板 %lld 枚"}}}},
-    "home.continueSession" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Continue session"}},"ja":{"stringUnit":{"state":"translated","value":"学習のつづきから"}}}},
-    "home.chooseNewPractice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose a new practice"}},"ja":{"stringUnit":{"state":"translated","value":"別の練習を選ぶ"}}}},
-    "home.error.load" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your signs. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
-    "home.error.save" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your choice. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"選択を保存できませんでした。もう一度お試しください。"}}}},
-    "focus.mustKnow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Must know"}},"ja":{"stringUnit":{"state":"translated","value":"まず覚えたい"}}}},
-    "focus.exploreMore" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Explore more"}},"ja":{"stringUnit":{"state":"translated","value":"もっと探す"}}}},
-    "focus.allSigns" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"All signs"}},"ja":{"stringUnit":{"state":"translated","value":"すべての看板"}}}},
-    "category.transport" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Transport"}},"ja":{"stringUnit":{"state":"translated","value":"交通"}}}},
-    "category.restrooms" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restrooms"}},"ja":{"stringUnit":{"state":"translated","value":"トイレ"}}}},
-    "category.safety" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Safety & rules"}},"ja":{"stringUnit":{"state":"translated","value":"安全・ルール"}}}},
-    "category.health" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Health"}},"ja":{"stringUnit":{"state":"translated","value":"薬・健康"}}}},
-    "category.restaurants" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restaurants"}},"ja":{"stringUnit":{"state":"translated","value":"食事"}}}},
-    "category.cafes" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Cafes"}},"ja":{"stringUnit":{"state":"translated","value":"カフェ"}}}},
-    "category.shopping" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Shopping"}},"ja":{"stringUnit":{"state":"translated","value":"買い物"}}}},
-    "category.sights" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sights"}},"ja":{"stringUnit":{"state":"translated","value":"観光"}}}},
-    "category.stay" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Stay"}},"ja":{"stringUnit":{"state":"translated","value":"宿泊"}}}},
-    "study.review" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する"}}}},
-    "study.listen" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Listen"}},"ja":{"stringUnit":{"state":"translated","value":"発音を聞く"}}}},
-    "study.zoom" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom"}},"ja":{"stringUnit":{"state":"translated","value":"拡大"}}}},
-    "study.known" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I know"}},"ja":{"stringUnit":{"state":"translated","value":"わかる"}}}},
-    "study.next" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Next sign"}},"ja":{"stringUnit":{"state":"translated","value":"次の看板へ"}}}},
-    "study.finish" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Finish"}},"ja":{"stringUnit":{"state":"translated","value":"結果を見る"}}}},
-    "settings.language" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"App language"}},"ja":{"stringUnit":{"state":"translated","value":"表示言語"}}}},
-    "settings.theme" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Appearance"}},"ja":{"stringUnit":{"state":"translated","value":"表示モード"}}}},
-    "settings.autoPlay" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Play pronunciation automatically"}},"ja":{"stringUnit":{"state":"translated","value":"答えを見たら発音を再生"}}}},
-    "sessionSetup.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"How many signs?"}},"ja":{"stringUnit":{"state":"translated","value":"何枚の看板を練習しますか？"}}}},
-    "sessionSetup.available.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld sign available"}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板：%lld枚"}}}},
-    "sessionSetup.available" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs available"}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板：%lld枚"}}}},
-    "sessionSetup.count.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld sign"}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚"}}}},
-    "sessionSetup.count" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚"}}}},
-    "sessionSetup.all.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"All available (%lld sign)"}},"ja":{"stringUnit":{"state":"translated","value":"全部で%lld枚"}}}},
-    "sessionSetup.all" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"All %lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"全部で%lld枚"}}}},
-    "sessionSetup.start.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start %lld sign"}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚の練習を始める"}}}},
-    "sessionSetup.start" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start %lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚の練習を始める"}}}},
-    "sessionSetup.review" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Signs to review"}},"ja":{"stringUnit":{"state":"translated","value":"復習したい看板"}}}},
-    "sessionSetup.personal" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"My signs"}},"ja":{"stringUnit":{"state":"translated","value":"自分で集めた看板"}}}},
-    "sessionSetup.reviewAction" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Review now"}},"ja":{"stringUnit":{"state":"translated","value":"復習を始める"}}}},
-    "sessionSetup.personalAction" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Practice my signs"}},"ja":{"stringUnit":{"state":"translated","value":"集めた看板で練習"}}}},
-    "sessionSetup.replace.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start a new session?"}},"ja":{"stringUnit":{"state":"translated","value":"新しい練習を始めますか？"}}}},
-    "sessionSetup.replace.message" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your saved answers will stay, but your unfinished session will be replaced."}},"ja":{"stringUnit":{"state":"translated","value":"答えた記録は残ります。途中までの練習は新しい練習に切り替わります。"}}}},
-    "sessionSetup.replace.keep" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Keep current session"}},"ja":{"stringUnit":{"state":"translated","value":"今の練習を続ける"}}}},
-    "sessionSetup.replace.start" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Start new session"}},"ja":{"stringUnit":{"state":"translated","value":"新しい練習を始める"}}}},
-    "sessionSetup.notice.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Practice unavailable"}},"ja":{"stringUnit":{"state":"translated","value":"今は練習できません"}}}},
-    "sessionSetup.empty" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"There are no signs to practice here yet."}},"ja":{"stringUnit":{"state":"translated","value":"この範囲には、まだ練習できる看板がありません。"}}}},
-    "sessionSetup.error.load" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load signs. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
-    "sessionSetup.error.save" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't start practice. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"練習を始められませんでした。もう一度お試しください。"}}}},
-    "sessionSetup.error.changed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The available signs changed. Go back and choose again."}},"ja":{"stringUnit":{"state":"translated","value":"練習できる看板が変わりました。戻って選び直してください。"}}}},
-    "study.progressCompact.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%1$lld/%2$lld sign"}},"ja":{"stringUnit":{"state":"translated","value":"%1$lld／%2$lld枚"}}}},
-    "study.progressCompact" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%1$lld/%2$lld signs"}},"ja":{"stringUnit":{"state":"translated","value":"%1$lld／%2$lld枚"}}}},
-    "study.progressLabel" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Study progress"}},"ja":{"stringUnit":{"state":"translated","value":"学習の進み具合"}}}},
-    "study.signPosition" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sign %1$lld of %2$lld"}},"ja":{"stringUnit":{"state":"translated","value":"%2$lld枚中%1$lld枚目"}}}},
-    "study.cardHint" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Tap to zoom · Swipe left to learn · Right if you know"}},"ja":{"stringUnit":{"state":"translated","value":"写真をタップして拡大 · 左へスワイプで復習 · わかれば右へ"}}}},
-    "study.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み込めませんでした。もう一度お試しください。"}}}},
-    "study.signPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean street sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"韓国の街角の看板写真"}}}},
-    "study.photoUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo unavailable"}},"ja":{"stringUnit":{"state":"translated","value":"写真を表示できません"}}}},
-    "study.audioError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Audio isn't available. You can still study the sign."}},"ja":{"stringUnit":{"state":"translated","value":"音声を再生できません。写真からの学習は続けられます。"}}}},
-    "study.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save your answer. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"答えを保存できませんでした。もう一度お試しください。"}}}},
-    "common.cancel" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Cancel"}},"ja":{"stringUnit":{"state":"translated","value":"キャンセル"}}}},
-    "explanation.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't open this sign. Try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板の説明を開けませんでした。もう一度お試しください。"}}}},
-    "explanation.markedKnown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Marked as known"}},"ja":{"stringUnit":{"state":"translated","value":"わかるに変更しました"}}}},
-    "explanation.savedForReview" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"あとで復習できます"}}}},
-    "explanation.missingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning is not available in your language yet."}},"ja":{"stringUnit":{"state":"translated","value":"この言語の説明はまだありません。"}}}},
-    "explanation.hearIt" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Hear it"}},"ja":{"stringUnit":{"state":"translated","value":"発音を聞く"}}}},
-    "explanation.currentChoice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your choice"}},"ja":{"stringUnit":{"state":"translated","value":"今回の選択"}}}},
-    "explanation.choiceUnknown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I don't know"}},"ja":{"stringUnit":{"state":"translated","value":"まだわからない"}}}},
-    "explanation.choiceKnown" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I know"}},"ja":{"stringUnit":{"state":"translated","value":"わかる"}}}},
-    "explanation.changeChoice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Change choice"}},"ja":{"stringUnit":{"state":"translated","value":"選び直す"}}}},
-    "explanation.swipeHint" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Swipe up for the next sign"}},"ja":{"stringUnit":{"state":"translated","value":"上にスワイプして次の看板へ"}}}},
-    "summary.wellDone" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Nicely done"}},"ja":{"stringUnit":{"state":"translated","value":"おつかれさまです"}}}},
-    "summary.completedCount.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"You looked at %lld sign."}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚の看板を学びました。"}}}},
-    "summary.completedCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"You looked at %lld signs."}},"ja":{"stringUnit":{"state":"translated","value":"%lld枚の看板を学びました。"}}}},
-    "summary.knew" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I knew"}},"ja":{"stringUnit":{"state":"translated","value":"わかった"}}}},
-    "summary.toReview" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"To review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する"}}}},
-    "summary.revisit" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Signs to revisit"}},"ja":{"stringUnit":{"state":"translated","value":"もう一度見たい看板"}}}},
-    "summary.noReview" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"No signs saved for review this time."}},"ja":{"stringUnit":{"state":"translated","value":"今回は復習する看板がありません。"}}}},
-    "summary.reviewSaved" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"See signs to review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板を見る"}}}},
-    "summary.backHome" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Back to home"}},"ja":{"stringUnit":{"state":"translated","value":"ホームに戻る"}}}},
-    "summary.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't open your results."}},"ja":{"stringUnit":{"state":"translated","value":"学習結果を開けませんでした。"}}}},
-    "review.emptyTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Nothing to review yet"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板はまだありません"}}}},
-    "review.emptyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Signs you mark for review will appear here."}},"ja":{"stringUnit":{"state":"translated","value":"「まだわからない」を選んだ看板がここに並びます。"}}}},
-    "review.learnSigns" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learn signs"}},"ja":{"stringUnit":{"state":"translated","value":"看板を学ぶ"}}}},
-    "review.savedCount.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld sign saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板 %lld枚"}}}},
-    "review.savedCount" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs saved for review"}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板 %lld枚"}}}},
-    "review.missingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning not available in your language yet"}},"ja":{"stringUnit":{"state":"translated","value":"この言語の説明はまだありません"}}}},
-    "review.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your review signs."}},"ja":{"stringUnit":{"state":"translated","value":"復習する看板を読み込めませんでした。"}}}},
-    "summary.previewUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The signs from an earlier session are not available to preview."}},"ja":{"stringUnit":{"state":"translated","value":"以前の学習で復習する看板は、ここでは表示できません。"}}}},
-    "zoom.photo" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Enlarged Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"拡大した韓国語の看板写真"}}}},
-    "zoom.in" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom in"}},"ja":{"stringUnit":{"state":"translated","value":"拡大"}}}},
-    "zoom.out" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Zoom out"}},"ja":{"stringUnit":{"state":"translated","value":"縮小"}}}},
-    "zoom.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset zoom"}},"ja":{"stringUnit":{"state":"translated","value":"倍率を戻す"}}}},
-    "home.day" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Day"}},"ja":{"stringUnit":{"state":"translated","value":"昼モード"}}}},
-    "home.night" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Night"}},"ja":{"stringUnit":{"state":"translated","value":"夜モード"}}}},
-    "settings.day" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Day"}},"ja":{"stringUnit":{"state":"translated","value":"昼モード"}}}},
-    "settings.night" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Night"}},"ja":{"stringUnit":{"state":"translated","value":"夜モード"}}}},
-    "settings.onDevice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your learning progress and saved signs are stored on this iPhone."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録と保存した看板は、このiPhoneに保存されます。"}}}},
-    "settings.privacy" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Privacy"}},"ja":{"stringUnit":{"state":"translated","value":"プライバシー"}}}},
-    "settings.reset" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset learning history"}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去"}}}},
-    "settings.version" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Version"}},"ja":{"stringUnit":{"state":"translated","value":"バージョン"}}}},
-    "settings.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load settings. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"設定を読み込めませんでした。もう一度お試しください。"}}}},
-    "settings.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save that setting. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"設定を保存できませんでした。もう一度お試しください。"}}}},
-    "settings.resetError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't erase learning history. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去できませんでした。もう一度お試しください。"}}}},
-    "settings.resetDone" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learning history erased. Your saved signs are still here."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去しました。保存した看板は残っています。"}}}},
-    "settings.resetConfirmTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase learning history?"}},"ja":{"stringUnit":{"state":"translated","value":"学習記録を消去しますか？"}}}},
-    "settings.resetConfirm" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase history"}},"ja":{"stringUnit":{"state":"translated","value":"記録を消去"}}}},
-    "settings.resetConfirmBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your answers, review list, current session and results will be erased. Saved signs and app settings will stay."}},"ja":{"stringUnit":{"state":"translated","value":"解答・復習リスト・学習途中の内容・結果を消去します。保存した看板とアプリ設定は残ります。"}}}},
-    "settings.privacyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Learning progress and saved signs are stored on this iPhone. You can erase your learning history in Settings."}},"ja":{"stringUnit":{"state":"translated","value":"学習記録と保存した看板は、このiPhoneに保存されます。学習記録は設定から消去できます。"}}}},
-    "settings.privacyAnalysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"If you agree to AI analysis, your sign photo is sent to our service and OpenAI. It is not stored on our server."}},"ja":{"stringUnit":{"state":"translated","value":"AI解析に同意した場合、看板の写真は当アプリのサービスとOpenAIに送信されます。サーバーには保存しません。"}}}},
-    "capture.eyebrow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your street discoveries"}},"ja":{"stringUnit":{"state":"translated","value":"街で見つけた韓国語"}}}},
-    "capture.title" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Collect a sign you found."}},"ja":{"stringUnit":{"state":"translated","value":"見つけた看板を集めよう。"}}}},
-    "capture.intro" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photograph a Korean sign to start making your own study card."}},"ja":{"stringUnit":{"state":"translated","value":"街で見かけた韓国語の看板を撮って、自分だけの学習カードにしましょう。"}}}},
-    "capture.heroTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"See it. Save it. Remember it."}},"ja":{"stringUnit":{"state":"translated","value":"見つけて、残して、覚える。"}}}},
-    "capture.heroBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your photo becomes the front of the card."}},"ja":{"stringUnit":{"state":"translated","value":"撮った写真がカードの表になります。"}}}},
-    "capture.stepPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Take or choose a photo"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮る・写真を選ぶ"}}}},
-    "capture.stepCheck" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check the suggested meaning"}},"ja":{"stringUnit":{"state":"translated","value":"提案された意味を確かめる"}}}},
-    "capture.stepSave" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Save and practice"}},"ja":{"stringUnit":{"state":"translated","value":"保存して学ぶ"}}}},
-    "capture.takePhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Take a sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮影"}}}},
-    "capture.choosePhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose from Photos"}},"ja":{"stringUnit":{"state":"translated","value":"写真から選ぶ"}}}},
-    "capture.cameraUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Camera isn't available here. Choose a photo from your library instead."}},"ja":{"stringUnit":{"state":"translated","value":"この端末ではカメラを使えません。写真から選んでください。"}}}},
-    "capture.cameraDenied" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Camera access is off. Allow it in iPhone Settings or choose a photo."}},"ja":{"stringUnit":{"state":"translated","value":"カメラの使用が許可されていません。iPhoneの設定で許可するか、写真を選んでください。"}}}},
-    "capture.openSettings" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Open iPhone Settings"}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneの設定を開く"}}}},
-    "capture.photoError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't open that photo. Please try another one."}},"ja":{"stringUnit":{"state":"translated","value":"写真を開けませんでした。別の写真でお試しください。"}}}},
-    "capture.previewTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check your photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を確認"}}}},
-    "capture.previewBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Make sure the Korean sign is easy to read."}},"ja":{"stringUnit":{"state":"translated","value":"看板の文字が読めるか確認しましょう。"}}}},
-    "capture.previewPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Selected Korean sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"選んだ韓国語の看板写真"}}}},
-    "capture.analysisDisclosure" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your photo will be sent to our analysis service and OpenAI only if you agree. Our server does not keep the photo."}},"ja":{"stringUnit":{"state":"translated","value":"同意すると、写真を当アプリの解析サービスとOpenAIに送ります。サーバーに写真は保存しません。"}}}},
-    "capture.analysisConsent" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"I agree to send this photo for AI analysis"}},"ja":{"stringUnit":{"state":"translated","value":"この写真をAI解析に送ることに同意します"}}}},
-    "capture.analyze" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Analyze this sign"}},"ja":{"stringUnit":{"state":"translated","value":"この看板を解析する"}}}},
-    "capture.retryAnalysis" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Try analysis again"}},"ja":{"stringUnit":{"state":"translated","value":"もう一度解析する"}}}},
-    "capture.analyzing" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reading the sign…"}},"ja":{"stringUnit":{"state":"translated","value":"看板を読み取っています…"}}}},
-    "capture.analysisSuggestion" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Suggested meaning"}},"ja":{"stringUnit":{"state":"translated","value":"看板の意味の候補"}}}},
-    "capture.analysisDraftNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"AI can make mistakes. Check the words against your photo."}},"ja":{"stringUnit":{"state":"translated","value":"AIの提案が違うこともあります。写真の文字と見比べてください。"}}}},
-    "capture.analysisUncertain" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The reading or meaning may be uncertain."}},"ja":{"stringUnit":{"state":"translated","value":"読み取りや意味がはっきりしない可能性があります。"}}}},
-    "capture.analysisNoSign" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"No readable Korean sign was found. Try a clearer photo."}},"ja":{"stringUnit":{"state":"translated","value":"読める韓国語の看板が見つかりませんでした。文字がはっきり写る写真でお試しください。"}}}},
-    "capture.analysisOffline" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"You're offline. Connect to the internet and try again."}},"ja":{"stringUnit":{"state":"translated","value":"オフラインです。インターネットに接続して、もう一度お試しください。"}}}},
-    "capture.analysisTimeout" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"This is taking too long. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"解析に時間がかかっています。もう一度お試しください。"}}}},
-    "capture.analysisRateLimited" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The service is busy. Wait a little, then try again."}},"ja":{"stringUnit":{"state":"translated","value":"現在、解析が混み合っています。少し待ってからお試しください。"}}}},
-    "capture.analysisUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Photo analysis isn't available right now. Please try again later."}},"ja":{"stringUnit":{"state":"translated","value":"現在、写真を解析できません。時間をおいてお試しください。"}}}},
-    "capture.analysisRejected" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"This photo couldn't be analyzed. Try another photo."}},"ja":{"stringUnit":{"state":"translated","value":"この写真は解析できませんでした。別の写真をお試しください。"}}}},
-    "capture.analysisFailed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't analyze the photo. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"写真を解析できませんでした。もう一度お試しください。"}}}},
-    "capture.newPhoto" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Try a new photo"}},"ja":{"stringUnit":{"state":"translated","value":"別の写真を撮る"}}}},
-    "capture.ocrReading" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reading Korean text on this iPhone…"}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneで韓国語の文字を読み取っています…"}}}},
-    "capture.readOnDevice" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Read Korean text on this iPhone"}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneで韓国語の文字を読み取る"}}}},
-    "capture.ocrOnlyNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"These are text guesses from your iPhone, not meanings. Check the photo before using one."}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneが読み取った文字の候補です。意味の解析結果ではありません。写真と照らし合わせてください。"}}}},
-    "capture.ocrCandidates" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose the Korean text you see"}},"ja":{"stringUnit":{"state":"translated","value":"写真に写っている韓国語を選ぶ"}}}},
-    "capture.ocrNoText" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"No Korean text was found on this iPhone. Try a clearer photo or enter it yourself."}},"ja":{"stringUnit":{"state":"translated","value":"このiPhoneでは韓国語の文字を見つけられませんでした。写真を変えるか、手入力してください。"}}}},
-    "capture.ocrUnavailable" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean text reading isn't supported on this iPhone. You can enter the text yourself."}},"ja":{"stringUnit":{"state":"translated","value":"このiPhoneでは韓国語の文字読み取りに対応していません。手入力できます。"}}}},
-    "capture.ocrFailed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't read the text on this iPhone. Try a new photo or enter it yourself."}},"ja":{"stringUnit":{"state":"translated","value":"iPhoneで文字を読み取れませんでした。別の写真を試すか、手入力してください。"}}}},
-    "capture.enterManually" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Enter the sign yourself"}},"ja":{"stringUnit":{"state":"translated","value":"看板の文字を自分で入力する"}}}},
-    "capture.manualDraftTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your text draft"}},"ja":{"stringUnit":{"state":"translated","value":"入力中の看板"}}}},
-    "capture.manualKorean" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Korean text on the sign"}},"ja":{"stringUnit":{"state":"translated","value":"看板に書かれた韓国語"}}}},
-    "capture.manualMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning in your language"}},"ja":{"stringUnit":{"state":"translated","value":"意味を入力"}}}},
-    "capture.manualCategory" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Category"}},"ja":{"stringUnit":{"state":"translated","value":"カテゴリー"}}}},
-    "capture.categoryUndecided" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Not sure yet"}},"ja":{"stringUnit":{"state":"translated","value":"まだわからない"}}}},
-    "capture.manualDraftNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check the Korean, meaning, and category against your photo before saving. OCR only reads text."}},"ja":{"stringUnit":{"state":"translated","value":"保存前に韓国語・意味・カテゴリーを写真と照らし合わせてください。文字の読み取りだけでは意味はわかりません。"}}}},
-    "capture.suggestForText" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Ask AI about this Korean text"}},"ja":{"stringUnit":{"state":"translated","value":"この韓国語についてAIに聞く"}}}},
-    "capture.alternatives" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Other text in the photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真に写っているほかの文字"}}}},
-    "capture.manualPlace" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Where you found it"}},"ja":{"stringUnit":{"state":"translated","value":"見つけた場所"}}}},
-    "capture.manualNote" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Memory note (optional)"}},"ja":{"stringUnit":{"state":"translated","value":"覚えておきたいこと（任意）"}}}},
-    "capture.defaultPlace" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"A sign I found in Korea"}},"ja":{"stringUnit":{"state":"translated","value":"韓国で見つけた看板"}}}},
-    "capture.saveSign" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Save to My signs"}},"ja":{"stringUnit":{"state":"translated","value":"自分の看板に保存"}}}},
-    "capture.saveInvalidKorean" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Enter Korean text from the sign, including at least one Hangul character."}},"ja":{"stringUnit":{"state":"translated","value":"看板にある韓国語を、ハングルを1文字以上含めて入力してください。"}}}},
-    "capture.saveMissingMeaning" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Add a meaning in your language before saving."}},"ja":{"stringUnit":{"state":"translated","value":"保存する前に意味を入力してください。"}}}},
-    "capture.saveMissingCategory" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Choose a category for this sign."}},"ja":{"stringUnit":{"state":"translated","value":"看板のカテゴリーを選んでください。"}}}},
-    "capture.saveTooLong" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"One or more fields exceed the character limit shown below them."}},"ja":{"stringUnit":{"state":"translated","value":"文字数の上限を超えた項目があります。各項目の下の上限をご確認ください。"}}}},
-    "capture.saveFailed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't save this sign. Your edits are still here. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を保存できませんでした。入力内容は残っています。もう一度お試しください。"}}}},
-    "capture.saveRollbackFailed" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saving failed and this photo draft could not be restored. Please start with a new photo."}},"ja":{"stringUnit":{"state":"translated","value":"保存に失敗し、写真の下書きも戻せませんでした。新しい写真からやり直してください。"}}}},
-    "capture.discard" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Discard photo"}},"ja":{"stringUnit":{"state":"translated","value":"写真を破棄"}}}},
-    "capture.draftHeader" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"New sign card"}},"ja":{"stringUnit":{"state":"translated","value":"新しい看板カード"}}}},
-    "capture.discardError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't remove this photo. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"写真を削除できませんでした。もう一度お試しください。"}}}},
-    "mySigns.eyebrow" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your own discoveries"}},"ja":{"stringUnit":{"state":"translated","value":"自分で見つけた看板"}}}},
-    "mySigns.count.one" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld sign collected"}},"ja":{"stringUnit":{"state":"translated","value":"集めた看板 %lld 枚"}}}},
-    "mySigns.count" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld signs collected"}},"ja":{"stringUnit":{"state":"translated","value":"集めた看板 %lld 枚"}}}},
-    "mySigns.emptyTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your collection starts outside."}},"ja":{"stringUnit":{"state":"translated","value":"最初の看板を探しに行こう。"}}}},
-    "mySigns.emptyBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"A sign you capture will appear here when you save it."}},"ja":{"stringUnit":{"state":"translated","value":"見つけた看板を撮って保存すると、ここに並びます。"}}}},
-    "mySigns.capture" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Capture a sign"}},"ja":{"stringUnit":{"state":"translated","value":"看板を撮る"}}}},
-    "mySigns.loadError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn't load your signs. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板を読み込めませんでした。もう一度お試しください。"}}}},
-    "mySigns.meaningPending" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning not confirmed yet"}},"ja":{"stringUnit":{"state":"translated","value":"意味はまだ確認されていません"}}}},
-    "mySigns.aiDraft" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"AI draft · check before using"}},"ja":{"stringUnit":{"state":"translated","value":"AIの下書き・利用前に確認"}}}},
-    "mySigns.note" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your note"}},"ja":{"stringUnit":{"state":"translated","value":"自分のメモ"}}}},
-    "mySigns.detailTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your sign"}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板"}}}},
-    "mySigns.edit" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Edit meaning"}},"ja":{"stringUnit":{"state":"translated","value":"意味を編集"}}}},
-    "mySigns.delete" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Delete sign"}},"ja":{"stringUnit":{"state":"translated","value":"看板を削除"}}}},
-    "mySigns.deleteConfirmTitle" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Delete this sign?"}},"ja":{"stringUnit":{"state":"translated","value":"この看板を削除しますか？"}}}},
-    "mySigns.deleteConfirmBody" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"This also removes its study history and photo."}},"ja":{"stringUnit":{"state":"translated","value":"学習履歴と写真も削除されます。"}}}},
-    "mySigns.meaningField" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Meaning in English"}},"ja":{"stringUnit":{"state":"translated","value":"日本語での意味"}}}},
-    "mySigns.placeField" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Where you found it (optional)"}},"ja":{"stringUnit":{"state":"translated","value":"見つけた場所（任意）"}}}},
-    "mySigns.noteField" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your note (optional)"}},"ja":{"stringUnit":{"state":"translated","value":"メモ（任意）"}}}},
-    "mySigns.saveChanges" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Save changes"}},"ja":{"stringUnit":{"state":"translated","value":"変更を保存"}}}},
-    "mySigns.meaningRequired" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Add a meaning before saving."}},"ja":{"stringUnit":{"state":"translated","value":"意味を入力してください。"}}}},
-    "mySigns.meaningTooLong" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Keep the meaning under 120 characters."}},"ja":{"stringUnit":{"state":"translated","value":"意味は120文字以内で入力してください。"}}}},
-    "mySigns.placeTooLong" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Keep the place under 80 characters."}},"ja":{"stringUnit":{"state":"translated","value":"場所は80文字以内で入力してください。"}}}},
-    "mySigns.noteTooLong" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Keep the note under 240 characters."}},"ja":{"stringUnit":{"state":"translated","value":"メモは240文字以内で入力してください。"}}}},
-    "mySigns.saveError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Could not save changes. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"変更を保存できませんでした。もう一度お試しください。"}}}},
-    "mySigns.deleteError" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Could not delete this sign. Please try again."}},"ja":{"stringUnit":{"state":"translated","value":"看板を削除できませんでした。もう一度お試しください。"}}}},
-    "mySigns.photoCleanupPending" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Sign deleted. The photo will be removed when cleanup succeeds."}},"ja":{"stringUnit":{"state":"translated","value":"看板を削除しました。写真の削除は再試行できます。"}}}},
-    "mySigns.retryCleanup" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Retry photo cleanup"}},"ja":{"stringUnit":{"state":"translated","value":"写真の削除を再試行"}}}},
-    "mySigns.photo" : {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Your sign photo"}},"ja":{"stringUnit":{"state":"translated","value":"保存した看板の写真"}}}}
+    "%@ %@" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "A sign worth remembering" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sign worth remembering"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覚えておきたい看板"
+          }
+        }
+      }
+    },
+    "brand.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign by Sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign by Sign"
+          }
+        }
+      }
+    },
+    "capture.alternatives" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other text in the photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真に写っているほかの文字"
+          }
+        }
+      }
+    },
+    "capture.analysisConsent" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I agree to send this photo for AI analysis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この写真をAI解析に送ることに同意します"
+          }
+        }
+      }
+    },
+    "capture.analysisDisclosure" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you agree, your photo is sent to the configured AI analysis service. The server does not keep the photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意すると、写真は設定されたAI解析サービスに送信されます。サーバーに写真は保存しません。"
+          }
+        }
+      }
+    },
+    "capture.analysisDraftNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI can make mistakes. Check the words against your photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIの提案が違うこともあります。写真の文字と見比べてください。"
+          }
+        }
+      }
+    },
+    "capture.analysisFailed" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't analyze the photo. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を解析できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisNoSign" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No readable sign was found. Try a clearer photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字を読み取れる看板が見つかりませんでした。文字がはっきり写る写真でお試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisOffline" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't connect to photo analysis. Check your connection and try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真の解析サービスに接続できません。通信状況を確認して、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisRateLimited" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service is busy. Wait a little, then try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、解析が混み合っています。少し待ってからお試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisRejected" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo couldn't be analyzed. Try another photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この写真は解析できませんでした。別の写真をお試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisSuggestion" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested meaning"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の意味の候補"
+          }
+        }
+      }
+    },
+    "capture.analysisTimeout" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is taking too long. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析に時間がかかっています。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisUnavailable" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo analysis isn't available right now. Please try again later."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、写真を解析できません。時間をおいてお試しください。"
+          }
+        }
+      }
+    },
+    "capture.analysisUncertain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reading or meaning may be uncertain."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取りや意味がはっきりしない可能性があります。"
+          }
+        }
+      }
+    },
+    "capture.analyze" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyze this sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この看板を解析する"
+          }
+        }
+      }
+    },
+    "capture.analyzing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the sign…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を読み取っています…"
+          }
+        }
+      }
+    },
+    "capture.cameraDenied" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access is off. Allow it in iPhone Settings or choose a photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラの使用が許可されていません。iPhoneの設定で許可するか、写真を選んでください。"
+          }
+        }
+      }
+    },
+    "capture.cameraUnavailable" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera isn't available here. Choose a photo from your library instead."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末ではカメラを使えません。写真から選んでください。"
+          }
+        }
+      }
+    },
+    "capture.categoryUndecided" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sure yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだわからない"
+          }
+        }
+      }
+    },
+    "capture.choosePhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from Photos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真から選ぶ"
+          }
+        }
+      }
+    },
+    "capture.defaultPlace" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sign I found in Korea"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国で見つけた看板"
+          }
+        }
+      }
+    },
+    "capture.discard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を破棄"
+          }
+        }
+      }
+    },
+    "capture.discardError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't remove this photo. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を削除できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "capture.draftHeader" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New sign card"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい看板カード"
+          }
+        }
+      }
+    },
+    "capture.enterManually" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the sign yourself"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の文字を自分で入力する"
+          }
+        }
+      }
+    },
+    "capture.eyebrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your street discoveries"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街で見つけた韓国語"
+          }
+        }
+      }
+    },
+    "capture.heroBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your photo becomes the front of the card."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮った写真がカードの表になります。"
+          }
+        }
+      }
+    },
+    "capture.heroTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See it. Save it. Remember it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つけて、残して、覚える。"
+          }
+        }
+      }
+    },
+    "capture.intro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photograph a Korean sign to start making your own study card."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街で見かけた韓国語の看板を撮って、自分だけの学習カードにしましょう。"
+          }
+        }
+      }
+    },
+    "capture.manualCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリー"
+          }
+        }
+      }
+    },
+    "capture.manualDraftNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the Korean, meaning, and category against your photo before saving. OCR only reads text."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存前に韓国語・意味・カテゴリーを写真と照らし合わせてください。文字の読み取りだけでは意味はわかりません。"
+          }
+        }
+      }
+    },
+    "capture.manualDraftTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your text draft"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力中の看板"
+          }
+        }
+      }
+    },
+    "capture.manualKorean" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text on the sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板に書かれた文字"
+          }
+        }
+      }
+    },
+    "capture.manualMeaning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meaning in your language"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意味を入力"
+          }
+        }
+      }
+    },
+    "capture.manualNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory note (optional)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覚えておきたいこと（任意）"
+          }
+        }
+      }
+    },
+    "capture.manualPlace" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where you found it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つけた場所"
+          }
+        }
+      }
+    },
+    "capture.newPhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a new photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の写真を撮る"
+          }
+        }
+      }
+    },
+    "capture.ocrCandidates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the text you see on the sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板に写っている文字を選ぶ"
+          }
+        }
+      }
+    },
+    "capture.ocrFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read the text on this iPhone. Try a new photo or enter it yourself."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで文字を読み取れませんでした。別の写真を試すか、手入力してください。"
+          }
+        }
+      }
+    },
+    "capture.ocrNoText" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sign text was found on this iPhone. Try a clearer photo or enter it yourself."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhoneでは看板の文字を見つけられませんでした。写真を変えるか、手入力してください。"
+          }
+        }
+      }
+    },
+    "capture.ocrOnlyNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are text guesses from your iPhone, not meanings. Check the photo before using one."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneが読み取った文字の候補です。意味の解析結果ではありません。写真と照らし合わせてください。"
+          }
+        }
+      }
+    },
+    "capture.ocrReading" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading sign text on this iPhone…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで看板の文字を読み取っています…"
+          }
+        }
+      }
+    },
+    "capture.ocrUnavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign text reading isn't supported on this iPhone. You can enter the text yourself."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhoneでは看板の文字を読み取れません。手入力できます。"
+          }
+        }
+      }
+    },
+    "capture.openSettings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open iPhone Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneの設定を開く"
+          }
+        }
+      }
+    },
+    "capture.photoError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open that photo. Please try another one."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を開けませんでした。別の写真でお試しください。"
+          }
+        }
+      }
+    },
+    "capture.previewBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make sure the Korean sign is easy to read."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の文字が読めるか確認しましょう。"
+          }
+        }
+      }
+    },
+    "capture.previewPhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected Korean sign photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んだ韓国語の看板写真"
+          }
+        }
+      }
+    },
+    "capture.previewTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を確認"
+          }
+        }
+      }
+    },
+    "capture.readOnDevice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read sign text on this iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで看板の文字を読み取る"
+          }
+        }
+      }
+    },
+    "capture.retryAnalysis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try analysis again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度解析する"
+          }
+        }
+      }
+    },
+    "capture.saveFailed" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save this sign. Your edits are still here. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を保存できませんでした。入力内容は残っています。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "capture.saveInvalidKorean" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the name or text shown on the sign."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板に書かれた店名や文字を入力してください。"
+          }
+        }
+      }
+    },
+    "capture.saveMissingCategory" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a category for this sign."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板のカテゴリーを選んでください。"
+          }
+        }
+      }
+    },
+    "capture.saveMissingMeaning" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a meaning in your language before saving."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存する前に意味を入力してください。"
+          }
+        }
+      }
+    },
+    "capture.saveRollbackFailed" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving failed and this photo draft could not be restored. Please start with a new photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存に失敗し、写真の下書きも戻せませんでした。新しい写真からやり直してください。"
+          }
+        }
+      }
+    },
+    "capture.saveSign" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to My signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の看板に保存"
+          }
+        }
+      }
+    },
+    "capture.saveTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One or more fields exceed the character limit shown below them."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字数の上限を超えた項目があります。各項目の下の上限をご確認ください。"
+          }
+        }
+      }
+    },
+    "capture.stepCheck" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the suggested meaning"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提案された意味を確かめる"
+          }
+        }
+      }
+    },
+    "capture.stepPhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を撮る・写真を選ぶ"
+          }
+        }
+      }
+    },
+    "capture.stepSave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save and practice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存して学ぶ"
+          }
+        }
+      }
+    },
+    "capture.suggestForText" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask AI about this Korean text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この韓国語についてAIに聞く"
+          }
+        }
+      }
+    },
+    "capture.takePhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a sign photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を撮影"
+          }
+        }
+      }
+    },
+    "capture.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect a sign you found."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つけた看板を集めよう。"
+          }
+        }
+      }
+    },
+    "category.amenities" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facilities"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設備・サービス"
+          }
+        }
+      }
+    },
+    "category.cafes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cafes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェ"
+          }
+        }
+      }
+    },
+    "category.health" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薬・健康"
+          }
+        }
+      }
+    },
+    "category.restaurants" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurants"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事"
+          }
+        }
+      }
+    },
+    "category.restrooms" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restrooms"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トイレ"
+          }
+        }
+      }
+    },
+    "category.safety" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Safety & rules"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全・ルール"
+          }
+        }
+      }
+    },
+    "category.shopping" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shopping"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買い物"
+          }
+        }
+      }
+    },
+    "category.sights" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sights"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "観光"
+          }
+        }
+      }
+    },
+    "category.stay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stay"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宿泊"
+          }
+        }
+      }
+    },
+    "category.transport" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transport"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交通"
+          }
+        }
+      }
+    },
+    "common.back" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻る"
+          }
+        }
+      }
+    },
+    "common.cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "common.close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "common.retry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昼"
+          }
+        }
+      }
+    },
+    "English" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英語"
+          }
+        }
+      }
+    },
+    "explanation.changeChoice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change choice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選び直す"
+          }
+        }
+      }
+    },
+    "explanation.choiceKnown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わかる"
+          }
+        }
+      }
+    },
+    "explanation.choiceUnknown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだわからない"
+          }
+        }
+      }
+    },
+    "explanation.currentChoice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回の選択"
+          }
+        }
+      }
+    },
+    "explanation.hearIt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hear it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "発音を聞く"
+          }
+        }
+      }
+    },
+    "explanation.loadError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open this sign. Try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の説明を開けませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "explanation.markedKnown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marked as known"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わかるに変更しました"
+          }
+        }
+      }
+    },
+    "explanation.missingMeaning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meaning is not available in your language yet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この言語の説明はまだありません。"
+          }
+        }
+      }
+    },
+    "explanation.savedForReview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved for review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで復習できます"
+          }
+        }
+      }
+    },
+    "explanation.swipeHint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up for the next sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上にスワイプして次の看板へ"
+          }
+        }
+      }
+    },
+    "Explore more" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore more"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もっと見てみる"
+          }
+        }
+      }
+    },
+    "focus.allSigns" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての看板"
+          }
+        }
+      }
+    },
+    "focus.exploreMore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore more"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もっと探す"
+          }
+        }
+      }
+    },
+    "focus.mustKnow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Must know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まず覚えたい"
+          }
+        }
+      }
+    },
+    "home.dashboardTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore the city"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街の看板を知ろう"
+          }
+        }
+      }
+    },
+    "home.dashboardSubtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick your signs and start practicing."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学びたい看板を選んで練習しましょう。"
+          }
+        }
+      }
+    },
+    "home.allCategories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて"
+          }
+        }
+      }
+    },
+    "home.allInFocus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All in this focus"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この範囲をすべて"
+          }
+        }
+      }
+    },
+    "home.chooseCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a category"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリを選ぶ"
+          }
+        }
+      }
+    },
+    "home.chooseFocus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your travel focus"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅に合わせて選ぶ"
+          }
+        }
+      }
+    },
+    "home.chooseNewPractice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a new practice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の練習を選ぶ"
+          }
+        }
+      }
+    },
+    "home.continueSession" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習のつづきから"
+          }
+        }
+      }
+    },
+    "home.day" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昼モード"
+          }
+        }
+      }
+    },
+    "home.error.load" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load your signs. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "home.error.save" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save your choice. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択を保存できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "home.explored" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signs explored"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学んだ看板"
+          }
+        }
+      }
+    },
+    "home.focus.allDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The full collection"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての看板から選べます"
+          }
+        }
+      }
+    },
+    "home.focus.exploreDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Places to enjoy on your trip"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅の楽しみが広がる看板"
+          }
+        }
+      }
+    },
+    "home.focus.mustKnowDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signs you may need right away"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動中や困ったときに役立つ看板"
+          }
+        }
+      }
+    },
+    "home.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the city, one sign at a time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街の看板で、韓国語を少しずつ。"
+          }
+        }
+      }
+    },
+    "home.heroLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your travel deck"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅先で役立つ看板"
+          }
+        }
+      }
+    },
+    "home.heroTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See it outside.\nKnow it inside."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街で見つけて、\n意味がわかる。"
+          }
+        }
+      }
+    },
+    "home.night" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜モード"
+          }
+        }
+      }
+    },
+    "home.practice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板で練習する"
+          }
+        }
+      }
+    },
+    "home.reviewCount" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld to review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板 %lld 枚"
+          }
+        }
+      }
+    },
+    "home.reviewSaved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the signs you saved"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで見る看板を復習"
+          }
+        }
+      }
+    },
+    "home.signCount.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板 %lld 枚"
+          }
+        }
+      }
+    },
+    "home.signsCount" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板 %lld 枚"
+          }
+        }
+      }
+    },
+    "home.subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel signs, sorted by what you need first."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅先で役立つ看板から、順番に学べます。"
+          }
+        }
+      }
+    },
+    "I know" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I know"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "わかる"
+          }
+        }
+      }
+    },
+    "launch.continue" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue learning"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習のつづきへ"
+          }
+        }
+      }
+    },
+    "launch.error.corruptPreferences" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App settings could not be read. Try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリの設定を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "launch.error.corruptSnapshot" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved learning data could not be read. The file has been preserved. Try again or restore a backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習データを読み込めませんでした。元のファイルは保護されています。再試行するか、バックアップから復元してください。"
+          }
+        }
+      }
+    },
+    "launch.error.generic" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to open learning progress. Try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録を開けませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "launch.error.unsupportedSchema" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved data uses a newer format. Update the app to continue."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存データは新しい形式です。アプリを更新してからお使いください。"
+          }
+        }
+      }
+    },
+    "launch.tagline" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the city, one sign at a time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街を歩きながら、看板から韓国語を覚えよう。"
+          }
+        }
+      }
+    },
+    "Listen" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "発音を聞く"
+          }
+        }
+      }
+    },
+    "Must know" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Must know"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず覚える"
+          }
+        }
+      }
+    },
+    "mySigns.aiDraft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI draft · check before using"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIの下書き・利用前に確認"
+          }
+        }
+      }
+    },
+    "mySigns.capture" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capture a sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を撮る"
+          }
+        }
+      }
+    },
+    "mySigns.count" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld signs collected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集めた看板 %lld 枚"
+          }
+        }
+      }
+    },
+    "mySigns.count.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sign collected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集めた看板 %lld 枚"
+          }
+        }
+      }
+    },
+    "mySigns.delete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を削除"
+          }
+        }
+      }
+    },
+    "mySigns.deleteConfirmBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This also removes its study history and photo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習履歴と写真も削除されます。"
+          }
+        }
+      }
+    },
+    "mySigns.deleteConfirmTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this sign?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この看板を削除しますか？"
+          }
+        }
+      }
+    },
+    "mySigns.deleteError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete this sign. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を削除できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "mySigns.detailTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した看板"
+          }
+        }
+      }
+    },
+    "mySigns.edit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit meaning"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意味を編集"
+          }
+        }
+      }
+    },
+    "mySigns.emptyBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sign you capture will appear here when you save it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つけた看板を撮って保存すると、ここに並びます。"
+          }
+        }
+      }
+    },
+    "mySigns.emptyTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your collection starts outside."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の看板を探しに行こう。"
+          }
+        }
+      }
+    },
+    "mySigns.eyebrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own discoveries"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で見つけた看板"
+          }
+        }
+      }
+    },
+    "mySigns.loadError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load your signs. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した看板を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "mySigns.meaningField" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meaning in English"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日本語での意味"
+          }
+        }
+      }
+    },
+    "mySigns.meaningPending" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meaning not confirmed yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意味はまだ確認されていません"
+          }
+        }
+      }
+    },
+    "mySigns.meaningRequired" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a meaning before saving."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意味を入力してください。"
+          }
+        }
+      }
+    },
+    "mySigns.meaningTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the meaning under 120 characters."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "意味は120文字以内で入力してください。"
+          }
+        }
+      }
+    },
+    "mySigns.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your note"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のメモ"
+          }
+        }
+      }
+    },
+    "mySigns.noteField" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your note (optional)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモ（任意）"
+          }
+        }
+      }
+    },
+    "mySigns.noteTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the note under 240 characters."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモは240文字以内で入力してください。"
+          }
+        }
+      }
+    },
+    "mySigns.photo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sign photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した看板の写真"
+          }
+        }
+      }
+    },
+    "mySigns.photoCleanupPending" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign deleted. The photo will be removed when cleanup succeeds."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を削除しました。写真の削除は再試行できます。"
+          }
+        }
+      }
+    },
+    "mySigns.placeField" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where you found it (optional)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つけた場所（任意）"
+          }
+        }
+      }
+    },
+    "mySigns.placeTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the place under 80 characters."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所は80文字以内で入力してください。"
+          }
+        }
+      }
+    },
+    "mySigns.retryCleanup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry photo cleanup"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真の削除を再試行"
+          }
+        }
+      }
+    },
+    "mySigns.saveChanges" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を保存"
+          }
+        }
+      }
+    },
+    "mySigns.saveError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save changes. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を保存できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜"
+          }
+        }
+      }
+    },
+    "onboarding.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See a sign. Decide if you know it. Discover what it means in real life."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を見て、意味がわかるか選ぶ。旅先で使える言葉を少しずつ覚えましょう。"
+          }
+        }
+      }
+    },
+    "onboarding.error.save" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save your start. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始の記録を保存できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "onboarding.eyebrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to sign by sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街の看板から始めよう"
+          }
+        }
+      }
+    },
+    "onboarding.known" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わかる"
+          }
+        }
+      }
+    },
+    "onboarding.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study offline · Photo analysis needs internet and your consent"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板はオフラインで学べます · 写真の解析には通信と同意が必要です"
+          }
+        }
+      }
+    },
+    "onboarding.photoDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Korean street sign outside a shop"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国の街角にある店の看板"
+          }
+        }
+      }
+    },
+    "onboarding.start" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start learning"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習を始める"
+          }
+        }
+      }
+    },
+    "onboarding.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Korean out in the world."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "街で見つけた韓国語を、読めるように。"
+          }
+        }
+      }
+    },
+    "onboarding.unknown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだわからない"
+          }
+        }
+      }
+    },
+    "Practice" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "練習"
+          }
+        }
+      }
+    },
+    "Read the city,\none sign at a time." : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the city,\none sign at a time."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看板を一つずつ読んで、街をもっと楽しもう。"
+          }
+        }
+      }
+    },
+    "Review" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復習"
+          }
+        }
+      }
+    },
+    "Review saved signs" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review saved signs"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存した看板を復習"
+          }
+        }
+      }
+    },
+    "review.emptyBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signs you mark for review will appear here."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「まだわからない」を選んだ看板がここに並びます。"
+          }
+        }
+      }
+    },
+    "review.emptyTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to review yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板はまだありません"
+          }
+        }
+      }
+    },
+    "review.learnSigns" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を学ぶ"
+          }
+        }
+      }
+    },
+    "review.loadError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load your review signs."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板を読み込めませんでした。"
+          }
+        }
+      }
+    },
+    "review.missingMeaning" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meaning not available in your language yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この言語の説明はまだありません"
+          }
+        }
+      }
+    },
+    "review.savedCount" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld signs saved for review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板 %lld枚"
+          }
+        }
+      }
+    },
+    "review.savedCount.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sign saved for review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板 %lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.all" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All %lld signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部で%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.all.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All available (%lld sign)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部で%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.available" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld signs available"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習できる看板：%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.available.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sign available"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習できる看板：%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.count" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.count.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚"
+          }
+        }
+      }
+    },
+    "sessionSetup.empty" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no signs to practice here yet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この範囲には、まだ練習できる看板がありません。"
+          }
+        }
+      }
+    },
+    "sessionSetup.error.changed" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The available signs changed. Go back and choose again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習できる看板が変わりました。戻って選び直してください。"
+          }
+        }
+      }
+    },
+    "sessionSetup.error.load" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load signs. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "sessionSetup.error.save" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't start practice. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習を始められませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "sessionSetup.notice.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice unavailable"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今は練習できません"
+          }
+        }
+      }
+    },
+    "sessionSetup.personal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で集めた看板"
+          }
+        }
+      }
+    },
+    "sessionSetup.personalAction" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice my signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集めた看板で練習"
+          }
+        }
+      }
+    },
+    "sessionSetup.replace.keep" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep current session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今の練習を続ける"
+          }
+        }
+      }
+    },
+    "sessionSetup.replace.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your saved answers will stay, but your unfinished session will be replaced."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答えた記録は残ります。途中までの練習は新しい練習に切り替わります。"
+          }
+        }
+      }
+    },
+    "sessionSetup.replace.start" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start new session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい練習を始める"
+          }
+        }
+      }
+    },
+    "sessionSetup.replace.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a new session?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい練習を始めますか？"
+          }
+        }
+      }
+    },
+    "sessionSetup.review" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signs to review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習したい看板"
+          }
+        }
+      }
+    },
+    "sessionSetup.reviewAction" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review now"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習を始める"
+          }
+        }
+      }
+    },
+    "sessionSetup.start" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %lld signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚の練習を始める"
+          }
+        }
+      }
+    },
+    "sessionSetup.start.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %lld sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚の練習を始める"
+          }
+        }
+      }
+    },
+    "sessionSetup.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many signs?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何枚の看板を練習しますか？"
+          }
+        }
+      }
+    },
+    "settings.autoPlay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play pronunciation automatically"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答えを見たら発音を再生"
+          }
+        }
+      }
+    },
+    "settings.day" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昼モード"
+          }
+        }
+      }
+    },
+    "settings.language" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App language"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示言語"
+          }
+        }
+      }
+    },
+    "settings.loadError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load settings. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "settings.night" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜モード"
+          }
+        }
+      }
+    },
+    "settings.onDevice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your learning progress and saved signs are stored on this iPhone."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録と保存した看板は、このiPhoneに保存されます。"
+          }
+        }
+      }
+    },
+    "settings.privacy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシー"
+          }
+        }
+      }
+    },
+    "settings.privacyAnalysis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you agree to AI analysis, your sign photo is sent to the configured AI analysis service. It is not stored on our server."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI解析に同意した場合、看板の写真は設定されたAI解析サービスに送信されます。サーバーには保存しません。"
+          }
+        }
+      }
+    },
+    "settings.privacyBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learning progress and saved signs are stored on this iPhone. You can erase your learning history in Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録と保存した看板は、このiPhoneに保存されます。学習記録は設定から消去できます。"
+          }
+        }
+      }
+    },
+    "settings.reset" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset learning history"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録を消去"
+          }
+        }
+      }
+    },
+    "settings.resetConfirm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase history"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を消去"
+          }
+        }
+      }
+    },
+    "settings.resetConfirmBody" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answers, review list, current session and results will be erased. Saved signs and app settings will stay."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解答・復習リスト・学習途中の内容・結果を消去します。保存した看板とアプリ設定は残ります。"
+          }
+        }
+      }
+    },
+    "settings.resetConfirmTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase learning history?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録を消去しますか？"
+          }
+        }
+      }
+    },
+    "settings.resetDone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learning history erased. Your saved signs are still here."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録を消去しました。保存した看板は残っています。"
+          }
+        }
+      }
+    },
+    "settings.resetError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't erase learning history. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習記録を消去できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "settings.saveError" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save that setting. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を保存できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "settings.theme" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示モード"
+          }
+        }
+      }
+    },
+    "settings.version" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン"
+          }
+        }
+      }
+    },
+    "shell.analysis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取り結果を確認"
+          }
+        }
+      }
+    },
+    "shell.explanation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look & learn"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の意味を知る"
+          }
+        }
+      }
+    },
+    "shell.practice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習"
+          }
+        }
+      }
+    },
+    "shell.summary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session complete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回の学習結果"
+          }
+        }
+      }
+    },
+    "shell.zoom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look closer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を拡大"
+          }
+        }
+      }
+    },
+    "sign by sign" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sign by sign"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sign by sign"
+          }
+        }
+      }
+    },
+    "study.audioError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio isn't available. You can still study the sign."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声を再生できません。写真からの学習は続けられます。"
+          }
+        }
+      }
+    },
+    "study.cardHint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to zoom · Swipe left to learn · Right if you know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真をタップして拡大 · 左へスワイプで復習 · わかれば右へ"
+          }
+        }
+      }
+    },
+    "study.finish" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果を見る"
+          }
+        }
+      }
+    },
+    "study.known" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I know"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わかる"
+          }
+        }
+      }
+    },
+    "study.listen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "発音を聞く"
+          }
+        }
+      }
+    },
+    "study.loadError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load this sign. Try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板を読み込めませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "study.next" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の看板へ"
+          }
+        }
+      }
+    },
+    "study.photoUnavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo unavailable"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を表示できません"
+          }
+        }
+      }
+    },
+    "study.progressCompact" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld／%2$lld枚"
+          }
+        }
+      }
+    },
+    "study.progressCompact.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld sign"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld／%2$lld枚"
+          }
+        }
+      }
+    },
+    "study.progressLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study progress"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習の進み具合"
+          }
+        }
+      }
+    },
+    "study.review" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する"
+          }
+        }
+      }
+    },
+    "study.saveError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save your answer. Try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答えを保存できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "study.signPhoto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korean street sign photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国の街角の看板写真"
+          }
+        }
+      }
+    },
+    "study.signPosition" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign %1$lld of %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld枚中%1$lld枚目"
+          }
+        }
+      }
+    },
+    "study.zoom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大"
+          }
+        }
+      }
+    },
+    "summary.backHome" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to home"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームに戻る"
+          }
+        }
+      }
+    },
+    "summary.completedCount" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You looked at %lld signs."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚の看板を学びました。"
+          }
+        }
+      }
+    },
+    "summary.completedCount.one" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You looked at %lld sign."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚の看板を学びました。"
+          }
+        }
+      }
+    },
+    "summary.knew" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I knew"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わかった"
+          }
+        }
+      }
+    },
+    "summary.loadError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open your results."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学習結果を開けませんでした。"
+          }
+        }
+      }
+    },
+    "summary.noReview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No signs saved for review this time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回は復習する看板がありません。"
+          }
+        }
+      }
+    },
+    "summary.previewUnavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signs from an earlier session are not available to preview."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の学習で復習する看板は、ここでは表示できません。"
+          }
+        }
+      }
+    },
+    "summary.reviewSaved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See signs to review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する看板を見る"
+          }
+        }
+      }
+    },
+    "summary.revisit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signs to revisit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度見たい看板"
+          }
+        }
+      }
+    },
+    "summary.toReview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習する"
+          }
+        }
+      }
+    },
+    "summary.wellDone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicely done"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おつかれさまです"
+          }
+        }
+      }
+    },
+    "Swipe up for the next sign" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe up for the next sign"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上にスワイプして次の看板へ"
+          }
+        }
+      }
+    },
+    "tab.capture" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capture"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮影"
+          }
+        }
+      }
+    },
+    "tab.learn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学ぶ"
+          }
+        }
+      }
+    },
+    "tab.mySigns" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My signs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の看板"
+          }
+        }
+      }
+    },
+    "tab.review" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習"
+          }
+        }
+      }
+    },
+    "tab.settings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Travel signs, sorted by what you need first." : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel signs, sorted by what you need first."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅で役立つ看板を、必要な順に。"
+          }
+        }
+      }
+    },
+    "Zoom" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拡大"
+          }
+        }
+      }
+    },
+    "zoom.in" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大"
+          }
+        }
+      }
+    },
+    "zoom.out" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom out"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮小"
+          }
+        }
+      }
+    },
+    "zoom.photo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlarged Korean sign photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡大した韓国語の看板写真"
+          }
+        }
+      }
+    },
+    "zoom.reset" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset zoom"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "倍率を戻す"
+          }
+        }
+      }
+    },
+    "가" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가"
+          }
+        }
+      }
+    },
+    "화장실  ·  Restrooms" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화장실  ·  Restrooms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화장실  ·  トイレ"
+          }
+        }
+      }
+    },
+    "日本語" : {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanese"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本語"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

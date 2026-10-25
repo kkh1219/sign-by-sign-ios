@@ -27,16 +27,20 @@ test('runtime injects the AI adapter when its server secret exists', () => {
 });
 
 test('configured HTTP server returns an image analysis through the injected provider', async () => {
-  const answer = { found: true, korean: '금연구역', categoryID: 'safety', alternatives: [],
+  const answer = { found: true, korean: '금연구역', businessName: '', categoryID: 'safety', alternatives: [],
     uncertain: false, uncertaintyReason: '', localized: {
-      en: { meaning: 'No smoking area', context: 'Do not smoke here.' },
-      ja: { meaning: '禁煙エリア', context: 'ここでは喫煙できません。' }
+      en: { meaning: 'No smoking area', context: 'Do not smoke here.', placeType: '', evidence: '' },
+      ja: { meaning: '禁煙エリア', context: 'ここでは喫煙できません。', placeType: '', evidence: '' }
     } };
+  let calls = 0;
   const fetchImpl = async (_url, options) => {
+    calls += 1;
     const payload = JSON.parse(options.body);
     assert.equal(payload.store, false);
     assert.match(payload.input[0].content[1].image_url, /^data:image\/jpeg;base64,/);
-    return { ok: true, json: async () => ({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(answer) }] }] }) };
+    const value = calls === 1 ? answer : { visibleName: '금연구역', otherVisibleText: [],
+      categoryID: 'safety', categoryEvidence: '금연구역', uncertain: false };
+    return { ok: true, json: async () => ({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] }) };
   };
   const server = createConfiguredServer({ ...base, AI_PROVIDER_API_KEY: 'provider-secret' }, { fetchImpl });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -52,5 +56,6 @@ test('configured HTTP server returns an image analysis through the injected prov
     const body = await response.json();
     assert.equal(body.korean, '금연구역');
     assert.equal(body.localized.ja.meaning, '禁煙エリア');
+    assert.equal(calls, 2);
   } finally { await new Promise(resolve => server.close(resolve)); }
 });

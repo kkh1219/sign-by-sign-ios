@@ -220,8 +220,6 @@ struct StudyCardView: View {
                 catch { audioFailed = true }
             }
             Spacer(minLength: 2)
-            action(.zoom, "study.zoom") { onZoom(deck.current) }
-            Spacer(minLength: 2)
             action(.known, "study.known") { submit(.known) }
         }
         .padding(.top, 8)
@@ -230,7 +228,8 @@ struct StudyCardView: View {
 
     private func action(_ kind: SignRoundActionKind, _ title: LocalizedStringKey,
                         action: @escaping () -> Void) -> some View {
-        SignRoundActionButton(kind: kind, title: title, theme: theme, action: action)
+        SignRoundActionButton(kind: kind, title: title, theme: theme,
+                              wide: kind == .audio, action: action)
             .disabled(isAnswering)
             .accessibilityIdentifier(actionIdentifier(kind))
     }
@@ -307,6 +306,7 @@ struct StudyCardView: View {
         case .restrooms: "category.restrooms"
         case .safety: "category.safety"
         case .health: "category.health"
+        case .amenities: "category.amenities"
         case .restaurants: "category.restaurants"
         case .cafes: "category.cafes"
         case .shopping: "category.shopping"
@@ -321,6 +321,7 @@ struct StudyCardView: View {
         case .restrooms: "🚻"
         case .safety: "🚭"
         case .health: "💊"
+        case .amenities: "🧳"
         case .restaurants: "🍽️"
         case .cafes: "☕"
         case .shopping: "🛍️"

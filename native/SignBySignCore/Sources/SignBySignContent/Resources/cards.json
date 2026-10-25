@@ -1,26 +1,1170 @@
 {
   "schemaVersion": 1,
   "cards": [
-    {"id":"exit","categoryID":"transport","korean":"출구","photo":"exit.jpg","audio":"exit.mp3","ordinal":1},
-    {"id":"takeout","categoryID":"cafe","korean":"포장 가능","photo":"takeout.jpg","audio":"takeout.mp3","ordinal":2},
-    {"id":"pharmacy","categoryID":"health","korean":"약국","photo":"pharmacy.jpg","audio":"pharmacy.mp3","ordinal":3},
-    {"id":"noentry","categoryID":"safety","korean":"출입 금지","photo":"noentry.jpg","audio":"noentry.mp3","ordinal":4},
-    {"id":"sale","categoryID":"shopping","korean":"할인","photo":"sale.jpg","audio":"sale.mp3","ordinal":5},
-    {"id":"checkin","categoryID":"stay","korean":"체크인","photo":"checkin.jpg","photoFocus":{"scale":2.4,"x":0.6,"y":0.38},"audio":"checkin.mp3","ordinal":6},
-    {"id":"transfer","categoryID":"transport","korean":"환승","photo":"transfer.jpg","audio":"transfer.mp3","ordinal":7},
-    {"id":"open","categoryID":"restaurant","korean":"영업중","photo":"open.jpg","audio":"open.mp3","ordinal":8},
-    {"id":"restroom","categoryID":"restroom","korean":"화장실","photo":"restroom.jpg","audio":"restroom.mp3","ordinal":9},
-    {"id":"nosmoking","categoryID":"safety","korean":"금연구역","photo":"nosmoking-v2.jpg","audio":null,"ordinal":10},
-    {"id":"slippery","categoryID":"safety","korean":"미끄럼 주의","photo":"slippery.jpg","audio":"slippery.mp3","ordinal":11},
-    {"id":"checkout","categoryID":"shopping","korean":"계산대","photo":"checkout.jpg","audio":"checkout.mp3","ordinal":12},
-    {"id":"frontdesk","categoryID":"stay","korean":"프런트","photo":"frontdesk.jpg","audio":"frontdesk.mp3","ordinal":13},
-    {"id":"moneyexchange","categoryID":"shopping","korean":"환전","photo":"moneyexchange.jpg","audio":"moneyexchange.mp3","ordinal":14},
-    {"id":"hanbokrental","categoryID":"sights","korean":"한복 대여","photo":"hanbokrental.jpg","audio":"hanbokrental.mp3","ordinal":15},
-    {"id":"ticket","categoryID":"sights","korean":"매표소","photo":"ticket.jpg","audio":"ticket.mp3","ordinal":16},
-    {"id":"traditionaltea","categoryID":"cafe","korean":"전통차","photo":"traditionaltea.jpg","audio":"traditionaltea.mp3","ordinal":17},
-    {"id":"noodles","categoryID":"restaurant","korean":"칼국수","photo":"noodles.jpg","audio":"noodles.mp3","ordinal":18},
-    {"id":"fishmarket","categoryID":"shopping","korean":"어시장","photo":"fishmarket.jpg","audio":"fishmarket.mp3","ordinal":19},
-    {"id":"beach","categoryID":"sights","korean":"해수욕장","photo":"beach.jpg","audio":"beach.mp3","ordinal":20},
-    {"id":"busstop","categoryID":"transport","korean":"버스 정류장","photo":"busstop.jpg","audio":"busstop.mp3","ordinal":21}
+    {
+      "id": "exit",
+      "categoryID": "transport",
+      "korean": "출구",
+      "photo": "exit.jpg",
+      "audio": "exit.mp3",
+      "ordinal": 1
+    },
+    {
+      "id": "takeout",
+      "categoryID": "cafe",
+      "korean": "포장 가능",
+      "photo": "takeout.jpg",
+      "audio": "takeout.mp3",
+      "ordinal": 2
+    },
+    {
+      "id": "pharmacy",
+      "categoryID": "health",
+      "korean": "약국",
+      "photo": "pharmacy.jpg",
+      "audio": "pharmacy.mp3",
+      "ordinal": 3
+    },
+    {
+      "id": "noentry",
+      "categoryID": "safety",
+      "korean": "출입 금지",
+      "photo": "noentry.jpg",
+      "audio": "noentry.mp3",
+      "ordinal": 4
+    },
+    {
+      "id": "sale",
+      "categoryID": "shopping",
+      "korean": "할인",
+      "photo": "sale.jpg",
+      "audio": "sale.mp3",
+      "ordinal": 5
+    },
+    {
+      "id": "checkin",
+      "categoryID": "stay",
+      "korean": "체크인",
+      "photo": "checkin.jpg",
+      "photoFocus": {
+        "scale": 2.4,
+        "x": 0.6,
+        "y": 0.38
+      },
+      "audio": "checkin.mp3",
+      "ordinal": 6
+    },
+    {
+      "id": "transfer",
+      "categoryID": "transport",
+      "korean": "환승",
+      "photo": "transfer.jpg",
+      "audio": "transfer.mp3",
+      "ordinal": 7
+    },
+    {
+      "id": "open",
+      "categoryID": "restaurant",
+      "korean": "영업중",
+      "photo": "open.jpg",
+      "audio": "open.mp3",
+      "ordinal": 8
+    },
+    {
+      "id": "restroom",
+      "categoryID": "restroom",
+      "korean": "화장실",
+      "photo": "restroom.jpg",
+      "audio": "restroom.mp3",
+      "ordinal": 9
+    },
+    {
+      "id": "nosmoking",
+      "categoryID": "safety",
+      "korean": "금연구역",
+      "photo": "nosmoking-v2.jpg",
+      "audio": null,
+      "ordinal": 10
+    },
+    {
+      "id": "slippery",
+      "categoryID": "safety",
+      "korean": "미끄럼 주의",
+      "photo": "slippery.jpg",
+      "audio": "slippery.mp3",
+      "ordinal": 11
+    },
+    {
+      "id": "checkout",
+      "categoryID": "shopping",
+      "korean": "계산대",
+      "photo": "checkout.jpg",
+      "audio": "checkout.mp3",
+      "ordinal": 12
+    },
+    {
+      "id": "frontdesk",
+      "categoryID": "stay",
+      "korean": "프런트",
+      "photo": "frontdesk.jpg",
+      "audio": "frontdesk.mp3",
+      "ordinal": 13
+    },
+    {
+      "id": "moneyexchange",
+      "categoryID": "shopping",
+      "korean": "환전",
+      "photo": "moneyexchange.jpg",
+      "audio": "moneyexchange.mp3",
+      "ordinal": 14
+    },
+    {
+      "id": "hanbokrental",
+      "categoryID": "sights",
+      "korean": "한복 대여",
+      "photo": "hanbokrental.jpg",
+      "audio": "hanbokrental.mp3",
+      "ordinal": 15
+    },
+    {
+      "id": "ticket",
+      "categoryID": "sights",
+      "korean": "매표소",
+      "photo": "ticket.jpg",
+      "audio": "ticket.mp3",
+      "ordinal": 16
+    },
+    {
+      "id": "traditionaltea",
+      "categoryID": "cafe",
+      "korean": "전통차",
+      "photo": "traditionaltea.jpg",
+      "audio": "traditionaltea.mp3",
+      "ordinal": 17
+    },
+    {
+      "id": "noodles",
+      "categoryID": "restaurant",
+      "korean": "칼국수",
+      "photo": "noodles.jpg",
+      "audio": "noodles.mp3",
+      "ordinal": 18
+    },
+    {
+      "id": "fishmarket",
+      "categoryID": "shopping",
+      "korean": "어시장",
+      "photo": "fishmarket.jpg",
+      "audio": "fishmarket.mp3",
+      "ordinal": 19
+    },
+    {
+      "id": "beach",
+      "categoryID": "sights",
+      "korean": "해수욕장",
+      "photo": "beach.jpg",
+      "audio": "beach.mp3",
+      "ordinal": 20
+    },
+    {
+      "id": "busstop",
+      "categoryID": "transport",
+      "korean": "버스 정류장",
+      "photo": "busstop.jpg",
+      "audio": "busstop.mp3",
+      "ordinal": 21
+    },
+    {
+      "id": "duty-free-shop",
+      "categoryID": "shopping",
+      "korean": "면세점",
+      "photo": "duty-free-shop.jpg",
+      "audio": null,
+      "ordinal": 22
+    },
+    {
+      "id": "luggage-lockers",
+      "categoryID": "amenities",
+      "korean": "물품 보관함",
+      "photo": "luggage-lockers.jpg",
+      "audio": null,
+      "ordinal": 23
+    },
+    {
+      "id": "tourist-information",
+      "categoryID": "sights",
+      "korean": "관광안내소",
+      "photo": "tourist-information.jpg",
+      "audio": null,
+      "ordinal": 24
+    },
+    {
+      "id": "subway-station",
+      "categoryID": "transport",
+      "korean": "지하철역",
+      "photo": "subway-station.jpg",
+      "audio": null,
+      "ordinal": 25
+    },
+    {
+      "id": "taxi-stand",
+      "categoryID": "transport",
+      "korean": "택시 승강장",
+      "photo": "taxi-stand.jpg",
+      "audio": null,
+      "ordinal": 26
+    },
+    {
+      "id": "airport-bus",
+      "categoryID": "transport",
+      "korean": "공항버스",
+      "photo": "airport-bus.jpg",
+      "audio": null,
+      "ordinal": 27
+    },
+    {
+      "id": "parking",
+      "categoryID": "transport",
+      "korean": "주차장",
+      "photo": "parking.jpg",
+      "audio": null,
+      "ordinal": 28
+    },
+    {
+      "id": "bicycle-rental",
+      "categoryID": "transport",
+      "korean": "자전거 대여",
+      "photo": "bicycle-rental.jpg",
+      "audio": null,
+      "ordinal": 29
+    },
+    {
+      "id": "emergency-exit",
+      "categoryID": "safety",
+      "korean": "비상구",
+      "photo": "emergency-exit.jpg",
+      "audio": null,
+      "ordinal": 30
+    },
+    {
+      "id": "emergency-room",
+      "categoryID": "health",
+      "korean": "응급실",
+      "photo": "emergency-room.jpg",
+      "audio": null,
+      "ordinal": 31
+    },
+    {
+      "id": "evacuation-shelter",
+      "categoryID": "safety",
+      "korean": "대피소",
+      "photo": "evacuation-shelter.jpg",
+      "audio": null,
+      "ordinal": 32
+    },
+    {
+      "id": "fire-extinguisher",
+      "categoryID": "safety",
+      "korean": "소화기",
+      "photo": "fire-extinguisher.jpg",
+      "audio": null,
+      "ordinal": 33
+    },
+    {
+      "id": "no-photography",
+      "categoryID": "safety",
+      "korean": "사진 촬영 금지",
+      "photo": "no-photography.jpg",
+      "audio": null,
+      "ordinal": 34
+    },
+    {
+      "id": "no-pets",
+      "categoryID": "safety",
+      "korean": "반려동물 출입 금지",
+      "photo": "no-pets.jpg",
+      "audio": null,
+      "ordinal": 35
+    },
+    {
+      "id": "elevator",
+      "categoryID": "amenities",
+      "korean": "엘리베이터",
+      "photo": "elevator.jpg",
+      "audio": null,
+      "ordinal": 36
+    },
+    {
+      "id": "free-wifi",
+      "categoryID": "amenities",
+      "korean": "무료 와이파이",
+      "photo": "free-wifi.jpg",
+      "audio": null,
+      "ordinal": 37
+    },
+    {
+      "id": "nursing-room",
+      "categoryID": "amenities",
+      "korean": "수유실",
+      "photo": "nursing-room.jpg",
+      "audio": null,
+      "ordinal": 38
+    },
+    {
+      "id": "convenience-store",
+      "categoryID": "shopping",
+      "korean": "편의점",
+      "photo": "convenience-store.jpg",
+      "audio": null,
+      "ordinal": 39
+    },
+    {
+      "id": "souvenirs",
+      "categoryID": "shopping",
+      "korean": "기념품",
+      "photo": "souvenirs.jpg",
+      "audio": null,
+      "ordinal": 40
+    },
+    {
+      "id": "traditional-market",
+      "categoryID": "shopping",
+      "korean": "전통시장",
+      "photo": "traditional-market.jpg",
+      "audio": null,
+      "ordinal": 41
+    },
+    {
+      "id": "refund",
+      "categoryID": "shopping",
+      "korean": "환불",
+      "photo": "refund.jpg",
+      "audio": null,
+      "ordinal": 42
+    },
+    {
+      "id": "cafe",
+      "categoryID": "cafe",
+      "korean": "카페",
+      "photo": "cafe.jpg",
+      "audio": null,
+      "ordinal": 43
+    },
+    {
+      "id": "bakery",
+      "categoryID": "cafe",
+      "korean": "베이커리",
+      "photo": "bakery.jpg",
+      "audio": null,
+      "ordinal": 44
+    },
+    {
+      "id": "gukbap",
+      "categoryID": "restaurant",
+      "korean": "국밥",
+      "photo": "gukbap.jpg",
+      "audio": null,
+      "ordinal": 45
+    },
+    {
+      "id": "fried-chicken",
+      "categoryID": "restaurant",
+      "korean": "치킨",
+      "photo": "fried-chicken.jpg",
+      "audio": null,
+      "ordinal": 46
+    },
+    {
+      "id": "vegetarian",
+      "categoryID": "restaurant",
+      "korean": "채식",
+      "photo": "vegetarian.jpg",
+      "audio": null,
+      "ordinal": 47
+    },
+    {
+      "id": "reserved-seating",
+      "categoryID": "restaurant",
+      "korean": "예약석",
+      "photo": "reserved-seating.jpg",
+      "audio": null,
+      "ordinal": 48
+    },
+    {
+      "id": "museum",
+      "categoryID": "sights",
+      "korean": "박물관",
+      "photo": "museum.jpg",
+      "audio": null,
+      "ordinal": 49
+    },
+    {
+      "id": "art-museum",
+      "categoryID": "sights",
+      "korean": "미술관",
+      "photo": "art-museum.jpg",
+      "audio": null,
+      "ordinal": 50
+    },
+    {
+      "id": "performance-hall",
+      "categoryID": "sights",
+      "korean": "공연장",
+      "photo": "performance-hall.jpg",
+      "audio": null,
+      "ordinal": 51
+    },
+    {
+      "id": "observation-deck",
+      "categoryID": "sights",
+      "korean": "전망대",
+      "photo": "observation-deck.jpg",
+      "audio": null,
+      "ordinal": 52
+    },
+    {
+      "id": "hiking-trail",
+      "categoryID": "sights",
+      "korean": "등산로",
+      "photo": "hiking-trail.jpg",
+      "audio": null,
+      "ordinal": 53
+    },
+    {
+      "id": "train-station",
+      "categoryID": "transport",
+      "korean": "기차역",
+      "photo": "train-station.jpg",
+      "audio": null,
+      "ordinal": 54
+    },
+    {
+      "id": "express-bus",
+      "categoryID": "transport",
+      "korean": "고속버스",
+      "photo": "express-bus.jpg",
+      "audio": null,
+      "ordinal": 55
+    },
+    {
+      "id": "airport-rail",
+      "categoryID": "transport",
+      "korean": "공항철도",
+      "photo": "airport-rail.jpg",
+      "audio": null,
+      "ordinal": 56
+    },
+    {
+      "id": "ticket-gates",
+      "categoryID": "transport",
+      "korean": "개찰구",
+      "photo": "ticket-gates.jpg",
+      "audio": null,
+      "ordinal": 57
+    },
+    {
+      "id": "departures",
+      "categoryID": "transport",
+      "korean": "출발",
+      "photo": "departures.jpg",
+      "audio": null,
+      "ordinal": 58
+    },
+    {
+      "id": "arrivals",
+      "categoryID": "transport",
+      "korean": "도착",
+      "photo": "arrivals.jpg",
+      "audio": null,
+      "ordinal": 59
+    },
+    {
+      "id": "police-station",
+      "categoryID": "safety",
+      "korean": "경찰서",
+      "photo": "police-station.jpg",
+      "audio": null,
+      "ordinal": 60
+    },
+    {
+      "id": "lost-found",
+      "categoryID": "safety",
+      "korean": "분실물 센터",
+      "photo": "lost-found.jpg",
+      "audio": null,
+      "ordinal": 61
+    },
+    {
+      "id": "clinic",
+      "categoryID": "health",
+      "korean": "진료소",
+      "photo": "clinic.jpg",
+      "audio": null,
+      "ordinal": 62
+    },
+    {
+      "id": "smoking-area",
+      "categoryID": "safety",
+      "korean": "흡연구역",
+      "photo": "smoking-area.jpg",
+      "audio": null,
+      "ordinal": 63
+    },
+    {
+      "id": "construction",
+      "categoryID": "safety",
+      "korean": "공사 중",
+      "photo": "construction.jpg",
+      "audio": null,
+      "ordinal": 64
+    },
+    {
+      "id": "child-help",
+      "categoryID": "safety",
+      "korean": "미아 보호소",
+      "photo": "child-help.jpg",
+      "audio": null,
+      "ordinal": 65
+    },
+    {
+      "id": "atm",
+      "categoryID": "amenities",
+      "korean": "현금인출기",
+      "photo": "atm.jpg",
+      "audio": null,
+      "ordinal": 66
+    },
+    {
+      "id": "charging-station",
+      "categoryID": "amenities",
+      "korean": "충전소",
+      "photo": "charging-station.jpg",
+      "audio": null,
+      "ordinal": 67
+    },
+    {
+      "id": "lounge",
+      "categoryID": "amenities",
+      "korean": "휴게실",
+      "photo": "lounge.jpg",
+      "audio": null,
+      "ordinal": 68
+    },
+    {
+      "id": "shower-room",
+      "categoryID": "amenities",
+      "korean": "샤워실",
+      "photo": "shower-room.jpg",
+      "audio": null,
+      "ordinal": 69
+    },
+    {
+      "id": "tteokbokki",
+      "categoryID": "restaurant",
+      "korean": "떡볶이",
+      "photo": "tteokbokki.jpg",
+      "audio": null,
+      "ordinal": 70
+    },
+    {
+      "id": "samgyeopsal",
+      "categoryID": "restaurant",
+      "korean": "삼겹살",
+      "photo": "samgyeopsal.jpg",
+      "audio": null,
+      "ordinal": 71
+    },
+    {
+      "id": "naengmyeon",
+      "categoryID": "restaurant",
+      "korean": "냉면",
+      "photo": "naengmyeon.jpg",
+      "audio": null,
+      "ordinal": 72
+    },
+    {
+      "id": "bibimbap",
+      "categoryID": "restaurant",
+      "korean": "비빔밥",
+      "photo": "bibimbap.jpg",
+      "audio": null,
+      "ordinal": 73
+    },
+    {
+      "id": "korean-food",
+      "categoryID": "restaurant",
+      "korean": "한식",
+      "photo": "korean-food.jpg",
+      "audio": null,
+      "ordinal": 74
+    },
+    {
+      "id": "self-order",
+      "categoryID": "restaurant",
+      "korean": "무인 주문",
+      "photo": "self-order.jpg",
+      "audio": null,
+      "ordinal": 75
+    },
+    {
+      "id": "spicy",
+      "categoryID": "restaurant",
+      "korean": "매운맛",
+      "photo": "spicy.jpg",
+      "audio": null,
+      "ordinal": 76
+    },
+    {
+      "id": "waitlist",
+      "categoryID": "restaurant",
+      "korean": "대기 등록",
+      "photo": "waitlist.jpg",
+      "audio": null,
+      "ordinal": 77
+    },
+    {
+      "id": "cosmetics",
+      "categoryID": "shopping",
+      "korean": "화장품",
+      "photo": "cosmetics.jpg",
+      "audio": null,
+      "ordinal": 78
+    },
+    {
+      "id": "bookstore",
+      "categoryID": "shopping",
+      "korean": "서점",
+      "photo": "bookstore.jpg",
+      "audio": null,
+      "ordinal": 79
+    },
+    {
+      "id": "clothing",
+      "categoryID": "shopping",
+      "korean": "의류",
+      "photo": "clothing.jpg",
+      "audio": null,
+      "ordinal": 80
+    },
+    {
+      "id": "tax-refund",
+      "categoryID": "shopping",
+      "korean": "택스리펀드",
+      "photo": "tax-refund.jpg",
+      "audio": null,
+      "ordinal": 81
+    },
+    {
+      "id": "tasting",
+      "categoryID": "shopping",
+      "korean": "시식",
+      "photo": "tasting.jpg",
+      "audio": null,
+      "ordinal": 82
+    },
+    {
+      "id": "traditional-crafts",
+      "categoryID": "shopping",
+      "korean": "전통 공예",
+      "photo": "traditional-crafts.jpg",
+      "audio": null,
+      "ordinal": 83
+    },
+    {
+      "id": "exhibition-hall",
+      "categoryID": "sights",
+      "korean": "전시관",
+      "photo": "exhibition-hall.jpg",
+      "audio": null,
+      "ordinal": 84
+    },
+    {
+      "id": "temple",
+      "categoryID": "sights",
+      "korean": "사찰",
+      "photo": "temple.jpg",
+      "audio": null,
+      "ordinal": 85
+    },
+    {
+      "id": "cultural-heritage",
+      "categoryID": "sights",
+      "korean": "문화재",
+      "photo": "cultural-heritage.jpg",
+      "audio": null,
+      "ordinal": 86
+    },
+    {
+      "id": "park",
+      "categoryID": "sights",
+      "korean": "공원",
+      "photo": "park.jpg",
+      "audio": null,
+      "ordinal": 87
+    },
+    {
+      "id": "night-market",
+      "categoryID": "sights",
+      "korean": "야시장",
+      "photo": "night-market.jpg",
+      "audio": null,
+      "ordinal": 88
+    },
+    {
+      "id": "cruise-boat",
+      "categoryID": "sights",
+      "korean": "유람선",
+      "photo": "cruise-boat.jpg",
+      "audio": null,
+      "ordinal": 89
+    },
+    {
+      "id": "map-board",
+      "categoryID": "sights",
+      "korean": "안내도",
+      "photo": "map-board.jpg",
+      "audio": null,
+      "ordinal": 90
+    },
+    {
+      "id": "photo-spot",
+      "categoryID": "sights",
+      "korean": "포토존",
+      "photo": "photo-spot.jpg",
+      "audio": null,
+      "ordinal": 91
+    },
+    {
+      "id": "platform",
+      "categoryID": "transport",
+      "korean": "승강장",
+      "photo": "platform.jpg",
+      "audio": null,
+      "ordinal": 92
+    },
+    {
+      "id": "boarding-gate",
+      "categoryID": "transport",
+      "korean": "탑승구",
+      "photo": "boarding-gate.jpg",
+      "audio": null,
+      "ordinal": 93
+    },
+    {
+      "id": "baggage-claim",
+      "categoryID": "transport",
+      "korean": "수하물 찾는 곳",
+      "photo": "baggage-claim.jpg",
+      "audio": null,
+      "ordinal": 94
+    },
+    {
+      "id": "bus-terminal",
+      "categoryID": "transport",
+      "korean": "버스터미널",
+      "photo": "bus-terminal.jpg",
+      "audio": null,
+      "ordinal": 95
+    },
+    {
+      "id": "airport",
+      "categoryID": "transport",
+      "korean": "공항",
+      "photo": "airport.jpg",
+      "audio": null,
+      "ordinal": 96
+    },
+    {
+      "id": "get-off",
+      "categoryID": "transport",
+      "korean": "하차",
+      "photo": "get-off.jpg",
+      "audio": null,
+      "ordinal": 97
+    },
+    {
+      "id": "last-train",
+      "categoryID": "transport",
+      "korean": "막차",
+      "photo": "last-train.jpg",
+      "audio": null,
+      "ordinal": 98
+    },
+    {
+      "id": "timetable",
+      "categoryID": "transport",
+      "korean": "운행 시간표",
+      "photo": "timetable.jpg",
+      "audio": null,
+      "ordinal": 99
+    },
+    {
+      "id": "shuttle-bus",
+      "categoryID": "transport",
+      "korean": "셔틀버스",
+      "photo": "shuttle-bus.jpg",
+      "audio": null,
+      "ordinal": 100
+    },
+    {
+      "id": "emergency-phone",
+      "categoryID": "safety",
+      "korean": "긴급전화",
+      "photo": "emergency-phone.jpg",
+      "audio": null,
+      "ordinal": 101
+    },
+    {
+      "id": "aed",
+      "categoryID": "health",
+      "korean": "자동심장충격기",
+      "photo": "aed.jpg",
+      "audio": null,
+      "ordinal": 102
+    },
+    {
+      "id": "emergency-bell",
+      "categoryID": "safety",
+      "korean": "비상벨",
+      "photo": "emergency-bell.jpg",
+      "audio": null,
+      "ordinal": 103
+    },
+    {
+      "id": "pedestrian-only",
+      "categoryID": "safety",
+      "korean": "보행자 전용",
+      "photo": "pedestrian-only.jpg",
+      "audio": null,
+      "ordinal": 104
+    },
+    {
+      "id": "no-cycling",
+      "categoryID": "safety",
+      "korean": "자전거 통행 금지",
+      "photo": "no-cycling.jpg",
+      "audio": null,
+      "ordinal": 105
+    },
+    {
+      "id": "danger",
+      "categoryID": "safety",
+      "korean": "위험",
+      "photo": "danger.jpg",
+      "audio": null,
+      "ordinal": 106
+    },
+    {
+      "id": "watch-belongings",
+      "categoryID": "safety",
+      "korean": "소지품 주의",
+      "photo": "watch-belongings.jpg",
+      "audio": null,
+      "ordinal": 107
+    },
+    {
+      "id": "no-vehicles",
+      "categoryID": "safety",
+      "korean": "차량 진입 금지",
+      "photo": "no-vehicles.jpg",
+      "audio": null,
+      "ordinal": 108
+    },
+    {
+      "id": "falling-rocks",
+      "categoryID": "safety",
+      "korean": "낙석 주의",
+      "photo": "falling-rocks.jpg",
+      "audio": null,
+      "ordinal": 109
+    },
+    {
+      "id": "caution-step",
+      "categoryID": "safety",
+      "korean": "계단 주의",
+      "photo": "caution-step.jpg",
+      "audio": null,
+      "ordinal": 110
+    },
+    {
+      "id": "public-phone",
+      "categoryID": "amenities",
+      "korean": "공중전화",
+      "photo": "public-phone.jpg",
+      "audio": null,
+      "ordinal": 111
+    },
+    {
+      "id": "post-office",
+      "categoryID": "amenities",
+      "korean": "우체국",
+      "photo": "post-office.jpg",
+      "audio": null,
+      "ordinal": 112
+    },
+    {
+      "id": "parcel-service",
+      "categoryID": "amenities",
+      "korean": "택배 접수",
+      "photo": "parcel-service.jpg",
+      "audio": null,
+      "ordinal": 113
+    },
+    {
+      "id": "accessible-toilet",
+      "categoryID": "restroom",
+      "korean": "장애인 화장실",
+      "photo": "accessible-toilet.jpg",
+      "audio": null,
+      "ordinal": 114
+    },
+    {
+      "id": "recycling",
+      "categoryID": "amenities",
+      "korean": "분리수거",
+      "photo": "recycling.jpg",
+      "audio": null,
+      "ordinal": 115
+    },
+    {
+      "id": "drinking-water",
+      "categoryID": "amenities",
+      "korean": "음수대",
+      "photo": "drinking-water.jpg",
+      "audio": null,
+      "ordinal": 116
+    },
+    {
+      "id": "waiting-room",
+      "categoryID": "amenities",
+      "korean": "대합실",
+      "photo": "waiting-room.jpg",
+      "audio": null,
+      "ordinal": 117
+    },
+    {
+      "id": "coin-laundry",
+      "categoryID": "amenities",
+      "korean": "코인 세탁",
+      "photo": "coin-laundry.jpg",
+      "audio": null,
+      "ordinal": 118
+    },
+    {
+      "id": "gimbap",
+      "categoryID": "restaurant",
+      "korean": "김밥",
+      "photo": "gimbap.jpg",
+      "audio": null,
+      "ordinal": 119
+    },
+    {
+      "id": "mandu",
+      "categoryID": "restaurant",
+      "korean": "만두",
+      "photo": "mandu.jpg",
+      "audio": null,
+      "ordinal": 120
+    },
+    {
+      "id": "sundubu",
+      "categoryID": "restaurant",
+      "korean": "순두부",
+      "photo": "sundubu.jpg",
+      "audio": null,
+      "ordinal": 121
+    },
+    {
+      "id": "seolleongtang",
+      "categoryID": "restaurant",
+      "korean": "설렁탕",
+      "photo": "seolleongtang.jpg",
+      "audio": null,
+      "ordinal": 122
+    },
+    {
+      "id": "seafood-pancake",
+      "categoryID": "restaurant",
+      "korean": "해물파전",
+      "photo": "seafood-pancake.jpg",
+      "audio": null,
+      "ordinal": 123
+    },
+    {
+      "id": "jajangmyeon",
+      "categoryID": "restaurant",
+      "korean": "짜장면",
+      "photo": "jajangmyeon.jpg",
+      "audio": null,
+      "ordinal": 124
+    },
+    {
+      "id": "bingsu",
+      "categoryID": "cafe",
+      "korean": "빙수",
+      "photo": "bingsu.jpg",
+      "audio": null,
+      "ordinal": 125
+    },
+    {
+      "id": "street-food",
+      "categoryID": "restaurant",
+      "korean": "포장마차",
+      "photo": "street-food.jpg",
+      "audio": null,
+      "ordinal": 126
+    },
+    {
+      "id": "order-here",
+      "categoryID": "restaurant",
+      "korean": "주문하는 곳",
+      "photo": "order-here.jpg",
+      "audio": null,
+      "ordinal": 127
+    },
+    {
+      "id": "self-service",
+      "categoryID": "restaurant",
+      "korean": "셀프 서비스",
+      "photo": "self-service.jpg",
+      "audio": null,
+      "ordinal": 128
+    },
+    {
+      "id": "shoe-store",
+      "categoryID": "shopping",
+      "korean": "신발",
+      "photo": "shoe-store.jpg",
+      "audio": null,
+      "ordinal": 129
+    },
+    {
+      "id": "optician",
+      "categoryID": "shopping",
+      "korean": "안경점",
+      "photo": "optician.jpg",
+      "audio": null,
+      "ordinal": 130
+    },
+    {
+      "id": "drugstore",
+      "categoryID": "shopping",
+      "korean": "드럭스토어",
+      "photo": "drugstore.jpg",
+      "audio": null,
+      "ordinal": 131
+    },
+    {
+      "id": "alterations",
+      "categoryID": "shopping",
+      "korean": "수선",
+      "photo": "alterations.jpg",
+      "audio": null,
+      "ordinal": 132
+    },
+    {
+      "id": "cash-only",
+      "categoryID": "shopping",
+      "korean": "현금만 가능",
+      "photo": "cash-only.jpg",
+      "audio": null,
+      "ordinal": 133
+    },
+    {
+      "id": "card-payment",
+      "categoryID": "shopping",
+      "korean": "카드 결제",
+      "photo": "card-payment.jpg",
+      "audio": null,
+      "ordinal": 134
+    },
+    {
+      "id": "receipt",
+      "categoryID": "shopping",
+      "korean": "영수증",
+      "photo": "receipt.jpg",
+      "audio": null,
+      "ordinal": 135
+    },
+    {
+      "id": "business-hours",
+      "categoryID": "shopping",
+      "korean": "영업시간",
+      "photo": "business-hours.jpg",
+      "audio": null,
+      "ordinal": 136
+    },
+    {
+      "id": "fitting-room",
+      "categoryID": "shopping",
+      "korean": "탈의실",
+      "photo": "fitting-room.jpg",
+      "audio": null,
+      "ordinal": 137
+    },
+    {
+      "id": "exchange-available",
+      "categoryID": "shopping",
+      "korean": "교환 가능",
+      "photo": "exchange-available.jpg",
+      "audio": null,
+      "ordinal": 138
+    },
+    {
+      "id": "visitor-guidance",
+      "categoryID": "sights",
+      "korean": "관람 안내",
+      "photo": "visitor-guidance.jpg",
+      "audio": null,
+      "ordinal": 139
+    },
+    {
+      "id": "hanok-village",
+      "categoryID": "sights",
+      "korean": "한옥마을",
+      "photo": "hanok-village.jpg",
+      "audio": null,
+      "ordinal": 140
+    },
+    {
+      "id": "palace",
+      "categoryID": "sights",
+      "korean": "궁궐",
+      "photo": "palace.jpg",
+      "audio": null,
+      "ordinal": 141
+    },
+    {
+      "id": "walking-trail",
+      "categoryID": "sights",
+      "korean": "산책로",
+      "photo": "walking-trail.jpg",
+      "audio": null,
+      "ordinal": 142
+    },
+    {
+      "id": "bike-path",
+      "categoryID": "sights",
+      "korean": "자전거 도로",
+      "photo": "bike-path.jpg",
+      "audio": null,
+      "ordinal": 143
+    },
+    {
+      "id": "cable-car",
+      "categoryID": "sights",
+      "korean": "케이블카",
+      "photo": "cable-car.jpg",
+      "audio": null,
+      "ordinal": 144
+    },
+    {
+      "id": "guided-tour",
+      "categoryID": "sights",
+      "korean": "해설 투어",
+      "photo": "guided-tour.jpg",
+      "audio": null,
+      "ordinal": 145
+    }
   ]
 }

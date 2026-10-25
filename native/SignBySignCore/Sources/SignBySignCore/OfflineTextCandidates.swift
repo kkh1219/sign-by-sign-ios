@@ -18,7 +18,7 @@ public protocol KoreanTextRecognizer: Sendable {
     func recognize(_ image: Data) async throws -> [RecognizedKoreanText]
 }
 
-/// OCR produces text candidates only. It cannot establish meaning or a tourist category.
+/// OCR produces visible text candidates only. It cannot establish meaning or a tourist category.
 public enum OfflineTextCandidates: Equatable, Sendable {
     case candidates([String]), noText, unavailable, failed
 }
@@ -58,8 +58,8 @@ public struct LoadOfflineTextCandidates: Sendable {
                 .sorted { $0.confidence > $1.confidence }
                 .compactMap { item -> String? in
                     let text = item.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard text.count <= 80,
-                          text.range(of: "[가-힣]", options: .regularExpression) != nil,
+                    guard item.confidence >= 0.4, text.count <= 80,
+                          text.rangeOfCharacter(from: .alphanumerics) != nil,
                           seen.insert(text).inserted else { return nil }
                     return text
                 }

@@ -1,26 +1,730 @@
 {
   "languageTag": "ja",
   "cards": {
-    "exit": {"meaning":"出口","context":"駅や建物から外に出るとき、この表示の方向へ進みます。","place":"明洞・ソウル"},
-    "takeout": {"meaning":"持ち帰りできます","context":"この店では、料理や飲み物を持ち帰りで注文できます。","place":"聖水・ソウル"},
-    "pharmacy": {"meaning":"薬局","context":"旅行中に薬が必要になったら、この表示を探しましょう。","place":"明洞・ソウル"},
-    "noentry": {"meaning":"立入禁止","context":"この先には入れません。別の入口や通路を探してください。","place":"北村・ソウル"},
-    "sale": {"meaning":"割引","context":"表示のある商品は、通常より安い価格で買えることがあります。","place":"明洞・ソウル"},
-    "checkin": {"meaning":"チェックイン","context":"宿に着いたら、ここで受付を済ませます。","place":"海雲台・釜山"},
-    "transfer": {"meaning":"乗り換え","context":"地下鉄で別の路線に移るとき、この案内に従って進みます。","place":"鍾路・ソウル"},
-    "open": {"meaning":"営業中","context":"お店や飲食店が営業しています。入店できます。","place":"弘大・ソウル"},
-    "restroom": {"meaning":"トイレ","context":"トイレを探すときは、この表示の方向へ進みます。","place":"広蔵市場・ソウル"},
-    "nosmoking": {"meaning":"禁煙エリア","context":"この区域ではたばこを吸えません。","place":"漢江公園・ソウル"},
-    "slippery": {"meaning":"滑りやすいので注意","context":"床や路面が滑るおそれがあります。足元に気をつけてください。","place":"益善洞・ソウル"},
-    "checkout": {"meaning":"レジ","context":"買い物の支払いは、この表示がある場所で行います。","place":"南大門市場・ソウル"},
-    "frontdesk": {"meaning":"フロント","context":"宿での手続きや相談は、ここでスタッフに声をかけます。","place":"北村・ソウル"},
-    "moneyexchange": {"meaning":"両替","context":"日本円などの外貨を韓国ウォンに替える場所です。","place":"明洞・ソウル"},
-    "hanbokrental": {"meaning":"韓服レンタル","context":"韓国の伝統衣装を借りて、観光中に着られます。","place":"景福宮・ソウル"},
-    "ticket": {"meaning":"チケット売り場","context":"施設に入るための券を、ここで購入します。","place":"景福宮・ソウル"},
-    "traditionaltea": {"meaning":"伝統茶","context":"韓国ならではのお茶を飲める店の目印です。","place":"仁寺洞・ソウル"},
-    "noodles": {"meaning":"カルグクス","context":"手打ち麺を温かいスープで食べる韓国料理です。","place":"広蔵市場・ソウル"},
-    "fishmarket": {"meaning":"魚市場","context":"魚や貝などの海産物を扱う市場です。","place":"チャガルチ・釜山"},
-    "beach": {"meaning":"海水浴場","context":"矢印の先に、海水浴を楽しめる浜辺があります。","place":"海雲台・釜山"},
-    "busstop": {"meaning":"バス停","context":"路線バスに乗るときは、ここで待ちます。","place":"済州島の海岸"}
+    "exit": {
+      "meaning": "出口",
+      "context": "駅や建物から外に出るとき、この表示の方向へ進みます。",
+      "place": "明洞・ソウル"
+    },
+    "takeout": {
+      "meaning": "持ち帰りできます",
+      "context": "この店では、料理や飲み物を持ち帰りで注文できます。",
+      "place": "聖水・ソウル"
+    },
+    "pharmacy": {
+      "meaning": "薬局",
+      "context": "旅行中に薬が必要になったら、この表示を探しましょう。",
+      "place": "明洞・ソウル"
+    },
+    "noentry": {
+      "meaning": "立入禁止",
+      "context": "この先には入れません。別の入口や通路を探してください。",
+      "place": "北村・ソウル"
+    },
+    "sale": {
+      "meaning": "割引",
+      "context": "表示のある商品は、通常より安い価格で買えることがあります。",
+      "place": "明洞・ソウル"
+    },
+    "checkin": {
+      "meaning": "チェックイン",
+      "context": "宿に着いたら、ここで受付を済ませます。",
+      "place": "海雲台・釜山"
+    },
+    "transfer": {
+      "meaning": "乗り換え",
+      "context": "地下鉄で別の路線に移るとき、この案内に従って進みます。",
+      "place": "鍾路・ソウル"
+    },
+    "open": {
+      "meaning": "営業中",
+      "context": "お店や飲食店が営業しています。入店できます。",
+      "place": "弘大・ソウル"
+    },
+    "restroom": {
+      "meaning": "トイレ",
+      "context": "トイレを探すときは、この表示の方向へ進みます。",
+      "place": "広蔵市場・ソウル"
+    },
+    "nosmoking": {
+      "meaning": "禁煙エリア",
+      "context": "この区域ではたばこを吸えません。",
+      "place": "漢江公園・ソウル"
+    },
+    "slippery": {
+      "meaning": "滑りやすいので注意",
+      "context": "床や路面が滑るおそれがあります。足元に気をつけてください。",
+      "place": "益善洞・ソウル"
+    },
+    "checkout": {
+      "meaning": "レジ",
+      "context": "買い物の支払いは、この表示がある場所で行います。",
+      "place": "南大門市場・ソウル"
+    },
+    "frontdesk": {
+      "meaning": "フロント",
+      "context": "宿での手続きや相談は、ここでスタッフに声をかけます。",
+      "place": "北村・ソウル"
+    },
+    "moneyexchange": {
+      "meaning": "両替",
+      "context": "日本円などの外貨を韓国ウォンに替える場所です。",
+      "place": "明洞・ソウル"
+    },
+    "hanbokrental": {
+      "meaning": "韓服レンタル",
+      "context": "韓国の伝統衣装を借りて、観光中に着られます。",
+      "place": "景福宮・ソウル"
+    },
+    "ticket": {
+      "meaning": "チケット売り場",
+      "context": "施設に入るための券を、ここで購入します。",
+      "place": "景福宮・ソウル"
+    },
+    "traditionaltea": {
+      "meaning": "伝統茶",
+      "context": "韓国ならではのお茶を飲める店の目印です。",
+      "place": "仁寺洞・ソウル"
+    },
+    "noodles": {
+      "meaning": "カルグクス",
+      "context": "手打ち麺を温かいスープで食べる韓国料理です。",
+      "place": "広蔵市場・ソウル"
+    },
+    "fishmarket": {
+      "meaning": "魚市場",
+      "context": "魚や貝などの海産物を扱う市場です。",
+      "place": "チャガルチ・釜山"
+    },
+    "beach": {
+      "meaning": "海水浴場",
+      "context": "矢印の先に、海水浴を楽しめる浜辺があります。",
+      "place": "海雲台・釜山"
+    },
+    "busstop": {
+      "meaning": "バス停",
+      "context": "路線バスに乗るときは、ここで待ちます。",
+      "place": "済州島の海岸"
+    },
+    "duty-free-shop": {
+      "meaning": "免税店",
+      "context": "免税対象の商品を買えるお店です。購入条件は店頭で確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "luggage-lockers": {
+      "meaning": "コインロッカー",
+      "context": "観光中に荷物を預けられます。料金と利用時間を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "tourist-information": {
+      "meaning": "観光案内所",
+      "context": "地図や観光情報が欲しいときに立ち寄れます。",
+      "place": "韓国の観光地"
+    },
+    "subway-station": {
+      "meaning": "地下鉄の駅",
+      "context": "路線と行き先を確認してから改札へ進みましょう。",
+      "place": "韓国の交通施設"
+    },
+    "taxi-stand": {
+      "meaning": "タクシー乗り場",
+      "context": "タクシーに乗るときは、ここで順番に並びます。",
+      "place": "韓国の交通施設"
+    },
+    "airport-bus": {
+      "meaning": "空港バス",
+      "context": "空港へ向かうバスの乗り場です。行き先を確認しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "parking": {
+      "meaning": "駐車場",
+      "context": "車を停める場所の案内です。",
+      "place": "韓国の交通施設"
+    },
+    "bicycle-rental": {
+      "meaning": "自転車レンタル",
+      "context": "借りる前に返却場所と利用時間を確認しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "emergency-exit": {
+      "meaning": "非常口",
+      "context": "緊急時は、この表示に従って建物の外へ避難します。",
+      "place": "韓国の公共エリア"
+    },
+    "emergency-room": {
+      "meaning": "救急外来",
+      "context": "急なけがや病気のときに受診する場所です。救急車が必要なら119に電話します。",
+      "place": "韓国の医療・公共施設"
+    },
+    "evacuation-shelter": {
+      "meaning": "避難所",
+      "context": "避難の案内が出たら、この場所へ向かいます。",
+      "place": "韓国の公共エリア"
+    },
+    "fire-extinguisher": {
+      "meaning": "消火器",
+      "context": "火災時に使う消火器の場所です。",
+      "place": "韓国の公共エリア"
+    },
+    "no-photography": {
+      "meaning": "撮影禁止",
+      "context": "この場所では写真や動画を撮らないでください。",
+      "place": "韓国の公共エリア"
+    },
+    "no-pets": {
+      "meaning": "ペット同伴不可",
+      "context": "この場所にはペットを連れて入れません。",
+      "place": "韓国の公共エリア"
+    },
+    "elevator": {
+      "meaning": "エレベーター",
+      "context": "階段を使わずに別の階へ移動できます。",
+      "place": "韓国の公共・観光施設"
+    },
+    "free-wifi": {
+      "meaning": "無料Wi-Fi",
+      "context": "通信料をかけずに接続できます。接続方法を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "nursing-room": {
+      "meaning": "授乳室",
+      "context": "授乳や赤ちゃんのお世話ができる部屋です。",
+      "place": "韓国の公共・観光施設"
+    },
+    "convenience-store": {
+      "meaning": "コンビニ",
+      "context": "飲み物や軽食、日用品を買えます。",
+      "place": "韓国の商業施設"
+    },
+    "souvenirs": {
+      "meaning": "お土産",
+      "context": "旅の記念品や贈り物を探せる売り場です。",
+      "place": "韓国の商業施設"
+    },
+    "traditional-market": {
+      "meaning": "在来市場",
+      "context": "地元の食べ物や小さなお店を見て回れます。",
+      "place": "韓国の商業施設"
+    },
+    "refund": {
+      "meaning": "返金",
+      "context": "購入品の返品と返金を相談する場所です。レシートを用意しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "cafe": {
+      "meaning": "カフェ",
+      "context": "コーヒーや休憩に立ち寄れます。先に注文する店もあります。",
+      "place": "韓国のカフェ・菓子店"
+    },
+    "bakery": {
+      "meaning": "パン屋",
+      "context": "パンや焼き菓子を買えます。自分でトレーに取る店もあります。",
+      "place": "韓国のカフェ・菓子店"
+    },
+    "gukbap": {
+      "meaning": "クッパ",
+      "context": "ご飯を温かいスープと一緒に食べる韓国料理です。薬味は好みで加えます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "fried-chicken": {
+      "meaning": "韓国チキン",
+      "context": "衣がカリッとした韓国式フライドチキンです。味付けは店ごとに異なります。",
+      "place": "韓国の飲食店・市場"
+    },
+    "vegetarian": {
+      "meaning": "ベジタリアン向け",
+      "context": "肉や魚介のだしを使っていないか、注文前に確認しましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "reserved-seating": {
+      "meaning": "予約席",
+      "context": "予約された席です。座る前に店員に確認しましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "museum": {
+      "meaning": "博物館",
+      "context": "歴史や文化などの展示を見られます。",
+      "place": "韓国の観光地"
+    },
+    "art-museum": {
+      "meaning": "美術館",
+      "context": "絵画や彫刻などの作品を鑑賞できます。",
+      "place": "韓国の観光地"
+    },
+    "performance-hall": {
+      "meaning": "公演会場",
+      "context": "公演内容と開演時間を確認して入場しましょう。",
+      "place": "韓国の観光地"
+    },
+    "observation-deck": {
+      "meaning": "展望台",
+      "context": "景色を見渡せる場所へ向かう案内です。",
+      "place": "韓国の観光地"
+    },
+    "hiking-trail": {
+      "meaning": "登山道",
+      "context": "山を歩く道です。コースと天気を確認してから進みましょう。",
+      "place": "韓国の観光地"
+    },
+    "train-station": {
+      "meaning": "鉄道駅",
+      "context": "列車名とホーム番号を確認して乗り場へ向かいましょう。",
+      "place": "韓国の交通施設"
+    },
+    "express-bus": {
+      "meaning": "高速バス",
+      "context": "都市間を移動するバスです。行き先を確認して乗りましょう。",
+      "place": "韓国の交通施設"
+    },
+    "airport-rail": {
+      "meaning": "空港鉄道",
+      "context": "空港と市内を結ぶ鉄道の案内です。",
+      "place": "韓国の交通施設"
+    },
+    "ticket-gates": {
+      "meaning": "改札口",
+      "context": "切符や交通カードをタッチして中へ入ります。",
+      "place": "韓国の交通施設"
+    },
+    "departures": {
+      "meaning": "出発",
+      "context": "これから出る便や列車の案内です。",
+      "place": "韓国の交通施設"
+    },
+    "arrivals": {
+      "meaning": "到着",
+      "context": "到着する便や列車、出迎え場所の案内です。",
+      "place": "韓国の交通施設"
+    },
+    "police-station": {
+      "meaning": "警察署",
+      "context": "事件やトラブルを相談したいときに向かう場所です。",
+      "place": "韓国の公共エリア"
+    },
+    "lost-found": {
+      "meaning": "遺失物センター",
+      "context": "駅や施設で忘れ物をしたときに問い合わせます。",
+      "place": "韓国の公共エリア"
+    },
+    "clinic": {
+      "meaning": "診療所",
+      "context": "急を要しない体調不良の相談先です。診療時間を確認しましょう。",
+      "place": "韓国の医療・公共施設"
+    },
+    "smoking-area": {
+      "meaning": "喫煙所",
+      "context": "たばこは指定された場所で吸いましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "construction": {
+      "meaning": "工事中",
+      "context": "作業区域には入らず、迂回路を利用しましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "child-help": {
+      "meaning": "迷子の相談窓口",
+      "context": "子どもとはぐれたときは、ここで係員に相談しましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "atm": {
+      "meaning": "ATM",
+      "context": "韓国ウォンを引き出せます。手数料を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "charging-station": {
+      "meaning": "充電スポット",
+      "context": "スマートフォンなどを充電できます。対応する端子を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "lounge": {
+      "meaning": "休憩室",
+      "context": "座ってひと休みできる場所です。",
+      "place": "韓国の公共・観光施設"
+    },
+    "shower-room": {
+      "meaning": "シャワー室",
+      "context": "利用料金や利用時間を確認してから使いましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "tteokbokki": {
+      "meaning": "トッポッキ",
+      "context": "餅を甘辛いソースで煮た料理です。辛さが心配なら店員に確認しましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "samgyeopsal": {
+      "meaning": "サムギョプサル",
+      "context": "豚バラ肉を卓上で焼き、野菜などと一緒に食べます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "naengmyeon": {
+      "meaning": "冷麺",
+      "context": "冷たいスープか辛いタレで食べる麺料理です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "bibimbap": {
+      "meaning": "ビビンバ",
+      "context": "ご飯と具材を混ぜて食べます。肉の有無は注文前に確認できます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "korean-food": {
+      "meaning": "韓国料理",
+      "context": "韓国料理のお店です。メニューで食べたい料理を探しましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "self-order": {
+      "meaning": "セルフ注文",
+      "context": "端末で注文し、支払いまで済ませる方式です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "spicy": {
+      "meaning": "辛口",
+      "context": "辛い味付けです。苦手なら辛さを控えられるか聞いてみましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "waitlist": {
+      "meaning": "順番待ち受付",
+      "context": "満席のときは、ここで順番待ちを登録します。",
+      "place": "韓国の飲食店・市場"
+    },
+    "cosmetics": {
+      "meaning": "化粧品店",
+      "context": "スキンケア用品やメイク用品を買えるお店です。",
+      "place": "韓国の商業施設"
+    },
+    "bookstore": {
+      "meaning": "書店",
+      "context": "本や雑誌を探せます。文房具を扱う店もあります。",
+      "place": "韓国の商業施設"
+    },
+    "clothing": {
+      "meaning": "衣料品店",
+      "context": "服を買えるお店です。サイズや試着について確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "tax-refund": {
+      "meaning": "免税手続き",
+      "context": "対象となる買い物の税金を戻す手続きです。レシートを保管しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "tasting": {
+      "meaning": "試食",
+      "context": "購入前に少量を味見できます。原材料が気になるときは確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "traditional-crafts": {
+      "meaning": "伝統工芸品",
+      "context": "韓国の伝統的な技法を使った品を見られます。",
+      "place": "韓国の商業施設"
+    },
+    "exhibition-hall": {
+      "meaning": "展示館",
+      "context": "企画展や常設展示を見られる施設です。開館時間を確認しましょう。",
+      "place": "韓国の観光地"
+    },
+    "temple": {
+      "meaning": "お寺",
+      "context": "参拝している人に配慮し、静かに見学しましょう。",
+      "place": "韓国の観光地"
+    },
+    "cultural-heritage": {
+      "meaning": "文化財",
+      "context": "歴史的に大切な場所や建物です。見学のルールを守りましょう。",
+      "place": "韓国の観光地"
+    },
+    "park": {
+      "meaning": "公園",
+      "context": "散歩や休憩ができる公共の緑地です。",
+      "place": "韓国の観光地"
+    },
+    "night-market": {
+      "meaning": "夜市",
+      "context": "夜に開く屋台やお店を見て回れます。",
+      "place": "韓国の観光地"
+    },
+    "cruise-boat": {
+      "meaning": "遊覧船",
+      "context": "景色を楽しむ船です。出航時間と乗船券を確認しましょう。",
+      "place": "韓国の観光地"
+    },
+    "map-board": {
+      "meaning": "案内図",
+      "context": "現在地と目的地までの道順を確認できます。",
+      "place": "韓国の観光地"
+    },
+    "photo-spot": {
+      "meaning": "撮影スポット",
+      "context": "記念写真に向いた場所です。混んでいるときは順番を守りましょう。",
+      "place": "韓国の観光地"
+    },
+    "platform": {
+      "meaning": "ホーム",
+      "context": "列車を待つ場所です。番線と行き先を確認しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "boarding-gate": {
+      "meaning": "搭乗口",
+      "context": "搭乗案内が出たら、指定されたゲートへ向かいます。",
+      "place": "韓国の交通施設"
+    },
+    "baggage-claim": {
+      "meaning": "手荷物受取所",
+      "context": "到着後、預けた荷物をここで受け取ります。",
+      "place": "韓国の交通施設"
+    },
+    "bus-terminal": {
+      "meaning": "バスターミナル",
+      "context": "都市間バスの乗り場や切符売り場を探せます。",
+      "place": "韓国の交通施設"
+    },
+    "airport": {
+      "meaning": "空港",
+      "context": "搭乗手続きと保安検査に余裕をもって向かいましょう。",
+      "place": "韓国の交通施設"
+    },
+    "get-off": {
+      "meaning": "降車",
+      "context": "バスを降りる場所の案内です。停車してから移動しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "last-train": {
+      "meaning": "終電",
+      "context": "その日の最終列車です。時刻を逃さないよう確認しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "timetable": {
+      "meaning": "運行時刻表",
+      "context": "次の便の時刻を確認できます。変更のお知らせにも注意しましょう。",
+      "place": "韓国の交通施設"
+    },
+    "shuttle-bus": {
+      "meaning": "シャトルバス",
+      "context": "施設や空港などを結ぶ送迎バスの乗り場です。",
+      "place": "韓国の交通施設"
+    },
+    "emergency-phone": {
+      "meaning": "非常電話",
+      "context": "緊急時に係員などへ連絡するための電話です。",
+      "place": "韓国の公共エリア"
+    },
+    "aed": {
+      "meaning": "AED",
+      "context": "心停止が疑われる人に使う機器です。119に連絡し、音声案内に従いましょう。",
+      "place": "韓国の医療・公共施設"
+    },
+    "emergency-bell": {
+      "meaning": "非常ベル",
+      "context": "危険を知らせる必要があるときに押します。",
+      "place": "韓国の公共エリア"
+    },
+    "pedestrian-only": {
+      "meaning": "歩行者専用",
+      "context": "歩いて通る人のための道です。車両は入れません。",
+      "place": "韓国の公共エリア"
+    },
+    "no-cycling": {
+      "meaning": "自転車通行禁止",
+      "context": "この場所では自転車に乗って通れません。",
+      "place": "韓国の公共エリア"
+    },
+    "danger": {
+      "meaning": "危険",
+      "context": "先へ進まず、近くの安全案内に従いましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "watch-belongings": {
+      "meaning": "持ち物に注意",
+      "context": "人混みではバッグや貴重品から目を離さないでください。",
+      "place": "韓国の公共エリア"
+    },
+    "no-vehicles": {
+      "meaning": "車両進入禁止",
+      "context": "この道に車両は入れません。",
+      "place": "韓国の公共エリア"
+    },
+    "falling-rocks": {
+      "meaning": "落石注意",
+      "context": "落石のおそれがあります。通行止めの案内にも従いましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "caution-step": {
+      "meaning": "段差に注意",
+      "context": "足元に段差があります。つまずかないように歩きましょう。",
+      "place": "韓国の公共エリア"
+    },
+    "public-phone": {
+      "meaning": "公衆電話",
+      "context": "携帯電話が使えないときなどに利用できます。",
+      "place": "韓国の公共・観光施設"
+    },
+    "post-office": {
+      "meaning": "郵便局",
+      "context": "はがきや荷物を送れます。窓口の営業時間を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "parcel-service": {
+      "meaning": "宅配便受付",
+      "context": "荷物を発送できます。サイズと送料を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "accessible-toilet": {
+      "meaning": "バリアフリートイレ",
+      "context": "車いすで利用しやすい設備のあるトイレです。",
+      "place": "韓国の公共施設"
+    },
+    "recycling": {
+      "meaning": "分別回収",
+      "context": "表示に合わせてごみを種類ごとに分けて捨てましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "drinking-water": {
+      "meaning": "水飲み場",
+      "context": "飲み水を利用できる場所です。水筒に入れられる場合もあります。",
+      "place": "韓国の公共・観光施設"
+    },
+    "waiting-room": {
+      "meaning": "待合室",
+      "context": "列車やバスを待つ間、座って過ごせる場所です。",
+      "place": "韓国の公共・観光施設"
+    },
+    "coin-laundry": {
+      "meaning": "コインランドリー",
+      "context": "洗濯機を自分で操作して使います。洗剤と料金を確認しましょう。",
+      "place": "韓国の公共・観光施設"
+    },
+    "gimbap": {
+      "meaning": "キンパ",
+      "context": "ご飯と具材を海苔で巻いた韓国料理です。持ち歩きにも便利です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "mandu": {
+      "meaning": "マンドゥ",
+      "context": "肉や野菜を包んだ韓国の餃子です。蒸し・焼きなどがあります。",
+      "place": "韓国の飲食店・市場"
+    },
+    "sundubu": {
+      "meaning": "スンドゥブチゲ",
+      "context": "柔らかい豆腐の鍋料理です。辛さや魚介の有無を確認できます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "seolleongtang": {
+      "meaning": "ソルロンタン",
+      "context": "牛骨を煮込んだやさしい味のスープです。塩などで好みに調えます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "seafood-pancake": {
+      "meaning": "海鮮チヂミ",
+      "context": "魚介とねぎを焼いた料理です。何人かで分けて食べることもできます。",
+      "place": "韓国の飲食店・市場"
+    },
+    "jajangmyeon": {
+      "meaning": "チャジャンミョン",
+      "context": "黒い味噌だれを絡めた麺です。韓国で親しまれる中華料理です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "bingsu": {
+      "meaning": "ピンス",
+      "context": "氷に果物などをのせた韓国のデザートです。大きいサイズは分けて食べられます。",
+      "place": "韓国のカフェ・菓子店"
+    },
+    "street-food": {
+      "meaning": "屋台",
+      "context": "路上の屋台で軽食を楽しめます。座る前に値段を確認しましょう。",
+      "place": "韓国の飲食店・市場"
+    },
+    "order-here": {
+      "meaning": "こちらで注文",
+      "context": "先にカウンターで料理を注文する案内です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "self-service": {
+      "meaning": "セルフサービス",
+      "context": "水や食器、おかずなどを自分で取る方式です。",
+      "place": "韓国の飲食店・市場"
+    },
+    "shoe-store": {
+      "meaning": "靴売り場",
+      "context": "靴を探せます。サイズが見当たらなければ店員に聞きましょう。",
+      "place": "韓国の商業施設"
+    },
+    "optician": {
+      "meaning": "眼鏡店",
+      "context": "眼鏡やコンタクトレンズを扱うお店です。",
+      "place": "韓国の商業施設"
+    },
+    "drugstore": {
+      "meaning": "ドラッグストア",
+      "context": "化粧品や日用品を買える店です。医薬品は薬局での扱いも確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "alterations": {
+      "meaning": "洋服のお直し",
+      "context": "服の丈直しや修理を頼めます。料金と受取日を確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "cash-only": {
+      "meaning": "現金のみ",
+      "context": "カードは使えません。注文前に韓国ウォンの現金を用意しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "card-payment": {
+      "meaning": "カード払い可",
+      "context": "カードで支払えます。使えるカードの種類を確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "receipt": {
+      "meaning": "レシート",
+      "context": "支払いの控えです。交換や返金に備えて保管しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "business-hours": {
+      "meaning": "営業時間",
+      "context": "お店が開いている時間を確認できます。休業日にも注意しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "fitting-room": {
+      "meaning": "試着室",
+      "context": "服を試着できます。持ち込める点数を確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "exchange-available": {
+      "meaning": "交換可能",
+      "context": "購入品を交換できる場合があります。期限とレシートの要否を確認しましょう。",
+      "place": "韓国の商業施設"
+    },
+    "visitor-guidance": {
+      "meaning": "見学案内",
+      "context": "入場時間や順路、見学時のルールを確認できます。",
+      "place": "韓国の観光地"
+    },
+    "hanok-village": {
+      "meaning": "韓屋村",
+      "context": "韓国の伝統家屋が並ぶ地域です。住民の暮らしに配慮して歩きましょう。",
+      "place": "韓国の観光地"
+    },
+    "palace": {
+      "meaning": "王宮",
+      "context": "韓国の王宮を見学できます。入場料と閉門時刻を確認しましょう。",
+      "place": "韓国の観光地"
+    },
+    "walking-trail": {
+      "meaning": "散策路",
+      "context": "気軽に歩ける道です。案内されたコースに沿って進みましょう。",
+      "place": "韓国の観光地"
+    },
+    "bike-path": {
+      "meaning": "自転車道",
+      "context": "自転車が通る道です。歩行者は別の道を利用しましょう。",
+      "place": "韓国の観光地"
+    },
+    "cable-car": {
+      "meaning": "ロープウェー",
+      "context": "山へ上がる乗り物です。最終便の時刻を確認しましょう。",
+      "place": "韓国の観光地"
+    },
+    "guided-tour": {
+      "meaning": "ガイドツアー",
+      "context": "案内人の説明を聞きながら名所を回れます。集合時刻を確認しましょう。",
+      "place": "韓国の観光地"
+    }
   }
 }

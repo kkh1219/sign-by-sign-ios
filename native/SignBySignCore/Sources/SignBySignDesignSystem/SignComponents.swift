@@ -105,7 +105,7 @@ public struct SignChip: View {
     }
 }
 
-public enum SignRoundActionKind {
+public enum SignRoundActionKind: Equatable {
     case review, audio, zoom, known
 }
 
@@ -113,13 +113,15 @@ public struct SignRoundActionButton: View {
     public let kind: SignRoundActionKind
     public let title: LocalizedStringKey
     public let theme: SignTheme
+    public let wide: Bool
     public let action: () -> Void
 
     public init(kind: SignRoundActionKind, title: LocalizedStringKey,
-                theme: SignTheme, action: @escaping () -> Void) {
+                theme: SignTheme, wide: Bool = false, action: @escaping () -> Void) {
         self.kind = kind
         self.title = title
         self.theme = theme
+        self.wide = wide
         self.action = action
     }
 
@@ -156,9 +158,9 @@ public struct SignRoundActionButton: View {
                 Image(systemName: symbol)
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(iconColor.color)
-                    .frame(width: SignMetrics.roundActionDiameter,
+                    .frame(width: wide ? 92 : SignMetrics.roundActionDiameter,
                            height: SignMetrics.roundActionDiameter)
-                    .background(fill.color, in: Circle())
+                    .background(fill.color, in: Capsule())
                 Text(title)
                     .font(SignType.caption)
                     .foregroundStyle(theme.ink.color)

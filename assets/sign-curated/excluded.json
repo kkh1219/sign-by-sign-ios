@@ -1,0 +1,74 @@
+[
+  {
+    "key": "batch30:checkout-counter",
+    "label": "계산대",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-preview/jpg/checkout-counter.jpg",
+    "file": "batch30-checkout-counter.jpg",
+    "reason": "앱 기본 카드와 문구가 같은 계산대 사진",
+    "retainedKey": "base:checkout"
+  },
+  {
+    "key": "batch40:laundry-room",
+    "label": "세탁실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/laundry-room.jpg",
+    "file": "batch40-laundry-room.jpg",
+    "reason": "코인 세탁 사진과 세탁 시설 학습이 겹침",
+    "retainedKey": "batch59:coin-laundry"
+  },
+  {
+    "key": "batch40:water-dispenser",
+    "label": "정수기",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/water-dispenser.jpg",
+    "file": "batch40-water-dispenser.jpg",
+    "reason": "음수대 사진과 물을 마시는 시설 학습이 겹침",
+    "retainedKey": "batch59:drinking-water"
+  },
+  {
+    "key": "batch59:ticket-window",
+    "label": "매표창구",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/ticket-window.jpg",
+    "file": "batch59-ticket-window.jpg",
+    "reason": "매표소와 같은 발권 창구 학습",
+    "retainedKey": "base:ticket"
+  },
+  {
+    "key": "batch59:info-desk",
+    "label": "안내 데스크",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/info-desk.jpg",
+    "file": "batch59-info-desk.jpg",
+    "reason": "관광안내소와 안내 창구의 기능이 겹침",
+    "retainedKey": "sample:tourist-information"
+  },
+  {
+    "key": "batch59:admission-ticket",
+    "label": "입장권",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/admission-ticket.jpg",
+    "file": "batch59-admission-ticket.jpg",
+    "reason": "기본 매표소 카드와 궁궐 매표 장면이 매우 비슷함",
+    "retainedKey": "base:ticket"
+  },
+  {
+    "key": "batch59:scenic-view",
+    "label": "경치 좋은 곳",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/scenic-view.jpg",
+    "file": "batch59-scenic-view.jpg",
+    "reason": "전망대와 전망 장면 및 학습 목적이 비슷함",
+    "retainedKey": "batch30:observation-deck"
+  },
+  {
+    "key": "batch59:historic-site",
+    "label": "유적지",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/historic-site.jpg",
+    "file": "batch59-historic-site.jpg",
+    "reason": "문화재 사진과 궁궐 유적 장면이 비슷함",
+    "retainedKey": "batch40:cultural-heritage"
+  }
+]

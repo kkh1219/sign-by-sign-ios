@@ -12,6 +12,9 @@
     <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
     <key>LSRequiresIPhoneOS</key><true/>
     <key>NSCameraUsageDescription</key><string>Take photos of Korean signs to make your own study cards.</string>
+    <key>NSLocationWhenInUseUsageDescription</key><string>Check whether a business name on your photo matches a nearby map listing.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>Send a sign photo to the AI service running on your Mac during local testing.</string>
+    <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
     <key>SIGN_ANALYSIS_BASE_URL</key><string>$(SIGN_ANALYSIS_BASE_URL)</string>
     <key>UILaunchScreen</key><dict/>
 </dict>

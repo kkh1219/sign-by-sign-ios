@@ -14,11 +14,13 @@ public struct VisionKoreanTextRecognizer: KoreanTextRecognizer {
             let supported: [String]
             do { supported = try request.supportedRecognitionLanguages() }
             catch { throw KoreanTextRecognitionError.recognitionFailed }
-            guard let korean = supported.first(where: { $0.lowercased().hasPrefix("ko") }) else {
+            let languages = ["ko-KR", "en-US", "zh-Hant", "zh-Hans"]
+                .filter { supported.contains($0) }
+            guard !languages.isEmpty else {
                 throw KoreanTextRecognitionError.unsupportedLanguage
             }
-            request.recognitionLanguages = [korean]
-            request.usesLanguageCorrection = true
+            request.recognitionLanguages = languages
+            request.usesLanguageCorrection = false
             do { try VNImageRequestHandler(data: image, options: [:]).perform([request]) }
             catch { throw KoreanTextRecognitionError.recognitionFailed }
             try Task.checkCancellation()

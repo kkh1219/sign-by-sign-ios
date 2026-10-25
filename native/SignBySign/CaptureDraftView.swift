@@ -1,3 +1,5 @@
+import CoreLocation
+import MapKit
 import SignBySignCore
 import SignBySignDesignSystem
 import SwiftUI
@@ -23,11 +25,13 @@ struct CaptureDraftView: View {
     @State private var offlineOutcome: OfflineTextCandidates?
     @State private var isRecognizing = false
     @State private var ocrRequestID = UUID()
+    @State private var analysisAttemptID = UUID()
     @State private var showManualEntry = false
     @State private var manualDraft = OfflineSignDraft()
     @State private var isSaving = false
     @State private var saveErrorKey: String?
     @State private var mustRetakePhoto = false
+    @StateObject private var nearbyPlace = NearbyPlaceLookup()
 
     private var needsFallback: Bool {
         mustRetakePhoto || analysisErrorKey != nil || analysisResult?.found == false || offlineOutcome != nil
@@ -98,6 +102,8 @@ struct CaptureDraftView: View {
         .padding(.top, 12)
         .onDisappear {
             ocrRequestID = UUID()
+            analysisAttemptID = UUID()
+            nearbyPlace.cancel()
             Task { await analysisFlow.cancel(draftID: draft.fileName) }
         }
     }
@@ -109,18 +115,100 @@ struct CaptureDraftView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("capture.analysisSuggestion").font(SignType.caption)
                         .foregroundStyle(theme.muted.color)
+                        .accessibilityIdentifier("capture.analysisResult")
                     Text(analysisResult.korean).font(SignType.heading)
                         .koreanSpeech(analysisResult.korean)
                     let language: AppLanguage = locale.identifier.hasPrefix("ja") ? .ja : .en
                     if let meaning = analysisResult.localized[language] {
+                        if !meaning.placeType.isEmpty {
+                            Text(language == .ja ? "この場所は" : "This looks like")
+                                .font(SignType.caption)
+                                .foregroundStyle(theme.muted.color)
+                            Text(meaning.placeType).font(SignType.heading)
+                                .accessibilityIdentifier("capture.placeType")
+                        }
                         Text(meaning.meaning).font(SignType.body)
                         Text(meaning.context).font(SignType.caption)
                             .foregroundStyle(theme.muted.color)
+                        if !meaning.evidence.isEmpty {
+                            Text(meaning.evidence).font(SignType.caption)
+                                .foregroundStyle(theme.muted.color)
+                                .accessibilityIdentifier("capture.visualEvidence")
+                        }
+                    }
+                    if !analysisResult.businessName.isEmpty {
+                        Text(language == .ja ? "看板のお店の名前: \(analysisResult.businessName)" :
+                                "Store name on sign: \(analysisResult.businessName)")
+                            .font(SignType.label)
+                        switch nearbyPlace.status {
+                        case .idle: EmptyView()
+                        case .searching:
+                            ProgressView(language == .ja ? "近くの店舗を検索中" : "Checking nearby map listings")
+                        case .unavailable:
+                            Text(language == .ja ? "現在地での店舗確認は利用できません。" :
+                                 "Nearby listing check is unavailable.")
+                                .font(SignType.caption).foregroundStyle(theme.muted.color)
+                        case .noMatch:
+                            Text(language == .ja ? "近くで同名の店舗を確認できませんでした。" :
+                                 "No matching nearby map listing was found.")
+                                .font(SignType.caption).foregroundStyle(theme.muted.color)
+                        case .ambiguous(let items):
+                            Text(language == .ja ? "近くに同名の店舗が複数あります。写真だけでは支店を特定できません。" :
+                                 "Several nearby branches match. The photo does not identify one branch.")
+                                .font(SignType.caption).foregroundStyle(theme.reviewIcon.color)
+                            ForEach(items.indices, id: \.self) { index in
+                                let item = items[index]
+                                Button("\(item.name ?? analysisResult.businessName) · \(Int(item.distanceMeters)) m") {
+                                    item.mapItem.openInMaps()
+                                }
+                            }
+                        case .match(let listing):
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(language == .ja ? "近くの地図掲載情報" : "Nearby map listing")
+                                    .font(SignType.label)
+                                Text(listing.name ?? analysisResult.businessName).font(SignType.body)
+                                if let address = listing.mapItem.placemark.title {
+                                    Text(address).font(SignType.caption).foregroundStyle(theme.muted.color)
+                                }
+                                if let category = listing.category {
+                                    HStack(spacing: 4) {
+                                        Text(language == .ja ? "地図上の分類:" : "Map category:")
+                                        Text(categoryTitle(category))
+                                    }
+                                    .font(SignType.caption)
+                                    .accessibilityIdentifier("capture.mapCategory")
+                                    switch listing.agreement {
+                                    case .agrees:
+                                        Text(language == .ja ? "写真と地図の分類が一致しています。" :
+                                             "Photo and map category agree.")
+                                            .font(SignType.caption)
+                                    case .suggests, .conflicts:
+                                        Text(listing.agreement == .conflicts
+                                             ? (language == .ja ? "写真と地図の分類が異なります。確認してから保存してください。" :
+                                                "Photo and map categories differ. Check before saving.")
+                                             : (language == .ja ? "地図の分類を候補として使えます。" :
+                                                "The map category is a suggestion."))
+                                            .font(SignType.caption)
+                                            .foregroundStyle(theme.reviewIcon.color)
+                                        Button(language == .ja ? "地図の分類を使う" : "Use map category") {
+                                            manualDraft.category = category
+                                        }
+                                        .accessibilityIdentifier("capture.useMapCategory")
+                                    case .unclassified: EmptyView()
+                                    }
+                                }
+                                Button(language == .ja ? "マップで確認" : "Check in Maps") {
+                                    listing.mapItem.openInMaps()
+                                }
+                            }
+                            .accessibilityIdentifier("capture.nearbyListing")
+                        }
                     }
                     if analysisResult.uncertain {
                         Text("capture.analysisUncertain").font(SignType.caption)
                             .foregroundStyle(theme.reviewIcon.color)
-                        if !analysisResult.uncertaintyReason.isEmpty {
+                            .accessibilityIdentifier("capture.analysisUncertain")
+                        if analysisResult.category != nil && !analysisResult.uncertaintyReason.isEmpty {
                             Text(analysisResult.uncertaintyReason).font(SignType.caption)
                                 .foregroundStyle(theme.reviewIcon.color)
                         }
@@ -141,7 +229,6 @@ struct CaptureDraftView: View {
                         }
                     }
                 }
-                .accessibilityIdentifier("capture.analysisResult")
             } else {
                 Text("capture.analysisNoSign")
                     .foregroundStyle(theme.reviewIcon.color)
@@ -213,10 +300,13 @@ struct CaptureDraftView: View {
                 }
             case .noText:
                 Text("capture.ocrNoText").foregroundStyle(theme.reviewIcon.color)
+                    .accessibilityIdentifier("capture.ocrNoText")
             case .unavailable:
                 Text("capture.ocrUnavailable").foregroundStyle(theme.reviewIcon.color)
+                    .accessibilityIdentifier("capture.ocrUnavailable")
             case .failed:
                 Text("capture.ocrFailed").foregroundStyle(theme.reviewIcon.color)
+                    .accessibilityIdentifier("capture.ocrFailed")
             }
         }
         if !showManualEntry {
@@ -263,7 +353,7 @@ struct CaptureDraftView: View {
             Text("capture.manualDraftNote")
                 .font(SignType.caption)
                 .foregroundStyle(theme.muted.color)
-            if consented && manualDraft.korean.range(of: "[가-힣]", options: .regularExpression) != nil {
+            if consented && manualDraft.korean.rangeOfCharacter(from: .alphanumerics) != nil {
                 SignSecondaryButton("capture.suggestForText", theme: theme) {
                     analyze(focusKorean: manualDraft.korean)
                 }
@@ -289,6 +379,7 @@ struct CaptureDraftView: View {
         case .restrooms: "category.restrooms"
         case .safety: "category.safety"
         case .health: "category.health"
+        case .amenities: "category.amenities"
         case .restaurants: "category.restaurants"
         case .cafes: "category.cafes"
         case .shopping: "category.shopping"
@@ -317,15 +408,29 @@ struct CaptureDraftView: View {
         isAnalyzing = true
         analysisErrorKey = nil
         analysisResult = nil
+        nearbyPlace.cancel()
         let fileName = draft.fileName
         let data = draft.previewData
+        let attempt = UUID()
+        analysisAttemptID = attempt
         Task { @MainActor in
             defer { isAnalyzing = false }
             do {
+                let visibleTexts: [String]
+                if case .candidates(let texts) = await offlineTextCandidates.execute(data) {
+                    visibleTexts = texts
+                } else {
+                    visibleTexts = []
+                }
+                guard analysisAttemptID == attempt, !Task.isCancelled else { return }
                 if let result = try await analysisFlow.analyze(draftID: fileName, image: data,
                                                                 languages: [.en, .ja],
-                                                                focusKorean: focusKorean) {
+                                                                focusKorean: focusKorean,
+                                                                visibleTexts: visibleTexts) {
                     analysisResult = result
+                    if result.found && !result.businessName.isEmpty {
+                        nearbyPlace.verify(name: result.businessName, visualCategory: result.category)
+                    }
                     if result.found {
                         let language: AppLanguage = locale.identifier.hasPrefix("ja") ? .ja : .en
                         let place = manualDraft.place.isEmpty ? defaultPlace : manualDraft.place
@@ -396,6 +501,141 @@ struct CaptureDraftView: View {
                 try await discardDraft(draft)
                 onDiscarded()
             } catch { discardFailed = true }
+        }
+    }
+}
+
+@MainActor
+private final class NearbyPlaceLookup: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
+    struct Listing {
+        let mapItem: MKMapItem
+        let distanceMeters: Double
+        let category: SignCategory?
+        let agreement: NearbyCategoryAgreement
+        var name: String? { mapItem.name }
+    }
+
+    enum Status {
+        case idle, searching, unavailable, noMatch, ambiguous([Listing]), match(Listing)
+    }
+
+    @Published private(set) var status: Status = .idle
+    private let manager = CLLocationManager()
+    private var pendingName: String?
+    private var visualCategory: SignCategory?
+    private var generation = UUID()
+    private var searchTask: Task<Void, Never>?
+    private let matcher: NearbyBusinessMatcher
+
+    init(matcher: NearbyBusinessMatcher = NearbyBusinessMatcher()) {
+        self.matcher = matcher
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+    }
+
+    func verify(name: String, visualCategory: SignCategory?) {
+        cancel()
+        pendingName = name
+        self.visualCategory = visualCategory
+        status = .searching
+        guard CLLocationManager.locationServicesEnabled() else {
+            status = .unavailable
+            return
+        }
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse: manager.requestLocation()
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        default: status = .unavailable
+        }
+    }
+
+    func cancel() {
+        generation = UUID()
+        searchTask?.cancel()
+        searchTask = nil
+        manager.stopUpdatingLocation()
+        pendingName = nil
+        visualCategory = nil
+        status = .idle
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        guard pendingName != nil else { return }
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse: manager.requestLocation()
+        case .denied, .restricted: status = .unavailable
+        default: break
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let name = pendingName, let location = locations.last else { return }
+        guard location.horizontalAccuracy > 0, location.horizontalAccuracy <= 100,
+              abs(location.timestamp.timeIntervalSinceNow) <= 60 else {
+            pendingName = nil
+            status = .unavailable
+            return
+        }
+        let attempt = generation
+        let visualCategory = self.visualCategory
+        pendingName = nil
+        searchTask = Task {
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = name
+            request.region = MKCoordinateRegion(center: location.coordinate,
+                                                latitudinalMeters: 400, longitudinalMeters: 400)
+            do {
+                let response = try await MKLocalSearch(request: request).start()
+                guard generation == attempt else { return }
+                let listings = response.mapItems.map { item -> Listing in
+                    let listedLocation = CLLocation(latitude: item.placemark.coordinate.latitude,
+                                                      longitude: item.placemark.coordinate.longitude)
+                    return Listing(mapItem: item, distanceMeters: listedLocation.distance(from: location),
+                                   category: Self.category(for: item.pointOfInterestCategory),
+                                   agreement: .unclassified)
+                }
+                let candidates = listings.enumerated().map { index, listing in
+                    NearbyBusinessCandidate(id: String(index), name: listing.name ?? "",
+                                            distanceMeters: listing.distanceMeters,
+                                            category: listing.category)
+                }
+                switch matcher.match(photographedName: name, visualCategory: visualCategory,
+                                     candidates: candidates) {
+                case .noMatch: status = .noMatch
+                case .ambiguous(let ids):
+                    status = .ambiguous(ids.compactMap { Int($0) }.map { listings[$0] })
+                case .match(let id, _, let agreement):
+                    guard let index = Int(id), listings.indices.contains(index) else {
+                        status = .noMatch
+                        return
+                    }
+                    let item = listings[index]
+                    status = .match(Listing(mapItem: item.mapItem, distanceMeters: item.distanceMeters,
+                                            category: item.category, agreement: agreement))
+                }
+            } catch {
+                guard generation == attempt else { return }
+                status = .unavailable
+            }
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        guard pendingName != nil else { return }
+        pendingName = nil
+        status = .unavailable
+    }
+
+    private static func category(for value: MKPointOfInterestCategory?) -> SignCategory? {
+        switch value {
+        case .restaurant: .restaurants
+        case .cafe: .cafes
+        case .foodMarket, .store, .bakery: .shopping
+        case .pharmacy, .hospital: .health
+        case .hotel: .stay
+        case .museum: .sights
+        default: nil
         }
     }
 }

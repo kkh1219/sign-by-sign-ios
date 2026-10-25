@@ -37,7 +37,7 @@ public struct SavePersonalSign: Sendable {
         let meaning = input.meaning.trimmingCharacters(in: .whitespacesAndNewlines)
         let place = input.place.trimmingCharacters(in: .whitespacesAndNewlines)
         let note = input.note.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard korean.range(of: "[가-힣]", options: .regularExpression) != nil else {
+        guard korean.rangeOfCharacter(from: .alphanumerics) != nil else {
             throw PersonalSignSaveError.invalidKorean
         }
         guard !meaning.isEmpty else { throw PersonalSignSaveError.missingMeaning }

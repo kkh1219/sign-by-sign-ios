@@ -11,7 +11,6 @@ struct AppCompositionRoot {
     let loadAppearance: LoadAppearance
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
-    let homeHeroPhotoURL: URL?
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
@@ -46,7 +45,6 @@ struct AppCompositionRoot {
         learning: any LearningRepository,
         preferences: any PreferencesRepository,
         onboardingPhotoURL: URL?,
-        homeHeroPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
@@ -55,7 +53,6 @@ struct AppCompositionRoot {
         loadAppearance = LoadAppearance(preferences: preferences)
         completeOnboarding = CompleteOnboarding(preferences: preferences)
         self.onboardingPhotoURL = onboardingPhotoURL
-        self.homeHeroPhotoURL = homeHeroPhotoURL
         loadHomeOverview = LoadHomeOverview(catalog: catalog, learning: learning, preferences: preferences)
         selectHomeScope = SelectHomeScope(preferences: preferences)
         prepareStudySession = PrepareStudySession(catalog: catalog, learning: learning, preferences: preferences)
@@ -98,6 +95,8 @@ struct AppCompositionRoot {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-ui-testing-analysis-success") {
             analyzer = CannedSignAnalyzer()
+        } else if ProcessInfo.processInfo.arguments.contains("-ui-testing-analysis-unknown") {
+            analyzer = CannedUnknownSignAnalyzer()
         } else {
             analyzer = endpoint.map { URLSessionSignAnalyzer(endpoint: $0) }
                 ?? UnavailableSignAnalyzer()
@@ -130,7 +129,6 @@ struct AppCompositionRoot {
         learning: any LearningRepository,
         preferences: any PreferencesRepository,
         onboardingPhotoURL: URL?,
-        homeHeroPhotoURL: URL?,
         catalog: any CatalogRepository,
         clock: any Clock,
         idGenerator: any IDGenerator
@@ -140,7 +138,6 @@ struct AppCompositionRoot {
             learning: learning,
             preferences: preferences,
             onboardingPhotoURL: onboardingPhotoURL,
-            homeHeroPhotoURL: homeHeroPhotoURL,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
@@ -151,7 +148,6 @@ struct AppCompositionRoot {
         let idGenerator = SystemIDGenerator()
         let catalog = BundledCatalogRepository.bundled()
         let onboardingPhotoURL = catalog.resourceURL(for: "signs/takeout.jpg")
-        let homeHeroPhotoURL = catalog.resourceURL(for: "signs/restroom.jpg")
         guard let support = FileManager.default.urls(
             for: .applicationSupportDirectory, in: .userDomainMask
         ).first else {
@@ -160,7 +156,6 @@ struct AppCompositionRoot {
                 learning: UnavailableLearningRepository(),
                 preferences: UserDefaultsPreferencesRepository(),
                 onboardingPhotoURL: onboardingPhotoURL,
-                homeHeroPhotoURL: homeHeroPhotoURL,
                 catalog: catalog,
                 clock: clock, idGenerator: idGenerator
             )
@@ -170,7 +165,6 @@ struct AppCompositionRoot {
             learning: FileLearningRepository(store: FileSnapshotDataStore(url: url)),
             preferences: UserDefaultsPreferencesRepository(),
             onboardingPhotoURL: onboardingPhotoURL,
-            homeHeroPhotoURL: homeHeroPhotoURL,
             catalog: catalog,
             clock: clock, idGenerator: idGenerator
         )
@@ -191,6 +185,22 @@ private struct CannedSignAnalyzer: SignAnalyzer {
             alternatives: ["입구"], uncertain: true, uncertaintyReason: "Small text",
             localized: [.en: SignAnalysisMeaning(meaning: "Exit", context: "Leave here."),
                         .ja: SignAnalysisMeaning(meaning: "出口", context: "ここから出られます。")]
+        )
+    }
+}
+
+private struct CannedUnknownSignAnalyzer: SignAnalyzer {
+    func analyze(_ request: SignAnalysisRequest) async throws -> SignAnalysisResult {
+        SignAnalysisResult(
+            requestID: request.requestID, found: true, korean: "HANJUNGSUN", category: nil,
+            alternatives: [], uncertain: true,
+            uncertaintyReason: "The photo does not confirm the type of business.",
+            localized: [
+                .en: SignAnalysisMeaning(meaning: "HANJUNGSUN",
+                                         context: "The photo does not show what this shop offers."),
+                .ja: SignAnalysisMeaning(meaning: "HANJUNGSUN",
+                                         context: "写真だけでは業種を確認できません。")
+            ], businessName: "HANJUNGSUN"
         )
     }
 }

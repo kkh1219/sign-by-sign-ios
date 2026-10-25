@@ -41,7 +41,6 @@ struct SignBySignApp: App {
                            cleanupOrphanedPersonalPhotos: composition.cleanupOrphanedPersonalPhotos,
                            completeOnboarding: composition.completeOnboarding,
                            onboardingPhotoURL: composition.onboardingPhotoURL,
-                           homeHeroPhotoURL: composition.homeHeroPhotoURL,
                            loadHomeOverview: composition.loadHomeOverview,
                            selectHomeScope: composition.selectHomeScope,
                            prepareStudySession: composition.prepareStudySession,
@@ -76,7 +75,6 @@ private struct LaunchView: View {
     let cleanupOrphanedPersonalPhotos: CleanupOrphanedPersonalPhotos
     let completeOnboarding: CompleteOnboarding
     let onboardingPhotoURL: URL?
-    let homeHeroPhotoURL: URL?
     let loadHomeOverview: LoadHomeOverview
     let selectHomeScope: SelectHomeScope
     let prepareStudySession: PrepareStudySession
@@ -111,7 +109,7 @@ private struct LaunchView: View {
                         startLearning()
                     }
                 case .home:
-                    AppShellView(theme: theme, homeHeroPhotoURL: homeHeroPhotoURL,
+                    AppShellView(theme: theme,
                                  loadAppSettings: loadAppSettings,
                                  changeAppSettings: changeAppSettings,
                                  resetLearningHistory: resetLearningHistory,

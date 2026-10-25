@@ -1,26 +1,730 @@
 {
   "languageTag": "en",
   "cards": {
-    "exit": {"meaning":"Exit","context":"Follow this sign to leave a station or building.","place":"Myeongdong · Seoul"},
-    "takeout": {"meaning":"Takeaway available","context":"You can order food or drinks to take away.","place":"Seongsu · Seoul"},
-    "pharmacy": {"meaning":"Pharmacy","context":"Look for this word when you need medicine.","place":"Myeongdong · Seoul"},
-    "noentry": {"meaning":"No entry","context":"Do not go through this entrance or into this area.","place":"Bukchon · Seoul"},
-    "sale": {"meaning":"Sale / discount","context":"A price reduction is available here.","place":"Myeongdong · Seoul"},
-    "checkin": {"meaning":"Check-in","context":"Go here when you arrive at your hotel.","place":"Haeundae · Busan"},
-    "transfer": {"meaning":"Transfer","context":"Follow this sign to change trains or lines.","place":"Jongno · Seoul"},
-    "open": {"meaning":"Open for business","context":"This shop or restaurant is open for business.","place":"Hongdae · Seoul"},
-    "restroom": {"meaning":"Restroom","context":"Follow this sign to find a toilet.","place":"Gwangjang Market · Seoul"},
-    "nosmoking": {"meaning":"No-smoking area","context":"Do not smoke in this public park area.","place":"Han River park · Seoul"},
-    "slippery": {"meaning":"Caution: slippery","context":"Walk carefully because the floor may be slippery.","place":"Ikseon-dong · Seoul"},
-    "checkout": {"meaning":"Checkout counter","context":"Pay for your items at this counter.","place":"Namdaemun Market · Seoul"},
-    "frontdesk": {"meaning":"Front desk","context":"Ask the guesthouse staff for help at the front desk.","place":"Bukchon · Seoul"},
-    "moneyexchange": {"meaning":"Currency exchange","context":"Exchange your money for Korean won here.","place":"Myeongdong · Seoul"},
-    "hanbokrental": {"meaning":"Hanbok rental","context":"Rent traditional Korean clothing to wear during your visit.","place":"Gyeongbokgung · Seoul"},
-    "ticket": {"meaning":"Ticket office","context":"Buy an admission ticket at this window.","place":"Gyeongbokgung · Seoul"},
-    "traditionaltea": {"meaning":"Traditional tea","context":"Find Korean tea served in a traditional style.","place":"Insadong · Seoul"},
-    "noodles": {"meaning":"Knife-cut noodles","context":"Order a bowl of Korean handmade noodle soup here.","place":"Gwangjang Market · Seoul"},
-    "fishmarket": {"meaning":"Fish market","context":"Explore stalls selling fresh seafood.","place":"Jagalchi · Busan"},
-    "beach": {"meaning":"Swimming beach","context":"Follow the arrow to a beach where you can swim.","place":"Haeundae · Busan"},
-    "busstop": {"meaning":"Bus stop","context":"Wait here for a local bus.","place":"Jeju coast"}
+    "exit": {
+      "meaning": "Exit",
+      "context": "Follow this sign to leave a station or building.",
+      "place": "Myeongdong · Seoul"
+    },
+    "takeout": {
+      "meaning": "Takeaway available",
+      "context": "You can order food or drinks to take away.",
+      "place": "Seongsu · Seoul"
+    },
+    "pharmacy": {
+      "meaning": "Pharmacy",
+      "context": "Look for this word when you need medicine.",
+      "place": "Myeongdong · Seoul"
+    },
+    "noentry": {
+      "meaning": "No entry",
+      "context": "Do not go through this entrance or into this area.",
+      "place": "Bukchon · Seoul"
+    },
+    "sale": {
+      "meaning": "Sale / discount",
+      "context": "A price reduction is available here.",
+      "place": "Myeongdong · Seoul"
+    },
+    "checkin": {
+      "meaning": "Check-in",
+      "context": "Go here when you arrive at your hotel.",
+      "place": "Haeundae · Busan"
+    },
+    "transfer": {
+      "meaning": "Transfer",
+      "context": "Follow this sign to change trains or lines.",
+      "place": "Jongno · Seoul"
+    },
+    "open": {
+      "meaning": "Open for business",
+      "context": "This shop or restaurant is open for business.",
+      "place": "Hongdae · Seoul"
+    },
+    "restroom": {
+      "meaning": "Restroom",
+      "context": "Follow this sign to find a toilet.",
+      "place": "Gwangjang Market · Seoul"
+    },
+    "nosmoking": {
+      "meaning": "No-smoking area",
+      "context": "Do not smoke in this public park area.",
+      "place": "Han River park · Seoul"
+    },
+    "slippery": {
+      "meaning": "Caution: slippery",
+      "context": "Walk carefully because the floor may be slippery.",
+      "place": "Ikseon-dong · Seoul"
+    },
+    "checkout": {
+      "meaning": "Checkout counter",
+      "context": "Pay for your items at this counter.",
+      "place": "Namdaemun Market · Seoul"
+    },
+    "frontdesk": {
+      "meaning": "Front desk",
+      "context": "Ask the guesthouse staff for help at the front desk.",
+      "place": "Bukchon · Seoul"
+    },
+    "moneyexchange": {
+      "meaning": "Currency exchange",
+      "context": "Exchange your money for Korean won here.",
+      "place": "Myeongdong · Seoul"
+    },
+    "hanbokrental": {
+      "meaning": "Hanbok rental",
+      "context": "Rent traditional Korean clothing to wear during your visit.",
+      "place": "Gyeongbokgung · Seoul"
+    },
+    "ticket": {
+      "meaning": "Ticket office",
+      "context": "Buy an admission ticket at this window.",
+      "place": "Gyeongbokgung · Seoul"
+    },
+    "traditionaltea": {
+      "meaning": "Traditional tea",
+      "context": "Find Korean tea served in a traditional style.",
+      "place": "Insadong · Seoul"
+    },
+    "noodles": {
+      "meaning": "Knife-cut noodles",
+      "context": "Order a bowl of Korean handmade noodle soup here.",
+      "place": "Gwangjang Market · Seoul"
+    },
+    "fishmarket": {
+      "meaning": "Fish market",
+      "context": "Explore stalls selling fresh seafood.",
+      "place": "Jagalchi · Busan"
+    },
+    "beach": {
+      "meaning": "Swimming beach",
+      "context": "Follow the arrow to a beach where you can swim.",
+      "place": "Haeundae · Busan"
+    },
+    "busstop": {
+      "meaning": "Bus stop",
+      "context": "Wait here for a local bus.",
+      "place": "Jeju coast"
+    },
+    "duty-free-shop": {
+      "meaning": "Duty-free shop",
+      "context": "Eligible visitors can shop for tax-free goods here; check the store's purchase rules.",
+      "place": "Shopping area in Korea"
+    },
+    "luggage-lockers": {
+      "meaning": "Luggage lockers",
+      "context": "Leave a bag here for a short time while you explore; check the fee and closing time.",
+      "place": "Visitor facility in Korea"
+    },
+    "tourist-information": {
+      "meaning": "Tourist information center",
+      "context": "Stop here for maps, local tips, or help finding a destination.",
+      "place": "Visitor site in Korea"
+    },
+    "subway-station": {
+      "meaning": "Subway station",
+      "context": "Go in here to catch the metro; check the line and direction before entering.",
+      "place": "Transit area in Korea"
+    },
+    "taxi-stand": {
+      "meaning": "Taxi stand",
+      "context": "Queue here for a licensed taxi rather than stopping one in the road.",
+      "place": "Transit area in Korea"
+    },
+    "airport-bus": {
+      "meaning": "Airport bus",
+      "context": "Use this stop for a bus that runs to or from the airport.",
+      "place": "Transit area in Korea"
+    },
+    "parking": {
+      "meaning": "Parking",
+      "context": "This sign points to a place where vehicles can park.",
+      "place": "Transit area in Korea"
+    },
+    "bicycle-rental": {
+      "meaning": "Bike rental",
+      "context": "Rent a bicycle here; check the return point and rental period.",
+      "place": "Transit area in Korea"
+    },
+    "emergency-exit": {
+      "meaning": "Emergency exit",
+      "context": "Follow this sign to leave the building quickly in an emergency.",
+      "place": "Public area in Korea"
+    },
+    "emergency-room": {
+      "meaning": "Emergency department",
+      "context": "Go here for urgent medical care; call 119 if someone needs an ambulance.",
+      "place": "Health facility in Korea"
+    },
+    "evacuation-shelter": {
+      "meaning": "Evacuation shelter",
+      "context": "Head here if officials tell people nearby to evacuate.",
+      "place": "Public area in Korea"
+    },
+    "fire-extinguisher": {
+      "meaning": "Fire extinguisher",
+      "context": "A fire extinguisher is kept here for emergencies.",
+      "place": "Public area in Korea"
+    },
+    "no-photography": {
+      "meaning": "No photography",
+      "context": "Put your camera away in this area, even if other rooms allow photos.",
+      "place": "Public area in Korea"
+    },
+    "no-pets": {
+      "meaning": "No pets allowed",
+      "context": "Pets cannot enter this area; look for a pet-friendly option nearby.",
+      "place": "Public area in Korea"
+    },
+    "elevator": {
+      "meaning": "Elevator",
+      "context": "Use this lift to reach another floor without taking the stairs.",
+      "place": "Visitor facility in Korea"
+    },
+    "free-wifi": {
+      "meaning": "Free Wi-Fi",
+      "context": "Ask for the network details or follow the sign to connect without a data charge.",
+      "place": "Visitor facility in Korea"
+    },
+    "nursing-room": {
+      "meaning": "Baby care room",
+      "context": "A private room for feeding and caring for a baby is available here.",
+      "place": "Visitor facility in Korea"
+    },
+    "convenience-store": {
+      "meaning": "Convenience store",
+      "context": "Pick up snacks, drinks, and everyday essentials here.",
+      "place": "Shopping area in Korea"
+    },
+    "souvenirs": {
+      "meaning": "Souvenirs",
+      "context": "Look here for gifts or keepsakes from your trip.",
+      "place": "Shopping area in Korea"
+    },
+    "traditional-market": {
+      "meaning": "Traditional market",
+      "context": "Browse local food and small shops along this market street.",
+      "place": "Shopping area in Korea"
+    },
+    "refund": {
+      "meaning": "Refund",
+      "context": "Ask here about returning a purchase and getting your money back; keep the receipt.",
+      "place": "Shopping area in Korea"
+    },
+    "cafe": {
+      "meaning": "Café",
+      "context": "Stop in for coffee or a break; some cafés ask you to order first.",
+      "place": "Cafe or dessert shop in Korea"
+    },
+    "bakery": {
+      "meaning": "Bakery",
+      "context": "Find bread and pastries here; trays may be self-service.",
+      "place": "Cafe or dessert shop in Korea"
+    },
+    "gukbap": {
+      "meaning": "Gukbap, rice in soup",
+      "context": "A filling Korean bowl of rice and hot broth; add seasonings to taste.",
+      "place": "Food venue in Korea"
+    },
+    "fried-chicken": {
+      "meaning": "Korean fried chicken",
+      "context": "Order crispy chicken here; sauces and spice levels vary by shop.",
+      "place": "Food venue in Korea"
+    },
+    "vegetarian": {
+      "meaning": "Vegetarian options",
+      "context": "Ask which dishes contain meat or fish stock before ordering.",
+      "place": "Food venue in Korea"
+    },
+    "reserved-seating": {
+      "meaning": "Reserved seats",
+      "context": "These seats are held for a booking; ask staff before sitting down.",
+      "place": "Food venue in Korea"
+    },
+    "museum": {
+      "meaning": "Museum",
+      "context": "Visit exhibits about history, art, or culture here.",
+      "place": "Visitor site in Korea"
+    },
+    "art-museum": {
+      "meaning": "Art museum",
+      "context": "Look for paintings, sculpture, and other artworks here.",
+      "place": "Visitor site in Korea"
+    },
+    "performance-hall": {
+      "meaning": "Performance venue",
+      "context": "Check the program and ticket time for a show here.",
+      "place": "Visitor site in Korea"
+    },
+    "observation-deck": {
+      "meaning": "Viewing deck",
+      "context": "Follow this sign to a spot with a broad view of the area.",
+      "place": "Visitor site in Korea"
+    },
+    "hiking-trail": {
+      "meaning": "Hiking trail",
+      "context": "This route is for walking in the hills; check the trail and weather first.",
+      "place": "Visitor site in Korea"
+    },
+    "train-station": {
+      "meaning": "Train station",
+      "context": "Catch a rail service here; check your train and platform number.",
+      "place": "Transit area in Korea"
+    },
+    "express-bus": {
+      "meaning": "Express bus",
+      "context": "This bus travels between cities; check the destination before boarding.",
+      "place": "Transit area in Korea"
+    },
+    "airport-rail": {
+      "meaning": "Airport railroad",
+      "context": "Follow this sign for the rail link to or from the airport.",
+      "place": "Transit area in Korea"
+    },
+    "ticket-gates": {
+      "meaning": "Ticket gates",
+      "context": "Scan your ticket or transit card here to enter the platform area.",
+      "place": "Transit area in Korea"
+    },
+    "departures": {
+      "meaning": "Departures",
+      "context": "Look here for services leaving the terminal.",
+      "place": "Transit area in Korea"
+    },
+    "arrivals": {
+      "meaning": "Arrivals",
+      "context": "Look here for passengers or services arriving at the terminal.",
+      "place": "Transit area in Korea"
+    },
+    "police-station": {
+      "meaning": "Police station",
+      "context": "Go here to report a crime or ask the police for help.",
+      "place": "Public area in Korea"
+    },
+    "lost-found": {
+      "meaning": "Lost and found",
+      "context": "Ask here if you have lost an item in the station or venue.",
+      "place": "Public area in Korea"
+    },
+    "clinic": {
+      "meaning": "Medical clinic",
+      "context": "Visit for a non-emergency medical concern; check opening hours first.",
+      "place": "Health facility in Korea"
+    },
+    "smoking-area": {
+      "meaning": "Designated smoking area",
+      "context": "Smoking is allowed only inside the marked area; follow local rules.",
+      "place": "Public area in Korea"
+    },
+    "construction": {
+      "meaning": "Construction in progress",
+      "context": "Keep out of the work area and follow the temporary route.",
+      "place": "Public area in Korea"
+    },
+    "child-help": {
+      "meaning": "Lost child assistance",
+      "context": "Ask staff here for help if you are separated from a child.",
+      "place": "Public area in Korea"
+    },
+    "atm": {
+      "meaning": "ATM",
+      "context": "Withdraw Korean won here; your bank may charge a fee.",
+      "place": "Visitor facility in Korea"
+    },
+    "charging-station": {
+      "meaning": "Charging station",
+      "context": "Charge your phone or device here; check which plugs are available.",
+      "place": "Visitor facility in Korea"
+    },
+    "lounge": {
+      "meaning": "Rest area",
+      "context": "Take a short break in this seating area.",
+      "place": "Visitor facility in Korea"
+    },
+    "shower-room": {
+      "meaning": "Shower room",
+      "context": "Use the showers here; check whether there is a fee or time limit.",
+      "place": "Visitor facility in Korea"
+    },
+    "tteokbokki": {
+      "meaning": "Tteokbokki, spicy rice cakes",
+      "context": "Chewy rice cakes in a red sauce; ask about the heat level if needed.",
+      "place": "Food venue in Korea"
+    },
+    "samgyeopsal": {
+      "meaning": "Samgyeopsal, grilled pork belly",
+      "context": "Cook pork belly at the table and eat it with lettuce and side dishes.",
+      "place": "Food venue in Korea"
+    },
+    "naengmyeon": {
+      "meaning": "Naengmyeon, cold noodles",
+      "context": "Chilled noodles served in broth or spicy sauce; ideal on a hot day.",
+      "place": "Food venue in Korea"
+    },
+    "bibimbap": {
+      "meaning": "Bibimbap, mixed rice",
+      "context": "Mix rice with vegetables and sauce before eating; ask about meat if needed.",
+      "place": "Food venue in Korea"
+    },
+    "korean-food": {
+      "meaning": "Korean cuisine",
+      "context": "A restaurant serving Korean dishes; check the menu for the meal you want.",
+      "place": "Food venue in Korea"
+    },
+    "self-order": {
+      "meaning": "Self-service ordering",
+      "context": "Place and often pay for your order at the kiosk before collecting it.",
+      "place": "Food venue in Korea"
+    },
+    "spicy": {
+      "meaning": "Spicy flavor",
+      "context": "This dish may be hot; ask for a milder option if you prefer.",
+      "place": "Food venue in Korea"
+    },
+    "waitlist": {
+      "meaning": "Join the waiting list",
+      "context": "Add your name or phone number here before a table becomes free.",
+      "place": "Food venue in Korea"
+    },
+    "cosmetics": {
+      "meaning": "Cosmetics shop",
+      "context": "Find skincare and makeup products here; look for testers where allowed.",
+      "place": "Shopping area in Korea"
+    },
+    "bookstore": {
+      "meaning": "Bookstore",
+      "context": "Browse books and magazines here; some stores also sell stationery.",
+      "place": "Shopping area in Korea"
+    },
+    "clothing": {
+      "meaning": "Clothing shop",
+      "context": "Browse garments here; ask about sizes or fitting rooms.",
+      "place": "Shopping area in Korea"
+    },
+    "tax-refund": {
+      "meaning": "Tax refund",
+      "context": "Eligible travelers can reclaim tax on qualifying purchases; keep your receipts.",
+      "place": "Shopping area in Korea"
+    },
+    "tasting": {
+      "meaning": "Free sample",
+      "context": "Try a small sample before you buy; ask if you are unsure about ingredients.",
+      "place": "Shopping area in Korea"
+    },
+    "traditional-crafts": {
+      "meaning": "Traditional crafts",
+      "context": "Find handmade items inspired by Korean craft traditions.",
+      "place": "Shopping area in Korea"
+    },
+    "exhibition-hall": {
+      "meaning": "Exhibition hall",
+      "context": "Enter here for a temporary or permanent display; check the schedule.",
+      "place": "Visitor site in Korea"
+    },
+    "temple": {
+      "meaning": "Buddhist temple",
+      "context": "Visit respectfully; keep your voice low around worshippers.",
+      "place": "Visitor site in Korea"
+    },
+    "cultural-heritage": {
+      "meaning": "Protected cultural heritage",
+      "context": "This place or object is historically important; follow preservation rules.",
+      "place": "Visitor site in Korea"
+    },
+    "park": {
+      "meaning": "Park",
+      "context": "A public green space for walking or resting.",
+      "place": "Visitor site in Korea"
+    },
+    "night-market": {
+      "meaning": "Night market",
+      "context": "Explore food stalls and shops that open in the evening.",
+      "place": "Visitor site in Korea"
+    },
+    "cruise-boat": {
+      "meaning": "Sightseeing boat",
+      "context": "Board a boat tour here; check departure times and tickets.",
+      "place": "Visitor site in Korea"
+    },
+    "map-board": {
+      "meaning": "Area map",
+      "context": "Use this map to find your position and the route to a destination.",
+      "place": "Visitor site in Korea"
+    },
+    "photo-spot": {
+      "meaning": "Photo spot",
+      "context": "A marked place for a good travel photo; wait your turn if it is busy.",
+      "place": "Visitor site in Korea"
+    },
+    "platform": {
+      "meaning": "Platform",
+      "context": "Wait here for your train; check the destination shown above the track.",
+      "place": "Transit area in Korea"
+    },
+    "boarding-gate": {
+      "meaning": "Boarding gate",
+      "context": "Go to this gate when your flight is ready to board.",
+      "place": "Transit area in Korea"
+    },
+    "baggage-claim": {
+      "meaning": "Baggage claim",
+      "context": "Collect checked luggage here after your flight arrives.",
+      "place": "Transit area in Korea"
+    },
+    "bus-terminal": {
+      "meaning": "Bus terminal",
+      "context": "Find your intercity bus and boarding bay inside this terminal.",
+      "place": "Transit area in Korea"
+    },
+    "airport": {
+      "meaning": "Airport",
+      "context": "This is the airport terminal; allow time for check-in and security.",
+      "place": "Transit area in Korea"
+    },
+    "get-off": {
+      "meaning": "Get off here",
+      "context": "Use this door or stop to leave the bus safely.",
+      "place": "Transit area in Korea"
+    },
+    "last-train": {
+      "meaning": "Last train",
+      "context": "This is the final service of the day; check the time so you do not miss it.",
+      "place": "Transit area in Korea"
+    },
+    "timetable": {
+      "meaning": "Service timetable",
+      "context": "Check when the next bus or train is scheduled to leave.",
+      "place": "Transit area in Korea"
+    },
+    "shuttle-bus": {
+      "meaning": "Shuttle bus",
+      "context": "Use this pickup point for a short connecting bus service.",
+      "place": "Transit area in Korea"
+    },
+    "emergency-phone": {
+      "meaning": "Emergency phone",
+      "context": "Use this phone to contact staff or emergency services when needed.",
+      "place": "Public area in Korea"
+    },
+    "aed": {
+      "meaning": "AED",
+      "context": "This device can help someone in cardiac arrest; call 119 and follow its voice prompts.",
+      "place": "Health facility in Korea"
+    },
+    "emergency-bell": {
+      "meaning": "Emergency call button",
+      "context": "Press this button to alert staff if there is immediate danger.",
+      "place": "Public area in Korea"
+    },
+    "pedestrian-only": {
+      "meaning": "Pedestrians only",
+      "context": "This street is for people on foot; vehicles should use another route.",
+      "place": "Public area in Korea"
+    },
+    "no-cycling": {
+      "meaning": "No cycling",
+      "context": "Do not ride a bicycle through this area; use a permitted route.",
+      "place": "Public area in Korea"
+    },
+    "danger": {
+      "meaning": "Danger",
+      "context": "Stay behind the barrier and follow the safety instructions nearby.",
+      "place": "Public area in Korea"
+    },
+    "watch-belongings": {
+      "meaning": "Mind your belongings",
+      "context": "Keep your bag and valuables close in a crowded area.",
+      "place": "Public area in Korea"
+    },
+    "no-vehicles": {
+      "meaning": "No vehicle entry",
+      "context": "Cars and other vehicles must not enter this lane.",
+      "place": "Public area in Korea"
+    },
+    "falling-rocks": {
+      "meaning": "Watch for falling rocks",
+      "context": "Move carefully through this section and follow any trail closure.",
+      "place": "Public area in Korea"
+    },
+    "caution-step": {
+      "meaning": "Watch the steps",
+      "context": "The ground changes height here; watch your footing.",
+      "place": "Public area in Korea"
+    },
+    "public-phone": {
+      "meaning": "Public telephone",
+      "context": "A phone is available here if you cannot use your mobile.",
+      "place": "Visitor facility in Korea"
+    },
+    "post-office": {
+      "meaning": "Post office",
+      "context": "Send postcards or parcels here; check counter hours first.",
+      "place": "Visitor facility in Korea"
+    },
+    "parcel-service": {
+      "meaning": "Parcel drop-off",
+      "context": "Leave a package here for delivery; ask about size and fees.",
+      "place": "Visitor facility in Korea"
+    },
+    "accessible-toilet": {
+      "meaning": "Accessible restroom",
+      "context": "A restroom designed for wheelchair access is available here.",
+      "place": "Public facility in Korea"
+    },
+    "recycling": {
+      "meaning": "Recycling bins",
+      "context": "Sort your waste by material before placing it in the marked bins.",
+      "place": "Visitor facility in Korea"
+    },
+    "drinking-water": {
+      "meaning": "Drinking fountain",
+      "context": "Refill your bottle or drink water here where permitted.",
+      "place": "Visitor facility in Korea"
+    },
+    "waiting-room": {
+      "meaning": "Waiting room",
+      "context": "Sit here while you wait for your train or bus.",
+      "place": "Visitor facility in Korea"
+    },
+    "coin-laundry": {
+      "meaning": "Self-service laundromat",
+      "context": "Wash clothes here using coin-operated machines; check detergent and machine instructions.",
+      "place": "Visitor facility in Korea"
+    },
+    "gimbap": {
+      "meaning": "Gimbap, Korean rice rolls",
+      "context": "Rice and fillings wrapped in seaweed; an easy meal to take along.",
+      "place": "Food venue in Korea"
+    },
+    "mandu": {
+      "meaning": "Korean dumplings",
+      "context": "Steamed or fried dumplings with meat or vegetable filling.",
+      "place": "Food venue in Korea"
+    },
+    "sundubu": {
+      "meaning": "Soft tofu stew",
+      "context": "A hot stew centered on silky tofu; ask about spice and seafood if needed.",
+      "place": "Food venue in Korea"
+    },
+    "seolleongtang": {
+      "meaning": "Beef bone soup",
+      "context": "A mild, long-simmered beef soup; season it to your taste.",
+      "place": "Food venue in Korea"
+    },
+    "seafood-pancake": {
+      "meaning": "Seafood pancake",
+      "context": "A savory pan-fried dish with seafood and scallions, often shared.",
+      "place": "Food venue in Korea"
+    },
+    "jajangmyeon": {
+      "meaning": "Black-bean sauce noodles",
+      "context": "Noodles coated in a rich black-bean sauce, a popular Korean-Chinese dish.",
+      "place": "Food venue in Korea"
+    },
+    "bingsu": {
+      "meaning": "Bingsu, shaved-ice dessert",
+      "context": "A Korean shaved-ice dessert with toppings; portions are often shared.",
+      "place": "Cafe or dessert shop in Korea"
+    },
+    "street-food": {
+      "meaning": "Street food tent",
+      "context": "Order simple dishes at this outdoor stall; check prices before sitting.",
+      "place": "Food venue in Korea"
+    },
+    "order-here": {
+      "meaning": "Order here",
+      "context": "Place your food order at this counter before finding a seat.",
+      "place": "Food venue in Korea"
+    },
+    "self-service": {
+      "meaning": "Help yourself",
+      "context": "Pick up water, utensils, or side dishes yourself where indicated.",
+      "place": "Food venue in Korea"
+    },
+    "shoe-store": {
+      "meaning": "Shoes",
+      "context": "Look here for footwear; ask staff if your size is not on display.",
+      "place": "Shopping area in Korea"
+    },
+    "optician": {
+      "meaning": "Optical shop",
+      "context": "Find glasses or contact lenses here; ask about same-day service.",
+      "place": "Shopping area in Korea"
+    },
+    "drugstore": {
+      "meaning": "Beauty and health store",
+      "context": "Shop for cosmetics and everyday health items; medicines may be sold separately at a pharmacy.",
+      "place": "Shopping area in Korea"
+    },
+    "alterations": {
+      "meaning": "Clothing alterations",
+      "context": "Ask here to shorten or repair clothes; confirm the price and pickup date.",
+      "place": "Shopping area in Korea"
+    },
+    "cash-only": {
+      "meaning": "Cash only",
+      "context": "Cards are not accepted here; have Korean won ready before ordering.",
+      "place": "Shopping area in Korea"
+    },
+    "card-payment": {
+      "meaning": "Card payment accepted",
+      "context": "You can pay by card here; ask if your card type works.",
+      "place": "Shopping area in Korea"
+    },
+    "receipt": {
+      "meaning": "Receipt",
+      "context": "Collect this proof of payment; keep it if you may need an exchange or refund.",
+      "place": "Shopping area in Korea"
+    },
+    "business-hours": {
+      "meaning": "Opening hours",
+      "context": "Check when the shop opens and closes before planning your visit.",
+      "place": "Shopping area in Korea"
+    },
+    "fitting-room": {
+      "meaning": "Fitting room",
+      "context": "Try on clothes here; ask staff how many items you may take in.",
+      "place": "Shopping area in Korea"
+    },
+    "exchange-available": {
+      "meaning": "Exchanges accepted",
+      "context": "You may be able to swap a purchase; ask about the deadline and receipt.",
+      "place": "Shopping area in Korea"
+    },
+    "visitor-guidance": {
+      "meaning": "Visitor information",
+      "context": "Read this notice for opening hours, routes, and rules before entering.",
+      "place": "Visitor site in Korea"
+    },
+    "hanok-village": {
+      "meaning": "Hanok village",
+      "context": "Explore a neighborhood of traditional Korean houses; respect residents' privacy.",
+      "place": "Visitor site in Korea"
+    },
+    "palace": {
+      "meaning": "Royal palace",
+      "context": "Visit a historic Korean palace; check admission and closing time.",
+      "place": "Visitor site in Korea"
+    },
+    "walking-trail": {
+      "meaning": "Walking path",
+      "context": "Follow this route for an easy stroll; stay on the marked path.",
+      "place": "Visitor site in Korea"
+    },
+    "bike-path": {
+      "meaning": "Cycle path",
+      "context": "This lane is for bicycles; walkers should keep to their own path.",
+      "place": "Visitor site in Korea"
+    },
+    "cable-car": {
+      "meaning": "Cable car",
+      "context": "Board here for a ride up the mountain; check the last departure.",
+      "place": "Visitor site in Korea"
+    },
+    "guided-tour": {
+      "meaning": "Guided tour",
+      "context": "Join a guide here to hear the site's history and stories.",
+      "place": "Visitor site in Korea"
+    }
   }
 }

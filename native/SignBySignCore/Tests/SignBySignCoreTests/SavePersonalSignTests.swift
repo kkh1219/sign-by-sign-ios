@@ -10,7 +10,7 @@ final class SavePersonalSignTests: XCTestCase {
         let photos = SavePhotoStore()
         let sut = makeUseCase(photos: photos, learning: SaveLearningStore())
         let invalid = [
-            OfflineSignDraft(korean: "No Hangul", meaning: "Exit", category: .transport),
+            OfflineSignDraft(korean: "!!!", meaning: "Exit", category: .transport),
             OfflineSignDraft(korean: "출구", meaning: " ", category: .transport),
             OfflineSignDraft(korean: "출구", meaning: "Exit", category: nil),
             OfflineSignDraft(korean: String(repeating: "가", count: 81), meaning: "Exit", category: .transport),
@@ -61,6 +61,16 @@ final class SavePersonalSignTests: XCTestCase {
         let isFinal = await photos.isFinal(photoName)
         XCTAssertEqual(saved.personalCards, [card])
         XCTAssertTrue(isFinal)
+    }
+
+    func testSavesLatinBrandFoundOnKoreanStreet() async throws {
+        let sut = makeUseCase(photos: SavePhotoStore(), learning: SaveLearningStore())
+        let card = try await sut.execute(
+            draft: PersonalPhotoDraft(fileName: photoName, previewData: Data([1])),
+            input: OfflineSignDraft(korean: "GS25", meaning: "Convenience store",
+                                    category: .shopping), language: .en, analysis: nil)
+        XCTAssertEqual(card.korean, "GS25")
+        XCTAssertEqual(card.category, .shopping)
     }
 
     func testMissingOtherLanguageIsExplicitAndDuplicateIDLeavesDraft() async throws {

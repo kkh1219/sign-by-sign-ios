@@ -8,10 +8,10 @@ const token = 'test-only-gateway-token';
 const id = '9ca9eaae-7a80-4c31-a6c8-d1c223a4bb6b';
 const jpeg = new Blob([readFileSync(new URL('../assets/signs/restroom.jpg', import.meta.url))], { type: 'image/jpeg' });
 const result = {
-  found: true, korean: '포장 가능', categoryID: 'cafe', alternatives: [], uncertain: false,
+  found: true, korean: '포장 가능', businessName: '', categoryID: 'cafe', alternatives: [], uncertain: false,
   uncertaintyReason: '', localized: {
-    en: { meaning: 'Takeaway available', context: 'You can take your order with you.' },
-    ja: { meaning: '持ち帰りできます', context: '注文した飲食物を持ち帰れます。' }
+    en: { meaning: 'Takeaway available', context: 'You can take your order with you.', placeType: '', evidence: '' },
+    ja: { meaning: '持ち帰りできます', context: '注文した飲食物を持ち帰れます。', placeType: '', evidence: '' }
   }
 };
 
@@ -27,6 +27,7 @@ function form(overrides = {}) {
   data.set('requestId', overrides.requestId ?? id);
   data.set('targetLanguages', overrides.targetLanguages ?? JSON.stringify(['en', 'ja']));
   if (overrides.focusKorean !== undefined) data.set('focusKorean', overrides.focusKorean);
+  if (overrides.visibleTexts !== undefined) data.set('visibleTexts', overrides.visibleTexts);
   data.set('image', overrides.image ?? jpeg, 'sign.jpg');
   return data;
 }
@@ -43,6 +44,28 @@ test('contract: injected analyzer returns versioned matching ID and localized re
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await response.json(), { schemaVersion: 1, requestId: id, ...result });
+  });
+});
+
+test('validated on-device text candidates reach the visual verifier without being logged', async () => {
+  const logs = [];
+  await withServer({ logger: line => logs.push(line), analyzer: { analyze: async input => {
+    assert.deepEqual(input.visibleTexts, ['HANJUNGSUN', '韓貞仙']);
+    return result;
+  } } }, async base => {
+    const response = await post(base, form({ visibleTexts: JSON.stringify(['HANJUNGSUN', '韓貞仙']) }));
+    assert.equal(response.status, 200);
+  });
+  assert.doesNotMatch(logs.join('\n'), /HANJUNGSUN|韓貞仙/);
+});
+
+test('oversized or malformed on-device text candidates are rejected', async () => {
+  await withServer({ analyzer: { analyze: async () => result } }, async base => {
+    for (const visibleTexts of ['not json', JSON.stringify(['x'.repeat(81)]),
+      JSON.stringify(['one', 'two', 'three', 'four', 'five', 'six'])]) {
+      const response = await post(base, form({ visibleTexts }));
+      assert.equal(response.status, 400);
+    }
   });
 });
 

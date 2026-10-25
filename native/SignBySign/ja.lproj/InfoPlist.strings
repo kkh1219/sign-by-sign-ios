@@ -1,1 +1,3 @@
 "NSCameraUsageDescription" = "街で見つけた韓国語の看板を撮影し、自分の学習カードを作るためにカメラを使用します。";
+"NSLocationWhenInUseUsageDescription" = "写真に写った店名が近くの地図掲載情報と一致するか確認します。";
+"NSLocalNetworkUsageDescription" = "ローカルテスト中、看板の写真をMac上のAI解析サービスに送信します。";

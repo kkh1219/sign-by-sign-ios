@@ -6,7 +6,7 @@ Open `SignBySign.xcodeproj` and select the shared `SignBySign` scheme. This Swif
 
 The learning file is `Application Support/SignBySign/learning.json` inside the app container. Its `schemaVersion` is currently 1. A corrupt or unsupported file is preserved and reported at startup; it is never silently replaced by an empty snapshot.
 
-Phase 4 adds a separate `SignBySignContent` adapter with the prototype's 21 stable card IDs, 21 bundled photos, 20 Typecast MP3 files, and independent en/ja learning text. `nosmoking` uses Korean TTS. `Localizable.xcstrings` contains en/ja UI text. Japanese learning text is a draft based on the Korean signs and photo context; native-speaker review is scheduled in Phase 23.
+`SignBySignContent` bundles 145 curated sign cards and photos, Korean speech resources, and independent en/ja learning text. `nosmoking` uses Korean TTS. `Localizable.xcstrings` contains en/ja UI text.
 
 ## Verify
 
@@ -30,9 +30,15 @@ xcodebuild -project native/SignBySign.xcodeproj -scheme SignBySign \
 
 The scheme runs the full UI regression suite. The Swift package runs the domain and adapter tests separately.
 
+## Private Mac AI demo
+
+The photo classifier can be tested without cloud accounts or charges using Ollama on this Mac. Install `qwen3-vl:4b-instruct`, run `ollama serve`, then run `node server/local-demo.mjs`. The backend and demo gateway use separate temporary tokens; the state file in the system temporary directory has mode 0600. For the simulator, run `node scripts/build-local-simulator-demo.mjs`, install its printed `.app` with `xcrun simctl install booted`, and launch `com.signbysign.native.dev`. `node scripts/test-local-simulator-demo.mjs` runs a real photo picker → consent → AI result UI check. The first Photos image on the verified simulator is a convenience-store sign.
+
+For a private iPhone test while the phone and Mac share a local network, set `SIGN_ANALYSIS_DEMO_HOST` to the Mac's private IPv4 address and `SIGN_ANALYSIS_ALLOWED_CLIENT` to the phone's private IPv4 address before starting `node server/local-demo.mjs`. The server binds only that Mac address and rejects all clients except the selected phone; the temporary token is also required. Run `node scripts/build-local-device-demo.mjs` and install its signed app with `xcrun devicectl device install app`. This route sends the photo directly from the iPhone to this Mac over the local network, using HTTP for temporary testing. On first use, iOS may ask for local network access after the initial request has already failed; allow it and tap **Try analysis again**. The gateway serves `/demo-sample.jpg` to the allowed device so Safari can save a known test photo. Keep the Mac, phone, and demo server on the same network while testing. Stop the demo server when done and use a trusted HTTPS gateway for deployment. The public Cloudflare tunnel route is not part of this private demo.
+
 ## Phase 25 release checks
 
-Run `npm run test:release-audit` and `npm run test:server` for the release audit and gateway contracts. After building with a real public HTTPS `/v1/sign-analyses` endpoint, set `SIGN_ANALYSIS_BASE_URL` and `SIGN_ANALYSIS_APP_PATH` (the built `.app` directory), then run `npm run release:audit`. The audit compares the configured URL to the actual app `Info.plist` and checks the bundled icon. It deliberately fails while the gateway is unavailable. The app icon is generated from the existing coral brand mark with `xcrun swift scripts/generate-app-icon.swift` and included in the Xcode asset catalog.
+Run `npm run test:release-audit` and `npm run test:server` for the release audit and gateway contracts. After building with a real public HTTPS `/v1/sign-analyses` endpoint, set `SIGN_ANALYSIS_BASE_URL` and `SIGN_ANALYSIS_APP_PATH` (the built `.app` directory), then run `npm run release:audit`. The audit compares the configured URL to the actual app `Info.plist` and checks the bundled icon. The selected icon is the 1024×1024 opaque export of `assets/app-icon-favorites/07-swipe-soft-blush.png`, included in the Xcode asset catalog as `native/SignBySign/Assets.xcassets/AppIcon.appiconset/AppIcon.png`. The home header uses the same export in `native/SignBySign/Assets.xcassets/BrandMark.imageset/BrandMark.png`.
 
 After deploying the gateway with private credentials, use `SIGN_ANALYSIS_SMOKE_URL`, `SIGN_ANALYSIS_GATEWAY_TOKEN`, and `SIGN_ANALYSIS_SMOKE_IMAGE` (a local JPEG fixture) with `npm run release:smoke`. The smoke checks unauthenticated rejection, malformed-photo rejection, and a real image analysis response. These variables belong in the shell or a secret store, not the repository. See [the Phase 25 check record](PHASE25_RELEASE_CHECK.md) for commands and outstanding gates.
 

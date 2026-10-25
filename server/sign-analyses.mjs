@@ -27,17 +27,21 @@ function isString(value, max, allowEmpty = false) {
 function validResult(value, languages) {
   if (!value || typeof value !== 'object' || typeof value.found !== 'boolean' ||
       !isString(value.korean, 80, !value.found) || !CATEGORIES.has(value.categoryID) ||
+      (value.businessName !== undefined && !isString(value.businessName, 80, true)) ||
       !Array.isArray(value.alternatives) || value.alternatives.length > 5 ||
       !value.alternatives.every(item => isString(item, 80)) ||
       typeof value.uncertain !== 'boolean' || !isString(value.uncertaintyReason, 180, true) ||
       !value.localized || typeof value.localized !== 'object') return false;
   if (value.found && value.categoryID === 'unknown' && !value.uncertain) return false;
-  if (!value.found && (value.korean || value.categoryID !== 'unknown')) return false;
+  if (!value.found && (value.korean || value.businessName || value.categoryID !== 'unknown')) return false;
+  if (value.businessName && !/[\p{L}\p{N}]/u.test(value.businessName)) return false;
   const keys = Object.keys(value.localized);
   if (keys.length !== languages.length || keys.some(key => !languages.includes(key))) return false;
   return languages.every(language => {
     const item = value.localized[language];
-    return item && isString(item.meaning, 120, !value.found) && isString(item.context, 240, true);
+    return item && isString(item.meaning, 120, !value.found) && isString(item.context, 240, true) &&
+      (item.placeType === undefined || isString(item.placeType, 100, true)) &&
+      (item.evidence === undefined || isString(item.evidence, 240, true));
   });
 }
 
@@ -106,19 +110,27 @@ async function parseRequest(req, body, maxImageBytes) {
     data = await request.formData();
   } catch { throw new ApiError(400, 'invalid_request'); }
   const keys = [...data.keys()];
-  if (keys.length < 3 || keys.length > 4 || new Set(keys).size !== keys.length ||
-      keys.some(key => !['requestId', 'image', 'targetLanguages', 'focusKorean'].includes(key))) {
+  if (keys.length < 3 || keys.length > 5 || new Set(keys).size !== keys.length ||
+      keys.some(key => !['requestId', 'image', 'targetLanguages', 'focusKorean', 'visibleTexts'].includes(key))) {
     throw new ApiError(400, 'invalid_request');
   }
   const requestId = data.get('requestId');
   const image = data.get('image');
   const rawLanguages = data.get('targetLanguages');
   const focusKorean = data.get('focusKorean') ?? '';
+  const rawVisibleTexts = data.get('visibleTexts');
   let languages;
   try { languages = JSON.parse(rawLanguages); } catch { throw new ApiError(400, 'invalid_request'); }
+  let visibleTexts = [];
+  if (rawVisibleTexts !== null) {
+    try { visibleTexts = JSON.parse(rawVisibleTexts); }
+    catch { throw new ApiError(400, 'invalid_request'); }
+  }
   if (typeof requestId !== 'string' || !UUID.test(requestId) ||
       !Array.isArray(languages) || languages.length < 1 || languages.length > 2 ||
       new Set(languages).size !== languages.length || languages.some(v => !['en', 'ja'].includes(v)) ||
+      !Array.isArray(visibleTexts) || visibleTexts.length > 5 ||
+      visibleTexts.some(text => !isString(text, 80) || !/[\p{L}\p{N}]/u.test(text)) ||
       !isString(focusKorean, 80, true) || typeof image === 'string' || !image ||
       image.type !== 'image/jpeg' || !/\.jpe?g$/i.test(image.name || '')) {
     throw new ApiError(400, 'invalid_request');
@@ -128,7 +140,7 @@ async function parseRequest(req, body, maxImageBytes) {
   if (!isJpeg(bytes)) {
     throw new ApiError(415, 'unsupported_image');
   }
-  return { requestId, image: bytes, targetLanguages: languages, focusKorean };
+  return { requestId, image: bytes, targetLanguages: languages, focusKorean, visibleTexts };
 }
 
 export function createSignAnalysisServer({ authToken, analyzer, logger = () => {}, rateLimit = 30,
@@ -180,10 +192,12 @@ export function createSignAnalysisServer({ authToken, analyzer, logger = () => {
       }
       if (!validResult(result, input.targetLanguages)) return error(502, 'invalid_analysis');
       const localized = Object.fromEntries(input.targetLanguages.map(language => [language, {
-        meaning: result.localized[language].meaning, context: result.localized[language].context
+        meaning: result.localized[language].meaning, context: result.localized[language].context,
+        placeType: result.localized[language].placeType ?? '',
+        evidence: result.localized[language].evidence ?? ''
       }]));
       return send(200, { schemaVersion: 1, requestId, found: result.found,
-        korean: result.korean, categoryID: result.categoryID,
+        korean: result.korean, businessName: result.businessName ?? '', categoryID: result.categoryID,
         alternatives: result.alternatives, uncertain: result.uncertain,
         uncertaintyReason: result.uncertaintyReason, localized });
     } catch (cause) {

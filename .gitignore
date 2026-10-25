@@ -4,3 +4,13 @@ www/
 .env.*
 !.env.example
 .DS_Store
+*.xcresult/
+*.xcuserstate
+qa/ui-attachments/
+assets/sign-expansion-preview/
+assets/sign-expansion-40-preview/
+assets/sign-expansion-59-preview/
+assets/sign-preview/
+signbysign-qa-fixes-e47d025/
+signbysign-qa-fixes-e47d025.zip
+assets/sign-curated/sign-curated-145-jpg.zip

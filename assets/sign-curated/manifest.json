@@ -1,0 +1,1017 @@
+[
+  {
+    "key": "base:exit",
+    "label": "출구",
+    "category": "교통",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/exit.jpg",
+    "file": "base-exit.jpg"
+  },
+  {
+    "key": "base:takeout",
+    "label": "포장 가능",
+    "category": "음식·카페",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/takeout.jpg",
+    "file": "base-takeout.jpg"
+  },
+  {
+    "key": "base:pharmacy",
+    "label": "약국",
+    "category": "건강",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/pharmacy.jpg",
+    "file": "base-pharmacy.jpg"
+  },
+  {
+    "key": "base:noentry",
+    "label": "출입 금지",
+    "category": "안전·규칙",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/noentry.jpg",
+    "file": "base-noentry.jpg"
+  },
+  {
+    "key": "base:sale",
+    "label": "할인",
+    "category": "쇼핑·서비스",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/sale.jpg",
+    "file": "base-sale.jpg"
+  },
+  {
+    "key": "base:checkin",
+    "label": "체크인",
+    "category": "숙박",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/checkin.jpg",
+    "file": "base-checkin.jpg"
+  },
+  {
+    "key": "base:transfer",
+    "label": "환승",
+    "category": "교통",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/transfer.jpg",
+    "file": "base-transfer.jpg"
+  },
+  {
+    "key": "base:open",
+    "label": "영업중",
+    "category": "음식·카페",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/open.jpg",
+    "file": "base-open.jpg"
+  },
+  {
+    "key": "base:restroom",
+    "label": "화장실",
+    "category": "편의시설",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/restroom.jpg",
+    "file": "base-restroom.jpg"
+  },
+  {
+    "key": "base:nosmoking",
+    "label": "금연구역",
+    "category": "안전·규칙",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/nosmoking-v2.jpg",
+    "file": "base-nosmoking.jpg"
+  },
+  {
+    "key": "base:slippery",
+    "label": "미끄럼 주의",
+    "category": "안전·규칙",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/slippery.jpg",
+    "file": "base-slippery.jpg"
+  },
+  {
+    "key": "base:checkout",
+    "label": "계산대",
+    "category": "쇼핑·서비스",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/checkout.jpg",
+    "file": "base-checkout.jpg"
+  },
+  {
+    "key": "base:frontdesk",
+    "label": "프런트",
+    "category": "숙박",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/frontdesk.jpg",
+    "file": "base-frontdesk.jpg"
+  },
+  {
+    "key": "base:moneyexchange",
+    "label": "환전",
+    "category": "쇼핑·서비스",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/moneyexchange.jpg",
+    "file": "base-moneyexchange.jpg"
+  },
+  {
+    "key": "base:hanbokrental",
+    "label": "한복 대여",
+    "category": "관광",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/hanbokrental.jpg",
+    "file": "base-hanbokrental.jpg"
+  },
+  {
+    "key": "base:ticket",
+    "label": "매표소",
+    "category": "관광",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/ticket.jpg",
+    "file": "base-ticket.jpg"
+  },
+  {
+    "key": "base:traditionaltea",
+    "label": "전통차",
+    "category": "음식·카페",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/traditionaltea.jpg",
+    "file": "base-traditionaltea.jpg"
+  },
+  {
+    "key": "base:noodles",
+    "label": "칼국수",
+    "category": "음식·카페",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/noodles.jpg",
+    "file": "base-noodles.jpg"
+  },
+  {
+    "key": "base:fishmarket",
+    "label": "어시장",
+    "category": "쇼핑·서비스",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/fishmarket.jpg",
+    "file": "base-fishmarket.jpg"
+  },
+  {
+    "key": "base:beach",
+    "label": "해수욕장",
+    "category": "관광",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/beach.jpg",
+    "file": "base-beach.jpg"
+  },
+  {
+    "key": "base:busstop",
+    "label": "버스 정류장",
+    "category": "교통",
+    "source": "native/SignBySignCore/Sources/SignBySignContent/Resources/signs/busstop.jpg",
+    "file": "base-busstop.jpg"
+  },
+  {
+    "key": "sample:duty-free-shop",
+    "label": "면세점",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-preview/duty-free-shop.png",
+    "file": "sample-duty-free-shop.jpg"
+  },
+  {
+    "key": "sample:luggage-lockers",
+    "label": "물품 보관함",
+    "category": "편의시설",
+    "source": "assets/sign-preview/luggage-lockers.png",
+    "file": "sample-luggage-lockers.jpg"
+  },
+  {
+    "key": "sample:tourist-information",
+    "label": "관광안내소",
+    "category": "관광",
+    "source": "assets/sign-preview/tourist-information.png",
+    "file": "sample-tourist-information.jpg"
+  },
+  {
+    "key": "batch30:subway-station",
+    "label": "지하철역",
+    "category": "교통",
+    "source": "assets/sign-expansion-preview/jpg/subway-station.jpg",
+    "file": "batch30-subway-station.jpg"
+  },
+  {
+    "key": "batch30:taxi-stand",
+    "label": "택시 승강장",
+    "category": "교통",
+    "source": "assets/sign-expansion-preview/jpg/taxi-stand.jpg",
+    "file": "batch30-taxi-stand.jpg"
+  },
+  {
+    "key": "batch30:airport-bus",
+    "label": "공항버스",
+    "category": "교통",
+    "source": "assets/sign-expansion-preview/jpg/airport-bus.jpg",
+    "file": "batch30-airport-bus.jpg"
+  },
+  {
+    "key": "batch30:parking",
+    "label": "주차장",
+    "category": "교통",
+    "source": "assets/sign-expansion-preview/jpg/parking.jpg",
+    "file": "batch30-parking.jpg"
+  },
+  {
+    "key": "batch30:bicycle-rental",
+    "label": "자전거 대여",
+    "category": "교통",
+    "source": "assets/sign-expansion-preview/jpg/bicycle-rental.jpg",
+    "file": "batch30-bicycle-rental.jpg"
+  },
+  {
+    "key": "batch30:emergency-exit",
+    "label": "비상구",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/emergency-exit.jpg",
+    "file": "batch30-emergency-exit.jpg"
+  },
+  {
+    "key": "batch30:emergency-room",
+    "label": "응급실",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/emergency-room.jpg",
+    "file": "batch30-emergency-room.jpg"
+  },
+  {
+    "key": "batch30:evacuation-shelter",
+    "label": "대피소",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/evacuation-shelter.jpg",
+    "file": "batch30-evacuation-shelter.jpg"
+  },
+  {
+    "key": "batch30:fire-extinguisher",
+    "label": "소화기",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/fire-extinguisher.jpg",
+    "file": "batch30-fire-extinguisher.jpg"
+  },
+  {
+    "key": "batch30:no-photography",
+    "label": "사진 촬영 금지",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/no-photography.jpg",
+    "file": "batch30-no-photography.jpg"
+  },
+  {
+    "key": "batch30:no-pets",
+    "label": "반려동물 출입 금지",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-preview/jpg/no-pets.jpg",
+    "file": "batch30-no-pets.jpg"
+  },
+  {
+    "key": "batch30:elevator",
+    "label": "엘리베이터",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-preview/jpg/elevator.jpg",
+    "file": "batch30-elevator.jpg"
+  },
+  {
+    "key": "batch30:free-wifi",
+    "label": "무료 와이파이",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-preview/jpg/free-wifi.jpg",
+    "file": "batch30-free-wifi.jpg"
+  },
+  {
+    "key": "batch30:nursing-room",
+    "label": "수유실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-preview/jpg/nursing-room.jpg",
+    "file": "batch30-nursing-room.jpg"
+  },
+  {
+    "key": "batch30:convenience-store",
+    "label": "편의점",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-preview/jpg/convenience-store.jpg",
+    "file": "batch30-convenience-store.jpg"
+  },
+  {
+    "key": "batch30:souvenirs",
+    "label": "기념품",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-preview/jpg/souvenirs.jpg",
+    "file": "batch30-souvenirs.jpg"
+  },
+  {
+    "key": "batch30:traditional-market",
+    "label": "전통시장",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-preview/jpg/traditional-market.jpg",
+    "file": "batch30-traditional-market.jpg"
+  },
+  {
+    "key": "batch30:refund",
+    "label": "환불",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-preview/jpg/refund.jpg",
+    "file": "batch30-refund.jpg"
+  },
+  {
+    "key": "batch30:cafe",
+    "label": "카페",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/cafe.jpg",
+    "file": "batch30-cafe.jpg"
+  },
+  {
+    "key": "batch30:bakery",
+    "label": "베이커리",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/bakery.jpg",
+    "file": "batch30-bakery.jpg"
+  },
+  {
+    "key": "batch30:gukbap",
+    "label": "국밥",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/gukbap.jpg",
+    "file": "batch30-gukbap.jpg"
+  },
+  {
+    "key": "batch30:fried-chicken",
+    "label": "치킨",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/fried-chicken.jpg",
+    "file": "batch30-fried-chicken.jpg"
+  },
+  {
+    "key": "batch30:vegetarian",
+    "label": "채식",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/vegetarian.jpg",
+    "file": "batch30-vegetarian.jpg"
+  },
+  {
+    "key": "batch30:reserved-seating",
+    "label": "예약석",
+    "category": "음식·카페",
+    "source": "assets/sign-expansion-preview/jpg/reserved-seating.jpg",
+    "file": "batch30-reserved-seating.jpg"
+  },
+  {
+    "key": "batch30:museum",
+    "label": "박물관",
+    "category": "관광",
+    "source": "assets/sign-expansion-preview/jpg/museum.jpg",
+    "file": "batch30-museum.jpg"
+  },
+  {
+    "key": "batch30:art-museum",
+    "label": "미술관",
+    "category": "관광",
+    "source": "assets/sign-expansion-preview/jpg/art-museum.jpg",
+    "file": "batch30-art-museum.jpg"
+  },
+  {
+    "key": "batch30:performance-hall",
+    "label": "공연장",
+    "category": "관광",
+    "source": "assets/sign-expansion-preview/jpg/performance-hall.jpg",
+    "file": "batch30-performance-hall.jpg"
+  },
+  {
+    "key": "batch30:observation-deck",
+    "label": "전망대",
+    "category": "관광",
+    "source": "assets/sign-expansion-preview/jpg/observation-deck.jpg",
+    "file": "batch30-observation-deck.jpg"
+  },
+  {
+    "key": "batch30:hiking-trail",
+    "label": "등산로",
+    "category": "관광",
+    "source": "assets/sign-expansion-preview/jpg/hiking-trail.jpg",
+    "file": "batch30-hiking-trail.jpg"
+  },
+  {
+    "key": "batch40:train-station",
+    "label": "기차역",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/train-station.jpg",
+    "file": "batch40-train-station.jpg"
+  },
+  {
+    "key": "batch40:express-bus",
+    "label": "고속버스",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/express-bus.jpg",
+    "file": "batch40-express-bus.jpg"
+  },
+  {
+    "key": "batch40:airport-rail",
+    "label": "공항철도",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/airport-rail.jpg",
+    "file": "batch40-airport-rail.jpg"
+  },
+  {
+    "key": "batch40:ticket-gates",
+    "label": "개찰구",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/ticket-gates.jpg",
+    "file": "batch40-ticket-gates.jpg"
+  },
+  {
+    "key": "batch40:departures",
+    "label": "출발",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/departures.jpg",
+    "file": "batch40-departures.jpg"
+  },
+  {
+    "key": "batch40:arrivals",
+    "label": "도착",
+    "category": "교통",
+    "source": "assets/sign-expansion-40-preview/jpg/arrivals.jpg",
+    "file": "batch40-arrivals.jpg"
+  },
+  {
+    "key": "batch40:police-station",
+    "label": "경찰서",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/police-station.jpg",
+    "file": "batch40-police-station.jpg"
+  },
+  {
+    "key": "batch40:lost-found",
+    "label": "분실물 센터",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/lost-found.jpg",
+    "file": "batch40-lost-found.jpg"
+  },
+  {
+    "key": "batch40:clinic",
+    "label": "진료소",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/clinic.jpg",
+    "file": "batch40-clinic.jpg"
+  },
+  {
+    "key": "batch40:smoking-area",
+    "label": "흡연구역",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/smoking-area.jpg",
+    "file": "batch40-smoking-area.jpg"
+  },
+  {
+    "key": "batch40:construction",
+    "label": "공사 중",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/construction.jpg",
+    "file": "batch40-construction.jpg"
+  },
+  {
+    "key": "batch40:child-help",
+    "label": "미아 보호소",
+    "category": "안전·건강",
+    "source": "assets/sign-expansion-40-preview/jpg/child-help.jpg",
+    "file": "batch40-child-help.jpg"
+  },
+  {
+    "key": "batch40:atm",
+    "label": "현금인출기",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/atm.jpg",
+    "file": "batch40-atm.jpg"
+  },
+  {
+    "key": "batch40:charging-station",
+    "label": "충전소",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/charging-station.jpg",
+    "file": "batch40-charging-station.jpg"
+  },
+  {
+    "key": "batch40:lounge",
+    "label": "휴게실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/lounge.jpg",
+    "file": "batch40-lounge.jpg"
+  },
+  {
+    "key": "batch40:shower-room",
+    "label": "샤워실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-40-preview/jpg/shower-room.jpg",
+    "file": "batch40-shower-room.jpg"
+  },
+  {
+    "key": "batch40:tteokbokki",
+    "label": "떡볶이",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/tteokbokki.jpg",
+    "file": "batch40-tteokbokki.jpg"
+  },
+  {
+    "key": "batch40:samgyeopsal",
+    "label": "삼겹살",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/samgyeopsal.jpg",
+    "file": "batch40-samgyeopsal.jpg"
+  },
+  {
+    "key": "batch40:naengmyeon",
+    "label": "냉면",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/naengmyeon.jpg",
+    "file": "batch40-naengmyeon.jpg"
+  },
+  {
+    "key": "batch40:bibimbap",
+    "label": "비빔밥",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/bibimbap.jpg",
+    "file": "batch40-bibimbap.jpg"
+  },
+  {
+    "key": "batch40:korean-food",
+    "label": "한식",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/korean-food.jpg",
+    "file": "batch40-korean-food.jpg"
+  },
+  {
+    "key": "batch40:self-order",
+    "label": "무인 주문",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/self-order.jpg",
+    "file": "batch40-self-order.jpg"
+  },
+  {
+    "key": "batch40:spicy",
+    "label": "매운맛",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/spicy.jpg",
+    "file": "batch40-spicy.jpg"
+  },
+  {
+    "key": "batch40:waitlist",
+    "label": "대기 등록",
+    "category": "음식",
+    "source": "assets/sign-expansion-40-preview/jpg/waitlist.jpg",
+    "file": "batch40-waitlist.jpg"
+  },
+  {
+    "key": "batch40:cosmetics",
+    "label": "화장품",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/cosmetics.jpg",
+    "file": "batch40-cosmetics.jpg"
+  },
+  {
+    "key": "batch40:bookstore",
+    "label": "서점",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/bookstore.jpg",
+    "file": "batch40-bookstore.jpg"
+  },
+  {
+    "key": "batch40:clothing",
+    "label": "의류",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/clothing.jpg",
+    "file": "batch40-clothing.jpg"
+  },
+  {
+    "key": "batch40:tax-refund",
+    "label": "택스리펀드",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/tax-refund.jpg",
+    "file": "batch40-tax-refund.jpg"
+  },
+  {
+    "key": "batch40:tasting",
+    "label": "시식",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/tasting.jpg",
+    "file": "batch40-tasting.jpg"
+  },
+  {
+    "key": "batch40:traditional-crafts",
+    "label": "전통 공예",
+    "category": "쇼핑",
+    "source": "assets/sign-expansion-40-preview/jpg/traditional-crafts.jpg",
+    "file": "batch40-traditional-crafts.jpg"
+  },
+  {
+    "key": "batch40:exhibition-hall",
+    "label": "전시관",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/exhibition-hall.jpg",
+    "file": "batch40-exhibition-hall.jpg"
+  },
+  {
+    "key": "batch40:temple",
+    "label": "사찰",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/temple.jpg",
+    "file": "batch40-temple.jpg"
+  },
+  {
+    "key": "batch40:cultural-heritage",
+    "label": "문화재",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/cultural-heritage.jpg",
+    "file": "batch40-cultural-heritage.jpg"
+  },
+  {
+    "key": "batch40:park",
+    "label": "공원",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/park.jpg",
+    "file": "batch40-park.jpg"
+  },
+  {
+    "key": "batch40:night-market",
+    "label": "야시장",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/night-market.jpg",
+    "file": "batch40-night-market.jpg"
+  },
+  {
+    "key": "batch40:cruise-boat",
+    "label": "유람선",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/cruise-boat.jpg",
+    "file": "batch40-cruise-boat.jpg"
+  },
+  {
+    "key": "batch40:map-board",
+    "label": "안내도",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/map-board.jpg",
+    "file": "batch40-map-board.jpg"
+  },
+  {
+    "key": "batch40:photo-spot",
+    "label": "포토존",
+    "category": "관광",
+    "source": "assets/sign-expansion-40-preview/jpg/photo-spot.jpg",
+    "file": "batch40-photo-spot.jpg"
+  },
+  {
+    "key": "batch59:platform",
+    "label": "승강장",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/platform.jpg",
+    "file": "batch59-platform.jpg"
+  },
+  {
+    "key": "batch59:boarding-gate",
+    "label": "탑승구",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/boarding-gate.jpg",
+    "file": "batch59-boarding-gate.jpg"
+  },
+  {
+    "key": "batch59:baggage-claim",
+    "label": "수하물 찾는 곳",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/baggage-claim.jpg",
+    "file": "batch59-baggage-claim.jpg"
+  },
+  {
+    "key": "batch59:bus-terminal",
+    "label": "버스터미널",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/bus-terminal.jpg",
+    "file": "batch59-bus-terminal.jpg"
+  },
+  {
+    "key": "batch59:airport",
+    "label": "공항",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/airport.jpg",
+    "file": "batch59-airport.jpg"
+  },
+  {
+    "key": "batch59:get-off",
+    "label": "하차",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/get-off.jpg",
+    "file": "batch59-get-off.jpg"
+  },
+  {
+    "key": "batch59:last-train",
+    "label": "막차",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/last-train.jpg",
+    "file": "batch59-last-train.jpg"
+  },
+  {
+    "key": "batch59:timetable",
+    "label": "운행 시간표",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/timetable.jpg",
+    "file": "batch59-timetable.jpg"
+  },
+  {
+    "key": "batch59:shuttle-bus",
+    "label": "셔틀버스",
+    "category": "교통",
+    "source": "assets/sign-expansion-59-preview/jpg/shuttle-bus.jpg",
+    "file": "batch59-shuttle-bus.jpg"
+  },
+  {
+    "key": "batch59:emergency-phone",
+    "label": "긴급전화",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/emergency-phone.jpg",
+    "file": "batch59-emergency-phone.jpg"
+  },
+  {
+    "key": "batch59:aed",
+    "label": "자동심장충격기",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/aed.jpg",
+    "file": "batch59-aed.jpg"
+  },
+  {
+    "key": "batch59:emergency-bell",
+    "label": "비상벨",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/emergency-bell.jpg",
+    "file": "batch59-emergency-bell.jpg"
+  },
+  {
+    "key": "batch59:pedestrian-only",
+    "label": "보행자 전용",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/pedestrian-only.jpg",
+    "file": "batch59-pedestrian-only.jpg"
+  },
+  {
+    "key": "batch59:no-cycling",
+    "label": "자전거 통행 금지",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/no-cycling.jpg",
+    "file": "batch59-no-cycling.jpg"
+  },
+  {
+    "key": "batch59:danger",
+    "label": "위험",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/danger.jpg",
+    "file": "batch59-danger.jpg"
+  },
+  {
+    "key": "batch59:watch-belongings",
+    "label": "소지품 주의",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/watch-belongings.jpg",
+    "file": "batch59-watch-belongings.jpg"
+  },
+  {
+    "key": "batch59:no-vehicles",
+    "label": "차량 진입 금지",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/no-vehicles.jpg",
+    "file": "batch59-no-vehicles.jpg"
+  },
+  {
+    "key": "batch59:falling-rocks",
+    "label": "낙석 주의",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/falling-rocks.jpg",
+    "file": "batch59-falling-rocks.jpg"
+  },
+  {
+    "key": "batch59:caution-step",
+    "label": "계단 주의",
+    "category": "안전·규칙",
+    "source": "assets/sign-expansion-59-preview/jpg/caution-step.jpg",
+    "file": "batch59-caution-step.jpg"
+  },
+  {
+    "key": "batch59:public-phone",
+    "label": "공중전화",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/public-phone.jpg",
+    "file": "batch59-public-phone.jpg"
+  },
+  {
+    "key": "batch59:post-office",
+    "label": "우체국",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/post-office.jpg",
+    "file": "batch59-post-office.jpg"
+  },
+  {
+    "key": "batch59:parcel-service",
+    "label": "택배 접수",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/parcel-service.jpg",
+    "file": "batch59-parcel-service.jpg"
+  },
+  {
+    "key": "batch59:accessible-toilet",
+    "label": "장애인 화장실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/accessible-toilet.jpg",
+    "file": "batch59-accessible-toilet.jpg"
+  },
+  {
+    "key": "batch59:recycling",
+    "label": "분리수거",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/recycling.jpg",
+    "file": "batch59-recycling.jpg"
+  },
+  {
+    "key": "batch59:drinking-water",
+    "label": "음수대",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/drinking-water.jpg",
+    "file": "batch59-drinking-water.jpg"
+  },
+  {
+    "key": "batch59:waiting-room",
+    "label": "대합실",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/waiting-room.jpg",
+    "file": "batch59-waiting-room.jpg"
+  },
+  {
+    "key": "batch59:coin-laundry",
+    "label": "코인 세탁",
+    "category": "편의시설",
+    "source": "assets/sign-expansion-59-preview/jpg/coin-laundry.jpg",
+    "file": "batch59-coin-laundry.jpg"
+  },
+  {
+    "key": "batch59:gimbap",
+    "label": "김밥",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/gimbap.jpg",
+    "file": "batch59-gimbap.jpg"
+  },
+  {
+    "key": "batch59:mandu",
+    "label": "만두",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/mandu.jpg",
+    "file": "batch59-mandu.jpg"
+  },
+  {
+    "key": "batch59:sundubu",
+    "label": "순두부",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/sundubu.jpg",
+    "file": "batch59-sundubu.jpg"
+  },
+  {
+    "key": "batch59:seolleongtang",
+    "label": "설렁탕",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/seolleongtang.jpg",
+    "file": "batch59-seolleongtang.jpg"
+  },
+  {
+    "key": "batch59:seafood-pancake",
+    "label": "해물파전",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/seafood-pancake.jpg",
+    "file": "batch59-seafood-pancake.jpg"
+  },
+  {
+    "key": "batch59:jajangmyeon",
+    "label": "짜장면",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/jajangmyeon.jpg",
+    "file": "batch59-jajangmyeon.jpg"
+  },
+  {
+    "key": "batch59:bingsu",
+    "label": "빙수",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/bingsu.jpg",
+    "file": "batch59-bingsu.jpg"
+  },
+  {
+    "key": "batch59:street-food",
+    "label": "포장마차",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/street-food.jpg",
+    "file": "batch59-street-food.jpg"
+  },
+  {
+    "key": "batch59:order-here",
+    "label": "주문하는 곳",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/order-here.jpg",
+    "file": "batch59-order-here.jpg"
+  },
+  {
+    "key": "batch59:self-service",
+    "label": "셀프 서비스",
+    "category": "음식",
+    "source": "assets/sign-expansion-59-preview/jpg/self-service.jpg",
+    "file": "batch59-self-service.jpg"
+  },
+  {
+    "key": "batch59:shoe-store",
+    "label": "신발",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/shoe-store.jpg",
+    "file": "batch59-shoe-store.jpg"
+  },
+  {
+    "key": "batch59:optician",
+    "label": "안경점",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/optician.jpg",
+    "file": "batch59-optician.jpg"
+  },
+  {
+    "key": "batch59:drugstore",
+    "label": "드럭스토어",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/drugstore.jpg",
+    "file": "batch59-drugstore.jpg"
+  },
+  {
+    "key": "batch59:alterations",
+    "label": "수선",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/alterations.jpg",
+    "file": "batch59-alterations.jpg"
+  },
+  {
+    "key": "batch59:cash-only",
+    "label": "현금만 가능",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/cash-only.jpg",
+    "file": "batch59-cash-only.jpg"
+  },
+  {
+    "key": "batch59:card-payment",
+    "label": "카드 결제",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/card-payment.jpg",
+    "file": "batch59-card-payment.jpg"
+  },
+  {
+    "key": "batch59:receipt",
+    "label": "영수증",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/receipt.jpg",
+    "file": "batch59-receipt.jpg"
+  },
+  {
+    "key": "batch59:business-hours",
+    "label": "영업시간",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/business-hours.jpg",
+    "file": "batch59-business-hours.jpg"
+  },
+  {
+    "key": "batch59:fitting-room",
+    "label": "탈의실",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/fitting-room.jpg",
+    "file": "batch59-fitting-room.jpg"
+  },
+  {
+    "key": "batch59:exchange-available",
+    "label": "교환 가능",
+    "category": "쇼핑·서비스",
+    "source": "assets/sign-expansion-59-preview/jpg/exchange-available.jpg",
+    "file": "batch59-exchange-available.jpg"
+  },
+  {
+    "key": "batch59:visitor-guidance",
+    "label": "관람 안내",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/visitor-guidance.jpg",
+    "file": "batch59-visitor-guidance.jpg"
+  },
+  {
+    "key": "batch59:hanok-village",
+    "label": "한옥마을",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/hanok-village.jpg",
+    "file": "batch59-hanok-village.jpg"
+  },
+  {
+    "key": "batch59:palace",
+    "label": "궁궐",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/palace.jpg",
+    "file": "batch59-palace.jpg"
+  },
+  {
+    "key": "batch59:walking-trail",
+    "label": "산책로",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/walking-trail.jpg",
+    "file": "batch59-walking-trail.jpg"
+  },
+  {
+    "key": "batch59:bike-path",
+    "label": "자전거 도로",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/bike-path.jpg",
+    "file": "batch59-bike-path.jpg"
+  },
+  {
+    "key": "batch59:cable-car",
+    "label": "케이블카",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/cable-car.jpg",
+    "file": "batch59-cable-car.jpg"
+  },
+  {
+    "key": "batch59:guided-tour",
+    "label": "해설 투어",
+    "category": "관광",
+    "source": "assets/sign-expansion-59-preview/jpg/guided-tour.jpg",
+    "file": "batch59-guided-tour.jpg"
+  }
+]

@@ -20,6 +20,7 @@ public enum SignCategory: String, Codable, CaseIterable, Sendable {
     case restrooms = "restroom"
     case safety
     case health
+    case amenities
     case restaurants = "restaurant"
     case cafes = "cafe"
     case shopping
@@ -29,7 +30,7 @@ public enum SignCategory: String, Codable, CaseIterable, Sendable {
     public var group: TravelFocus {
         switch self {
         case .transport, .restrooms, .safety, .health: .mustKnow
-        case .restaurants, .cafes, .shopping, .sights, .stay: .exploreMore
+        case .amenities, .restaurants, .cafes, .shopping, .sights, .stay: .exploreMore
         }
     }
 }

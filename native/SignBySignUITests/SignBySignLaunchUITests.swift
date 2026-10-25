@@ -24,7 +24,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["tab.learn"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["tab.learn"].label, "学ぶ")
         XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 51 枚")
         app.buttons["home.practice"].tap()
         app.buttons["sessionSetup.start"].tap()
         let progress = app.descendants(matching: .any)["study.progressBar"]
@@ -95,26 +95,26 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["onboarding.start"].tap()
 
         XCTAssertTrue(app.staticTexts["home.progressCount"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/21")
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "8 signs")
+        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/145")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "51 signs")
         XCTAssertTrue(app.buttons["home.category.transport"].exists)
 
         let transport = app.buttons["home.category.transport"]
         scrollHomeTo(transport, in: app)
         transport.tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "3 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "23 signs")
         scrollHomeTo(app.buttons["home.focus.explore_more"], in: app)
         app.buttons["home.focus.explore_more"].tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "13 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "94 signs")
         XCTAssertFalse(app.buttons["home.category.transport"].exists)
 
         app.buttons["home.focus.all"].tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "145 signs")
         app.terminate()
         app.launchArguments = []
         app.launch()
         XCTAssertTrue(app.staticTexts["home.selectedCount"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "145 signs")
         attachScreenshot(of: app, named: "Home · all signs")
     }
 
@@ -132,6 +132,21 @@ final class SignBySignLaunchUITests: XCTestCase {
         if statusBar.exists { XCTAssertGreaterThanOrEqual(brand.frame.minY, statusBar.frame.maxY) }
     }
 
+    func testHomeScopeCategoriesAndPracticeAreVisibleWithoutScrolling() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+
+        XCTAssertTrue(app.buttons["home.focus.must_know"].waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: "Home · scope and category visibility")
+        XCTAssertTrue(app.buttons["home.focus.must_know"].isHittable)
+        XCTAssertTrue(app.buttons["home.category.transport"].isHittable)
+        XCTAssertTrue(app.buttons["home.category.safety"].isHittable)
+        XCTAssertTrue(app.buttons["home.practice"].isHittable)
+    }
+
     func testCheckinStudyCardKeepsReadableFocusAndOriginalZoom() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
@@ -141,16 +156,14 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["home.focus.explore_more"].tap()
         let stay = app.buttons["home.category.stay"]
         XCTAssertTrue(stay.waitForExistence(timeout: 5))
-        app.scrollViews.firstMatch.swipeUp()
-        let categories = app.scrollViews["home.categoryStrip"]
-        XCTAssertTrue(categories.exists)
-        for _ in 0..<5 { categories.swipeLeft() }
+        scrollHomeTo(stay, in: app)
         stay.tap()
         app.buttons["home.practice"].tap()
         app.buttons["sessionSetup.start"].tap()
         XCTAssertTrue(app.images["study.photo.current"].waitForExistence(timeout: 5))
         attachScreenshot(of: app, named: "Check-in focused study card")
-        app.buttons["study.action.zoom"].tap()
+        XCTAssertFalse(app.buttons["study.action.zoom"].exists)
+        app.images["study.photo.current"].tap()
         XCTAssertTrue(app.images["zoom.photo"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["체크인"].exists)
         attachScreenshot(of: app, named: "Check-in original zoom")
@@ -163,12 +176,12 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
         app.buttons["onboarding.start"].tap()
         app.buttons["home.focus.all"].tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "21 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "145 signs")
         app.buttons["home.practice"].tap()
         XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["sessionSetup.choice.10"].exists)
         XCTAssertTrue(app.buttons["sessionSetup.choice.20"].exists)
-        XCTAssertTrue(app.buttons["sessionSetup.choice.21"].exists)
+        XCTAssertTrue(app.buttons["sessionSetup.choice.145"].exists)
         XCTAssertTrue(app.buttons["sessionSetup.choice.10"].isSelected)
         app.buttons["sessionSetup.choice.20"].tap()
         app.buttons["shell.dismiss"].tap()
@@ -182,7 +195,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.images["study.photo.current"].exists)
         XCTAssertTrue(app.buttons["study.action.review"].exists)
         XCTAssertTrue(app.buttons["study.action.listen"].exists)
-        XCTAssertTrue(app.buttons["study.action.zoom"].exists)
+        XCTAssertFalse(app.buttons["study.action.zoom"].exists)
         XCTAssertTrue(app.buttons["study.action.known"].exists)
         app.buttons["shell.dismiss"].tap()
         XCTAssertTrue(app.buttons["home.chooseNewPractice"].waitForExistence(timeout: 5))
@@ -201,6 +214,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.launchArguments = []
         app.launch()
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        scrollHomeTo(app.buttons["home.resume"], in: app)
         app.buttons["home.resume"].tap()
         XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
@@ -219,7 +233,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["study.action.known"].tap()
         let position = app.staticTexts["session.currentProgress"]
         let secondCard = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "label == %@", "Sign 2 of 8"), object: position
+            predicate: NSPredicate(format: "label == %@", "Sign 2 of 10"), object: position
         )
         XCTAssertEqual(XCTWaiter.wait(for: [secondCard], timeout: 5), .completed)
         XCTAssertFalse(app.staticTexts["shell.screenTitle"].exists)
@@ -232,11 +246,12 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.launchArguments = []
         app.launch()
         XCTAssertTrue(app.buttons["home.resume"].waitForExistence(timeout: 5))
+        scrollHomeTo(app.buttons["home.resume"], in: app)
         app.buttons["home.resume"].tap()
         XCTAssertTrue(app.staticTexts["Look & learn"].waitForExistence(timeout: 5))
         app.buttons["explanation.advance"].tap()
         XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 3 of 8")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 3 of 10")
     }
 
     func testExplanationChoiceChangeAndNextCard() {
@@ -262,7 +277,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["explanation.advance"].tap()
         let position = app.staticTexts["session.currentProgress"]
         let second = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "label == %@", "Sign 2 of 8"), object: position
+            predicate: NSPredicate(format: "label == %@", "Sign 2 of 10"), object: position
         )
         XCTAssertEqual(XCTWaiter.wait(for: [second], timeout: 5), .completed)
         app.buttons["study.action.review"].tap()
@@ -272,7 +287,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         let start = meaning.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -180)))
         let third = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "label == %@", "Sign 3 of 8"), object: position
+            predicate: NSPredicate(format: "label == %@", "Sign 3 of 10"), object: position
         )
         XCTAssertEqual(XCTWaiter.wait(for: [third], timeout: 5), .completed)
     }
@@ -326,9 +341,13 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["home.practice"].tap()
         app.buttons["sessionSetup.start"].tap()
         XCTAssertTrue(app.staticTexts["session.currentProgress"].waitForExistence(timeout: 5))
-        app.buttons["study.action.listen"].tap()
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
-        app.buttons["study.action.zoom"].tap()
+        let listen = app.buttons["study.action.listen"]
+        XCTAssertTrue(listen.isHittable)
+        XCTAssertGreaterThan(listen.frame.width, app.buttons["study.action.review"].frame.width)
+        XCTAssertFalse(app.buttons["study.action.zoom"].exists)
+        listen.tap()
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
+        app.images["study.photo.current"].tap()
         XCTAssertTrue(app.images["zoom.photo"].waitForExistence(timeout: 5))
         app.buttons["zoom.in"].tap()
         XCTAssertEqual(app.staticTexts["zoom.scale"].label, "150%")
@@ -340,7 +359,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["zoom.reset"].tap()
         XCTAssertEqual(app.staticTexts["zoom.scale"].label, "100%")
         app.buttons["zoom.close"].tap()
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
         app.buttons["study.action.review"].tap()
         XCTAssertTrue(app.buttons["explanation.listen"].waitForExistence(timeout: 5))
         app.buttons["explanation.listen"].tap()
@@ -363,12 +382,12 @@ final class SignBySignLaunchUITests: XCTestCase {
         for number in 2...6 {
             app.buttons["study.action.known"].tap()
             let next = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "label == %@", "Sign \(number) of 8"), object: position
+                predicate: NSPredicate(format: "label == %@", "Sign \(number) of 10"), object: position
             )
             XCTAssertEqual(XCTWaiter.wait(for: [next], timeout: 5), .completed)
         }
         app.buttons["study.action.listen"].tap()
-        XCTAssertEqual(position.label, "Sign 6 of 8")
+        XCTAssertEqual(position.label, "Sign 6 of 10")
         XCTAssertTrue(app.buttons["study.action.review"].exists)
     }
 
@@ -382,7 +401,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["sessionSetup.start"].tap()
         app.buttons["study.action.listen"].tap()
         XCTAssertTrue(app.staticTexts["study.audioError"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
         app.buttons["study.action.review"].tap()
         XCTAssertTrue(app.buttons["explanation.listen"].waitForExistence(timeout: 5))
         app.buttons["explanation.listen"].tap()
@@ -402,8 +421,8 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertEqual(app.buttons["home.themeToggle"].label, "Day")
         app.buttons["home.practice"].tap()
         app.buttons["sessionSetup.start"].tap()
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 8")
-        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "Sign 1 of 8")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "Sign 1 of 10")
+        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "Sign 1 of 10")
         app.buttons["shell.dismiss"].tap()
         app.buttons["tab.settings"].tap()
         XCTAssertTrue(app.buttons["settings.theme.night"].waitForExistence(timeout: 5))
@@ -411,10 +430,11 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["settings.language.ja"].tap()
         XCTAssertTrue(app.staticTexts["設定"].waitForExistence(timeout: 5))
         app.buttons["tab.learn"].tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 8 枚")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "看板 51 枚")
+        scrollHomeTo(app.buttons["home.resume"], in: app)
         app.buttons["home.resume"].tap()
-        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "8枚中1枚目")
-        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "8枚中1枚目")
+        XCTAssertEqual(app.staticTexts["session.currentProgress"].label, "10枚中1枚目")
+        XCTAssertEqual(app.staticTexts["study.progressCompact"].label, "10枚中1枚目")
         app.buttons["shell.dismiss"].tap()
         app.terminate()
         app.launchArguments = []
@@ -445,7 +465,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["review.practice"].waitForExistence(timeout: 5))
         app.buttons["tab.settings"].tap()
         app.buttons["settings.privacy"].tap()
-        XCTAssertTrue(app.staticTexts["If you agree to AI analysis, your sign photo is sent to our service and OpenAI. It is not stored on our server."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["If you agree to AI analysis, your sign photo is sent to the configured AI analysis service. It is not stored on our server."].waitForExistence(timeout: 5))
         app.buttons["Close"].tap()
         app.buttons["settings.reset"].tap()
         app.alerts.buttons["Erase history"].tap()
@@ -454,7 +474,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["tab.review"].tap()
         XCTAssertTrue(app.staticTexts["Nothing to review yet"].waitForExistence(timeout: 5))
         app.buttons["tab.learn"].tap()
-        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/21")
+        XCTAssertEqual(app.staticTexts["home.progressCount"].label, "0/145")
         XCTAssertFalse(app.buttons["home.resume"].exists)
     }
 
@@ -600,7 +620,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["1 sign collected"].waitForExistence(timeout: 5))
         app.buttons["tab.learn"].tap()
         app.buttons["home.focus.all"].tap()
-        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "22 signs")
+        XCTAssertEqual(app.staticTexts["home.selectedCount"].label, "146 signs")
         app.buttons["tab.mySigns"].tap()
         app.buttons["mySigns.practice"].tap()
         XCTAssertTrue(app.staticTexts["sessionSetup.title"].waitForExistence(timeout: 5))
@@ -667,6 +687,57 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["AIの下書き・利用前に確認"].exists)
     }
 
+    func testUnclassifiedSignDoesNotPrefillAnInventedBusinessType() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset", "-ui-testing-analysis-unknown"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+        app.scrollViews.firstMatch.swipeUp()
+        app.switches["capture.analysisConsent"].tap()
+        app.buttons["capture.analyze"].tap()
+        XCTAssertTrue(app.staticTexts["capture.analysisResult"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["capture.placeType"].exists)
+        XCTAssertTrue(app.staticTexts["capture.analysisUncertain"].exists)
+        XCTAssertEqual(app.textFields["capture.manualKorean"].value as? String, "HANJUNGSUN")
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["capture.saveSign"].tap()
+        XCTAssertTrue(app.staticTexts["capture.saveError"].waitForExistence(timeout: 5))
+    }
+
+    #if LIVE_DEMO
+    func testLiveLocalPhotoAnalysisShowsBusinessType() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 5))
+        app.buttons["onboarding.start"].tap()
+        app.buttons["tab.capture"].tap()
+        app.buttons["capture.choosePhoto"].tap()
+        let firstPhoto = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(firstPhoto.waitForExistence(timeout: 10))
+        firstPhoto.tap()
+        let add = app.buttons["Add"]
+        if add.exists { add.tap() }
+        XCTAssertTrue(app.staticTexts["capture.previewTitle"].waitForExistence(timeout: 10))
+        app.scrollViews.firstMatch.swipeUp()
+        app.switches["capture.analysisConsent"].tap()
+        app.buttons["capture.analyze"].tap()
+        XCTAssertTrue(app.staticTexts["capture.analysisResult"].waitForExistence(timeout: 90),
+                      app.debugDescription)
+        XCTAssertTrue(app.staticTexts["capture.placeType"].exists, app.debugDescription)
+        XCTAssertFalse(app.staticTexts["capture.analysisError"].exists)
+    }
+    #endif
+
     func testCancelingPhotoPickerReturnsToCaptureWithoutPreview() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
@@ -730,12 +801,12 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["home.practice"].tap()
         XCTAssertTrue(app.buttons["sessionSetup.start"].waitForExistence(timeout: 5))
         app.buttons["sessionSetup.start"].tap()
-        for position in 2...8 {
+        for position in 2...10 {
             let known = app.buttons["study.action.known"]
             XCTAssertTrue(known.waitForExistence(timeout: 5))
             known.tap()
             let next = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "label == %@", "Sign \(position) of 8"),
+                predicate: NSPredicate(format: "label == %@", "Sign \(position) of 10"),
                 object: app.staticTexts["session.currentProgress"]
             )
             XCTAssertEqual(XCTWaiter.wait(for: [next], timeout: 5), .completed)
@@ -811,7 +882,7 @@ final class SignBySignLaunchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["study.action.known"].isHittable)
     }
 
-    func testFullMustKnowSessionCanFinishWithButtonsOnly() {
+    func testDefaultMustKnowSessionCanFinishWithButtonsOnly() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing-reset"]
         app.launch()
@@ -820,9 +891,9 @@ final class SignBySignLaunchUITests: XCTestCase {
         app.buttons["sessionSetup.start"].tap()
 
         let position = app.staticTexts["session.currentProgress"]
-        for index in 1...8 {
+        for index in 1...10 {
             let current = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "label == %@", "Sign \(index) of 8"), object: position
+                predicate: NSPredicate(format: "label == %@", "Sign \(index) of 10"), object: position
             )
             XCTAssertEqual(XCTWaiter.wait(for: [current], timeout: 5), .completed)
             let known = app.buttons["study.action.known"]
@@ -841,8 +912,10 @@ final class SignBySignLaunchUITests: XCTestCase {
             if target.frame.minY >= top, target.frame.maxY <= bottom, target.isHittable {
                 return
             }
-            if target.frame.minY < top { scroll.swipeDown() }
-            else { scroll.swipeUp() }
+            let upper = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+            let lower = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+            if target.frame.minY < top { upper.press(forDuration: 0.05, thenDragTo: lower) }
+            else { lower.press(forDuration: 0.05, thenDragTo: upper) }
         }
         XCTFail("Home control is not visible after scrolling: \(target.identifier)\n\(app.debugDescription)")
     }

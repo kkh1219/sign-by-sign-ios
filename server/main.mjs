@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSignAnalysisServer } from './sign-analyses.mjs';
 import { createVisionAnalyzer, createOpenAIResponseClient } from './vision-analyzer.mjs';
+import { createGroundedVisionAnalyzer } from './grounded-vision-analyzer.mjs';
 
 export function serverConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';
@@ -23,10 +24,13 @@ export function serverConfig(env = process.env) {
 
 export function createConfiguredServer(env = process.env, { fetchImpl = fetch, logger = () => {} } = {}) {
   const config = serverConfig(env);
-  const analyzer = env.AI_PROVIDER_API_KEY ? createVisionAnalyzer({
-    client: createOpenAIResponseClient({ apiKey: env.AI_PROVIDER_API_KEY, fetchImpl }),
-    model: env.AI_PROVIDER_MODEL || 'gpt-5.6-terra'
-  }) : undefined;
+  const analyzer = env.AI_PROVIDER_API_KEY ? (() => {
+    const client = createOpenAIResponseClient({ apiKey: env.AI_PROVIDER_API_KEY, fetchImpl });
+    const model = env.AI_PROVIDER_MODEL || 'gpt-5.6-terra';
+    return createGroundedVisionAnalyzer({
+      baseAnalyzer: createVisionAnalyzer({ client, model }), client, model
+    });
+  })() : undefined;
   return createSignAnalysisServer({ ...config, analyzer, logger });
 }
 

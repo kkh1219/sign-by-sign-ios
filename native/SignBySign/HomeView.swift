@@ -4,8 +4,8 @@ import SignBySignDesignSystem
 
 struct HomeView: View {
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let theme: SignTheme
-    let heroPhotoURL: URL?
     let loadOverview: LoadHomeOverview
     let selectScope: SelectHomeScope
     let changeSettings: ChangeAppSettings
@@ -28,17 +28,11 @@ struct HomeView: View {
                 .background(theme.background.color)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             ScrollView {
-                VStack(alignment: .leading, spacing: 19) {
-                    Text("home.headline")
-                        .font(SignType.title)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("home.headline")
-                    Text("home.subtitle")
-                        .font(SignType.body)
-                        .foregroundStyle(theme.muted.color)
-
+                VStack(alignment: .leading, spacing: 16) {
                     if let overview {
-                        hero(overview)
+                        introduction
+                        focusSection(overview)
+                        categorySection(overview)
                         progress(overview)
                         if let session = overview.activeSession {
                             Button { onResume(session) } label: {
@@ -59,7 +53,6 @@ struct HomeView: View {
                             }
                             .accessibilityIdentifier("home.resume")
                         }
-                        focusSection(overview)
                         if overview.reviewCount > 0 { reviewEntry(overview.reviewCount) }
                     } else if errorKey == nil {
                         ProgressView().frame(maxWidth: .infinity).padding(.top, 30)
@@ -75,8 +68,8 @@ struct HomeView: View {
                     }
                 }
                 .padding(.horizontal, SignMetrics.horizontalInset)
-                .padding(.top, 8)
-                .padding(.bottom, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
             }
             .accessibilityIdentifier("home.scroll")
         }
@@ -109,13 +102,12 @@ struct HomeView: View {
 
     private var brand: some View {
         HStack(spacing: 9) {
-            Text("가")
-                .font(SignType.label)
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(LinearGradient(colors: [theme.primaryStart.color, theme.primaryEnd.color],
-                                           startPoint: .topLeading, endPoint: .bottomTrailing),
-                            in: RoundedRectangle(cornerRadius: 10))
+            Image("BrandMark")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .accessibilityHidden(true)
             Text("brand.title").font(SignType.label).accessibilityIdentifier("brand.title")
             Spacer()
             Button(action: toggleAppearance) {
@@ -132,109 +124,159 @@ struct HomeView: View {
         }
     }
 
-    private func hero(_ overview: HomeOverview) -> some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("home.heroLabel")
-                    .font(SignType.caption)
-                    .textCase(.uppercase)
-                Text("home.heroTitle")
-                    .font(SignType.heading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(signCount(overview.selectedCount))
-                    .font(SignType.caption)
-            }
-            .foregroundStyle(theme.primaryText.color)
-            Spacer(minLength: 0)
-            if let heroPhotoURL, let image = UIImage(contentsOfFile: heroPhotoURL.path) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 106, height: 106)
-                    .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 15))
-                    .rotationEffect(.degrees(-8))
-                    .accessibilityHidden(true)
-            }
+    private var introduction: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("home.dashboardTitle")
+                .font(.system(.largeTitle, design: .rounded, weight: .heavy))
+                .foregroundStyle(theme.ink.color)
+                .accessibilityIdentifier("home.dashboardTitle")
+            Text("home.dashboardSubtitle")
+                .font(.system(.subheadline, design: .rounded))
+                .foregroundStyle(theme.muted.color)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, minHeight: 176, alignment: .leading)
-        .background(LinearGradient(colors: [theme.primaryStart.color, theme.primaryEnd.color],
-                                   startPoint: .leading, endPoint: .trailing),
-                    in: RoundedRectangle(cornerRadius: 24))
-        .accessibilityIdentifier("home.hero")
+        .padding(.bottom, 2)
     }
 
     private func progress(_ overview: HomeOverview) -> some View {
-        VStack(spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("\(overview.seenCount)/\(overview.totalCount)")
-                    .font(SignType.heading)
-                    .foregroundStyle(theme.progressStart.color)
-                    .accessibilityIdentifier("home.progressCount")
-                Text("home.explored")
-                    .font(SignType.caption)
-                Spacer()
-                if overview.reviewCount > 0 {
-                    Text(reviewCount(overview.reviewCount))
-                        .font(SignType.caption)
-                        .foregroundStyle(theme.secondaryText.color)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 12) {
+                Image(systemName: "sparkles.rectangle.stack.fill")
+                    .font(.system(size: 25, weight: .medium))
+                    .foregroundStyle(theme.secondaryText.color)
+                    .frame(width: 48, height: 48)
+                    .background(theme.selectedFill.color, in: RoundedRectangle(cornerRadius: 15))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text("\(overview.seenCount)/\(overview.totalCount)")
+                            .font(.system(.title3, design: .rounded, weight: .bold))
+                            .foregroundStyle(theme.ink.color)
+                            .accessibilityIdentifier("home.progressCount")
+                        Text("home.explored")
+                            .font(SignType.caption)
+                            .foregroundStyle(theme.muted.color)
+                    }
+                    SignProgressBar(progress: overview.totalCount == 0 ? 0 :
+                                    Double(overview.seenCount) / Double(overview.totalCount), theme: theme)
                 }
             }
-            SignProgressBar(progress: overview.totalCount == 0 ? 0 :
-                            Double(overview.seenCount) / Double(overview.totalCount), theme: theme)
+            .padding(12)
+            .background(theme.modal.color, in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(theme.cardBorder.color))
         }
-        .padding(.bottom, 12)
-        .overlay(alignment: .bottom) { theme.cardBorder.color.frame(height: 1) }
     }
 
     private func focusSection(_ overview: HomeOverview) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("home.chooseFocus").font(SignType.label)
-                Spacer()
-                Text(signCount(overview.selectedCount))
-                    .font(SignType.caption)
-                    .foregroundStyle(theme.muted.color)
-                    .accessibilityIdentifier("home.selectedCount")
-            }
-            HStack(spacing: 8) {
-                ForEach(TravelFocus.allCases, id: \.self) { focus in
-                    focusButton(focus, overview: overview)
+        VStack(alignment: .leading, spacing: 14) {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("home.chooseFocus").font(SignType.heading)
+                    selectedCount(overview)
                 }
-            }
-            Text(focusDescription(overview.selectedFocus))
-                .font(SignType.caption)
-                .foregroundStyle(theme.muted.color)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    categoryButton(nil, overview: overview)
-                    ForEach(overview.visibleCategories, id: \.self) { category in
-                        categoryButton(category, overview: overview)
+                VStack(spacing: 8) {
+                    ForEach(TravelFocus.allCases, id: \.self) { focus in
+                        focusButton(focus, overview: overview)
                     }
                 }
-                .padding(.vertical, 2)
+            } else {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("home.chooseFocus")
+                        .font(.system(.title2, design: .rounded, weight: .bold))
+                    Spacer()
+                    selectedCount(overview)
+                }
+                HStack(spacing: 8) {
+                    ForEach(TravelFocus.allCases, id: \.self) { focus in
+                        focusButton(focus, overview: overview)
+                    }
+                }
             }
-            .accessibilityIdentifier("home.categoryStrip")
         }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.modal.color, in: RoundedRectangle(cornerRadius: 25))
+        .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(theme.cardBorder.color))
+    }
+
+    private func categorySection(_ overview: HomeOverview) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("home.chooseCategory")
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                Spacer()
+                allCategoriesButton(overview)
+            }
+            LazyVGrid(columns: dynamicTypeSize.isAccessibilitySize
+                      ? [GridItem(.flexible())]
+                      : [GridItem(.flexible(), spacing: 10), GridItem(.flexible())],
+                      alignment: .leading, spacing: 10) {
+                ForEach(overview.visibleCategories, id: \.self) { category in
+                    categoryButton(category, overview: overview)
+                }
+            }
+            .accessibilityIdentifier("home.categoryGrid")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.secondaryFill.color, in: RoundedRectangle(cornerRadius: 25))
+    }
+
+    private func allCategoriesButton(_ overview: HomeOverview) -> some View {
+        let selected = overview.selectedCategory == nil
+        return Button { changeScope { try await selectScope.selectCategory(nil) } } label: {
+            Text("home.allCategories")
+                .font(SignType.caption)
+                .foregroundStyle(selected ? theme.selectedText.color : theme.ink.color)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 36)
+                .background(selected ? theme.selectedFill.color : theme.modal.color, in: Capsule())
+                .overlay(Capsule().strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
+        }
+        .disabled(isSaving)
+        .accessibilityIdentifier("home.category.all")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func selectedCount(_ overview: HomeOverview) -> some View {
+        Text(signCount(overview.selectedCount))
+            .font(SignType.caption)
+            .foregroundStyle(theme.muted.color)
+            .accessibilityIdentifier("home.selectedCount")
     }
 
     private func focusButton(_ focus: TravelFocus, overview: HomeOverview) -> some View {
         let selected = overview.selectedFocus == focus
         return Button { changeScope { try await selectScope.selectFocus(focus) } } label: {
-            VStack(spacing: 5) {
-                Text(focusSymbol(focus)).font(.title3)
-                Text(focusTitle(focus)).font(SignType.caption).lineLimit(2)
-                Text(signCount(overview.count(for: focus)))
-                    .font(.system(.caption2, design: .rounded))
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    HStack(spacing: 12) {
+                        Text(focusSymbol(focus)).font(.title3)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(focusTitle(focus)).font(SignType.label)
+                            Text(signCount(overview.count(for: focus))).font(SignType.caption)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(14)
+                } else {
+                    VStack(spacing: 6) {
+                        Text(focusSymbol(focus))
+                            .font(.system(size: 29, weight: .semibold))
+                            .frame(height: 34)
+                        Text(focusTitle(focus))
+                            .font(.system(.subheadline, design: .rounded, weight: .bold))
+                            .lineLimit(2)
+                        Text(signCount(overview.count(for: focus)))
+                            .font(.system(.caption, design: .rounded))
+                    }
+                    .padding(.horizontal, 4)
+                }
             }
             .foregroundStyle(selected ? theme.selectedText.color : theme.ink.color)
-            .frame(maxWidth: .infinity, minHeight: 86)
-            .padding(.horizontal, 3)
-            .background(selected ? theme.selectedFill.color : theme.surface.color,
-                        in: RoundedRectangle(cornerRadius: 17))
-            .overlay(RoundedRectangle(cornerRadius: 17)
+            .frame(maxWidth: .infinity, minHeight: dynamicTypeSize.isAccessibilitySize ? 70 : 98)
+            .background(selected ? theme.selectedFill.color : theme.background.color,
+                        in: RoundedRectangle(cornerRadius: 19))
+            .overlay(RoundedRectangle(cornerRadius: 19)
                 .strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
         }
         .disabled(isSaving)
@@ -242,26 +284,37 @@ struct HomeView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func categoryButton(_ category: SignCategory?, overview: HomeOverview) -> some View {
+    private func categoryButton(_ category: SignCategory, overview: HomeOverview) -> some View {
         let selected = overview.selectedCategory == category
         return Button { changeScope { try await selectScope.selectCategory(category) } } label: {
-            HStack(spacing: 5) {
-                Text(category.map(categorySymbol) ?? "✦")
-                Text(category.map(categoryTitle) ?? LocalizedStringKey("home.allInFocus"))
-                if let category {
+            VStack(alignment: .leading, spacing: 5) {
+                HStack {
+                    Text(categorySymbol(category))
+                        .font(.system(size: 23))
+                        .frame(width: 36, height: 36)
+                        .background(selected ? theme.modal.color : theme.secondaryFill.color,
+                                    in: RoundedRectangle(cornerRadius: 11))
+                        .accessibilityHidden(true)
+                    Spacer(minLength: 0)
                     Text("\(overview.categoryCount(category))")
-                        .foregroundStyle(theme.muted.color)
+                        .font(.system(.caption, design: .rounded, weight: .semibold))
+                        .foregroundStyle(selected ? theme.selectedText.color : theme.muted.color)
                 }
+                Text(categoryTitle(category))
+                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.78)
             }
-            .font(SignType.caption)
             .foregroundStyle(selected ? theme.selectedText.color : theme.ink.color)
-            .padding(.horizontal, 13)
-            .frame(minHeight: SignMetrics.minimumTapTarget)
-            .background(selected ? theme.selectedFill.color : theme.surface.color, in: Capsule())
-            .overlay(Capsule().strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+            .background(selected ? theme.selectedFill.color : theme.modal.color,
+                        in: RoundedRectangle(cornerRadius: 17))
+            .overlay(RoundedRectangle(cornerRadius: 17)
+                .strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
         }
         .disabled(isSaving)
-        .accessibilityIdentifier("home.category.\(category?.rawValue ?? "all")")
+        .accessibilityIdentifier("home.category.\(category.rawValue)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -344,14 +397,6 @@ struct HomeView: View {
         }
     }
 
-    private func focusDescription(_ focus: TravelFocus) -> LocalizedStringKey {
-        switch focus {
-        case .mustKnow: "home.focus.mustKnowDescription"
-        case .exploreMore: "home.focus.exploreDescription"
-        case .allSigns: "home.focus.allDescription"
-        }
-    }
-
     private func focusSymbol(_ focus: TravelFocus) -> String {
         switch focus {
         case .mustKnow: "✦"
@@ -366,6 +411,7 @@ struct HomeView: View {
         case .restrooms: "category.restrooms"
         case .safety: "category.safety"
         case .health: "category.health"
+        case .amenities: "category.amenities"
         case .restaurants: "category.restaurants"
         case .cafes: "category.cafes"
         case .shopping: "category.shopping"
@@ -380,6 +426,7 @@ struct HomeView: View {
         case .restrooms: "🚻"
         case .safety: "🚭"
         case .health: "💊"
+        case .amenities: "🧳"
         case .restaurants: "🍽️"
         case .cafes: "☕"
         case .shopping: "🛍️"

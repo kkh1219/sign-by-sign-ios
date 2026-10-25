@@ -9,11 +9,11 @@ const input = (name, languages = ['en', 'ja'], focusKorean = '') => ({
   targetLanguages: languages, focusKorean
 });
 const localized = (en, ja) => ({
-  en: { meaning: en, context: 'Use the visible sign to decide what to do here.' },
-  ja: { meaning: ja, context: 'この看板を見て、ここでの行動を判断できます。' }
+  en: { meaning: en, context: 'Use the visible sign to decide what to do here.', placeType: '', evidence: '' },
+  ja: { meaning: ja, context: 'この看板を見て、ここでの行動を判断できます。', placeType: '', evidence: '' }
 });
 const result = (korean, categoryID, en, ja, extra = {}) => ({
-  found: true, korean, categoryID, alternatives: [], uncertain: false,
+  found: true, korean, businessName: '', categoryID, alternatives: [], uncertain: false,
   uncertaintyReason: '', localized: localized(en, ja), ...extra
 });
 const response = data => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(data) }] }] });
@@ -38,13 +38,62 @@ test('photo scenarios preserve contextual English and Japanese suggestions', asy
   }
 });
 
+test('storefront analysis identifies a specific place type and keeps a generic sign out of business search', async () => {
+  const candidate = result('한복 대여', 'shopping', 'Hanbok rental', '韓服レンタル', {
+    businessName: '',
+    localized: {
+      en: { meaning: 'Hanbok rental', context: 'You can rent traditional Korean clothing here.',
+        placeType: 'Hanbok rental shop', evidence: 'The sign says 한복 대여 and hanbok outfits are displayed.' },
+      ja: { meaning: '韓服レンタル', context: 'ここで韓服を借りられます。',
+        placeType: '韓服レンタル店', evidence: '「한복 대여」の文字と韓服の展示が見えます。' }
+    }
+  });
+  let payload;
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async value => { payload = value; return response(candidate); } } });
+  assert.deepEqual(await analyzer.analyze(input('hanbokrental')), candidate);
+  assert.ok(payload.text.format.schema.properties.businessName);
+  assert.ok(payload.text.format.schema.properties.localized.properties.en.properties.placeType);
+  assert.match(payload.instructions, /business name/i);
+  assert.match(payload.instructions, /visually/i);
+});
+
+test('an opaque shop name and an entrance cannot establish a retail category', async () => {
+  let payload;
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async value => {
+    payload = value;
+    return response(result('우대포', 'unknown', 'Udaepo', 'ウデポ', {
+      businessName: '우대포', uncertain: true,
+      uncertaintyReason: 'The name alone does not identify the business type.'
+    }));
+  } } });
+  await analyzer.analyze(input('hanbokrental'));
+  assert.match(payload.instructions, /참숯구이/);
+  assert.match(payload.instructions, /entrance alone.*retail/i);
+  assert.match(payload.instructions, /secondary.*sign.*text/i);
+});
+
+test('a Latin-only storefront name can identify a photographed business', async () => {
+  const candidate = result('GS25', 'shopping', 'Convenience store', 'コンビニ', {
+    businessName: 'GS25',
+    localized: {
+      en: { meaning: 'Convenience store', context: 'Buy snacks and drinks here.',
+        placeType: 'Convenience store', evidence: 'The GS25 sign is visible on the storefront.' },
+      ja: { meaning: 'コンビニ', context: '飲み物や軽食を買えます。',
+        placeType: 'コンビニ', evidence: '店舗の看板にGS25と表示されています。' }
+    }
+  });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(candidate) } });
+  assert.deepEqual(await analyzer.analyze(input('hanbokrental')), candidate);
+});
+
 test('no readable Korean sign becomes an uncertain empty result', async () => {
   const noSign = result('', 'unknown', '', '', { found: false, uncertain: false });
   const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(noSign) } });
   assert.deepEqual(await analyzer.analyze(input('beach')), {
     found: false, korean: '', categoryID: 'unknown', alternatives: [], uncertain: true,
-    uncertaintyReason: 'No legible Korean sign found.',
-    localized: { en: { meaning: '', context: '' }, ja: { meaning: '', context: '' } }
+    uncertaintyReason: 'No legible sign found.',
+    businessName: '', localized: { en: { meaning: '', context: '', placeType: '', evidence: '' },
+      ja: { meaning: '', context: '', placeType: '', evidence: '' } }
   });
 });
 
@@ -67,16 +116,19 @@ test('one requested language has an exact schema and no silent English fallback'
   assert.deepEqual(payload.text.format.schema.properties.localized.required, ['ja']);
 });
 
-test('unreadable and fabricated text is rejected rather than presented as fact', async () => {
+test('unreadable main text is rejected and unverified alternative guesses are hidden', async () => {
   const cases = [
-    result('Bakery', 'cafe', 'Bakery', 'パン屋'),
-    result('한복 대여', 'shopping', '', '韓服レンタル'),
-    result('한복 대여', 'shopping', 'Hanbok rental', '韓服レンタル', { alternatives: ['한복 대여', '한복 대여', '상상한 가게'] })
+    result('!!!', 'cafe', 'Bakery', 'パン屋'),
+    result('한복 대여', 'shopping', '', '韓服レンタル')
   ];
   for (const candidate of cases) {
     const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(candidate) } });
     await assert.rejects(() => analyzer.analyze(input('hanbokrental')), /invalid_analysis/);
   }
+  const guessed = result('한복 대여', 'shopping', 'Hanbok rental', '韓服レンタル',
+    { alternatives: ['한복 대여', '한복 대여', '상상한 가게'] });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(guessed) } });
+  assert.deepEqual((await analyzer.analyze(input('hanbokrental'))).alternatives, []);
 });
 
 test('refusals, incomplete output and invalid JSON fail closed', async () => {

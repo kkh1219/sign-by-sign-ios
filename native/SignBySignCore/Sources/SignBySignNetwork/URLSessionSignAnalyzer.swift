@@ -15,17 +15,20 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
     }
 
     public func analyze(_ input: SignAnalysisRequest) async throws -> SignAnalysisResult {
-        guard endpoint.scheme == "https" ||
-                (endpoint.scheme == "http" && ["localhost", "127.0.0.1", "::1"].contains(endpoint.host ?? "")),
+        guard Self.isTrustedEndpoint(endpoint),
               endpoint.path == "/v1/sign-analyses" else { throw SignAnalysisError.unavailable }
         guard !input.image.isEmpty, input.image.count <= 6_000_000,
-              !input.languages.isEmpty, Set(input.languages).count == input.languages.count else {
+              !input.languages.isEmpty, Set(input.languages).count == input.languages.count,
+              input.visibleTexts.count <= 5,
+              input.visibleTexts.allSatisfy({ !$0.isEmpty && $0.count <= 80 &&
+                  $0.rangeOfCharacter(from: .alphanumerics) != nil }) else {
             throw SignAnalysisError.rejected
         }
         let boundary = "SignBySign-\(UUID().uuidString)"
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
-        request.timeoutInterval = 35
+        // A local vision model may need substantially longer than a hosted API.
+        request.timeoutInterval = 110
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.httpBody = try multipart(input, boundary: boundary)
@@ -52,6 +55,21 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         }
     }
 
+    private static func isTrustedEndpoint(_ endpoint: URL) -> Bool {
+        if endpoint.scheme == "https" { return true }
+        guard endpoint.scheme == "http", let host = endpoint.host else { return false }
+        if ["localhost", "127.0.0.1", "::1"].contains(host) { return true }
+        #if DEBUG
+        let octets = host.split(separator: ".").compactMap { UInt8($0) }
+        guard octets.count == 4 else { return false }
+        return octets[0] == 10 || (octets[0] == 172 && (16...31).contains(octets[1]))
+            || (octets[0] == 192 && octets[1] == 168)
+            || (octets[0] == 169 && octets[1] == 254)
+        #else
+        return false
+        #endif
+    }
+
     private func multipart(_ input: SignAnalysisRequest, boundary: String) throws -> Data {
         var body = Data()
         func field(_ name: String, _ value: String) {
@@ -65,6 +83,13 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         }
         field("targetLanguages", languageText)
         if let focus = input.focusKorean { field("focusKorean", focus) }
+        if !input.visibleTexts.isEmpty {
+            guard let data = try? JSONSerialization.data(withJSONObject: input.visibleTexts),
+                  let text = String(data: data, encoding: .utf8) else {
+                throw SignAnalysisError.rejected
+            }
+            field("visibleTexts", text)
+        }
         body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"image\"; filename=\"sign.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".utf8))
         body.append(input.image)
         body.append(Data("\r\n--\(boundary)--\r\n".utf8))
@@ -76,7 +101,7 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         do { dto = try JSONDecoder().decode(ResponseDTO.self, from: data) }
         catch { throw SignAnalysisError.invalidResponse }
         guard dto.schemaVersion == 1, dto.requestId == request.requestID,
-              dto.korean.count <= 80, dto.alternatives.count <= 5,
+              dto.korean.count <= 80, (dto.businessName ?? "").count <= 80, dto.alternatives.count <= 5,
               dto.alternatives.allSatisfy({ !$0.isEmpty && $0.count <= 80 }),
               dto.uncertaintyReason.count <= 180,
               Set(dto.localized.keys) == Set(request.languages.map(\.rawValue)) else {
@@ -91,19 +116,24 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         var localized: [AppLanguage: SignAnalysisMeaning] = [:]
         for language in request.languages {
             guard let item = dto.localized[language.rawValue],
-                  item.meaning.count <= 120, item.context.count <= 240 else {
+                  item.meaning.count <= 120, item.context.count <= 240,
+                  (item.placeType ?? "").count <= 100, (item.evidence ?? "").count <= 240 else {
                 throw SignAnalysisError.invalidResponse
             }
             if dto.found && item.meaning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 throw SignAnalysisError.invalidResponse
             }
-            localized[language] = SignAnalysisMeaning(meaning: item.meaning, context: item.context)
+            localized[language] = SignAnalysisMeaning(meaning: item.meaning, context: item.context,
+                placeType: item.placeType ?? "", evidence: item.evidence ?? "")
         }
         if dto.found {
-            guard dto.korean.range(of: "[가-힣]", options: .regularExpression) != nil,
+            guard dto.korean.rangeOfCharacter(from: .alphanumerics) != nil,
+                  (dto.businessName ?? "").isEmpty ||
+                    dto.businessName?.rangeOfCharacter(from: .alphanumerics) != nil,
                   (category != nil || dto.uncertain) else { throw SignAnalysisError.invalidResponse }
         } else {
-            guard dto.korean.isEmpty, category == nil, dto.alternatives.isEmpty,
+            guard dto.korean.isEmpty, (dto.businessName ?? "").isEmpty,
+                  category == nil, dto.alternatives.isEmpty,
                   dto.uncertain,
                   localized.values.allSatisfy({ $0.meaning.isEmpty && $0.context.isEmpty }) else {
                 throw SignAnalysisError.invalidResponse
@@ -112,16 +142,22 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         return SignAnalysisResult(requestID: dto.requestId, found: dto.found, korean: dto.korean,
                                   category: category, alternatives: dto.alternatives,
                                   uncertain: dto.uncertain, uncertaintyReason: dto.uncertaintyReason,
-                                  localized: localized)
+                                  localized: localized, businessName: dto.businessName ?? "")
     }
 }
 
 private struct ResponseDTO: Decodable {
-    struct Meaning: Decodable { let meaning: String; let context: String }
+    struct Meaning: Decodable {
+        let meaning: String
+        let context: String
+        let placeType: String?
+        let evidence: String?
+    }
     let schemaVersion: Int
     let requestId: UUID
     let found: Bool
     let korean: String
+    let businessName: String?
     let categoryID: String
     let alternatives: [String]
     let uncertain: Bool

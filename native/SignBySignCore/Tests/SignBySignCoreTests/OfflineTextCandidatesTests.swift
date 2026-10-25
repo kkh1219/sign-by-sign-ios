@@ -3,7 +3,7 @@ import XCTest
 @testable import SignBySignCore
 
 final class OfflineTextCandidatesTests: XCTestCase {
-    func testOCRKeepsOnlyDistinctKoreanCandidatesWithoutMeaningOrCategory() async {
+    func testOCRKeepsDistinctVisibleSignTextWithoutMeaningOrCategory() async {
         let recognizer = StubRecognizer(result: .success([
             RecognizedKoreanText(text: "  금연구역  ", confidence: 0.9),
             RecognizedKoreanText(text: "금연구역", confidence: 0.8),
@@ -11,19 +11,29 @@ final class OfflineTextCandidatesTests: XCTestCase {
             RecognizedKoreanText(text: "화장실", confidence: 0.7)
         ]))
         let outcome = await LoadOfflineTextCandidates(recognizer: recognizer).execute(Data([1]))
-        XCTAssertEqual(outcome, .candidates(["금연구역", "화장실"]))
+        XCTAssertEqual(outcome, .candidates(["NO SMOKING", "금연구역", "화장실"]))
     }
 
-    func testNoKoreanAndUnsupportedLanguageHaveDifferentRecoveryStates() async {
+    func testLatinTextAndUnsupportedLanguageHaveDifferentRecoveryStates() async {
         let noText = LoadOfflineTextCandidates(recognizer: StubRecognizer(result: .success([
             RecognizedKoreanText(text: "Cafe", confidence: 0.9)
         ])))
         let noTextOutcome = await noText.execute(Data([1]))
-        XCTAssertEqual(noTextOutcome, .noText)
+        XCTAssertEqual(noTextOutcome, .candidates(["Cafe"]))
         let unsupported = LoadOfflineTextCandidates(recognizer: StubRecognizer(
             result: .failure(KoreanTextRecognitionError.unsupportedLanguage)))
         let unsupportedOutcome = await unsupported.execute(Data([1]))
         XCTAssertEqual(unsupportedOutcome, .unavailable)
+    }
+
+    func testLowConfidenceMixedScriptNoiseIsNotOfferedAsSignText() async {
+        let recognizer = StubRecognizer(result: .success([
+            RecognizedKoreanText(text: "후후 토 10!", confidence: 0.3),
+            RecognizedKoreanText(text: "HANJUNGSUN", confidence: 0.5),
+            RecognizedKoreanText(text: "---", confidence: 0.95)
+        ]))
+        let outcome = await LoadOfflineTextCandidates(recognizer: recognizer).execute(Data([1]))
+        XCTAssertEqual(outcome, .candidates(["HANJUNGSUN"]))
     }
 
     func testRecognitionFailureCanRecoverWithDirectEntry() async {

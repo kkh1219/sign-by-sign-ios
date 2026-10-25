@@ -5,7 +5,6 @@ import SignBySignDesignSystem
 struct AppShellView: View {
     @Environment(\.locale) private var locale
     let theme: SignTheme
-    let homeHeroPhotoURL: URL?
     let loadAppSettings: LoadAppSettings
     let changeAppSettings: ChangeAppSettings
     let resetLearningHistory: ResetLearningHistory
@@ -74,7 +73,7 @@ struct AppShellView: View {
     private var tabPage: some View {
         Group {
             if navigation.selectedTab == .learn {
-                HomeView(theme: theme, heroPhotoURL: homeHeroPhotoURL,
+                HomeView(theme: theme,
                          loadOverview: loadHomeOverview, selectScope: selectHomeScope,
                          changeSettings: changeAppSettings, onSettingsChanged: onSettingsChanged,
                          onPractice: { openSetup(.general) },

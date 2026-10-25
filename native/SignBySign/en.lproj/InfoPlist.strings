@@ -1,1 +1,3 @@
 "NSCameraUsageDescription" = "Take photos of Korean signs to make your own study cards.";
+"NSLocationWhenInUseUsageDescription" = "Check whether a business name on your photo matches a nearby map listing.";
+"NSLocalNetworkUsageDescription" = "Send a sign photo to the AI service running on your Mac during local testing.";
