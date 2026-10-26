@@ -178,18 +178,34 @@
         }
       }
     },
-    "capture.analysisNoSign" : {
+    "capture.analysisMultipleStorefronts" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No readable sign was found. Try a clearer photo."
+            "value" : "Several shops are in the photo. Move closer and retake one storefront."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字を読み取れる看板が見つかりませんでした。文字がはっきり写る写真でお試しください。"
+            "value" : "複数のお店が写っています。１店舗に近づいて撮り直してください。"
+          }
+        }
+      }
+    },
+    "capture.analysisNoSign" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sign is hard to read. Move closer and retake one sign."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看板の文字を読み取れませんでした。１つの看板に近づいて撮り直してください。"
           }
         }
       }

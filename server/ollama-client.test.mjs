@@ -34,3 +34,24 @@ test('Ollama client rejects non-local endpoints and incomplete replies', async (
     text: { format: { schema: { type: 'object' } } }
   }), error => error.code === 'invalid_analysis');
 });
+
+test('local model retries once with a larger token budget when bilingual JSON is truncated', async () => {
+  const budgets = [];
+  const contexts = [];
+  const client = createOllamaResponseClient({ fetchImpl: async (_url, options) => {
+    const body = JSON.parse(options.body);
+    budgets.push(body.options.num_predict);
+    contexts.push(body.options.num_ctx);
+    return { ok: true, json: async () => ({ done: true,
+      done_reason: budgets.length === 1 ? 'length' : 'stop',
+      message: { content: budgets.length === 1 ? '{"found":true,' : '{"found":false}' } }) };
+  } });
+  const response = await client.createResponse({ model: 'local', max_output_tokens: 1400,
+    instructions: 'Read the sign',
+    input: [{ content: [{ type: 'input_text', text: 'Read it' },
+      { type: 'input_image', image_url: 'data:image/jpeg;base64,/9j/' }] }],
+    text: { format: { schema: { type: 'object' } } } });
+  assert.equal(response.output[0].content[0].text, '{"found":false}');
+  assert.deepEqual(budgets, [1400, 2400]);
+  assert.deepEqual(contexts, [8192, 8192]);
+});

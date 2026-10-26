@@ -97,6 +97,36 @@ test('no readable Korean sign becomes an uncertain empty result', async () => {
   });
 });
 
+test('a model that admits the sign text is illegible requests a retake', async () => {
+  const candidate = result('두드라다,叩\n진,路', 'unknown', 'Unreadable sign', '読めない看板', {
+    uncertain: true,
+    uncertaintyReason: 'The text on the sign is illegible and does not form a coherent business name.'
+  });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(candidate) } });
+  const actual = await analyzer.analyze(input('beach'));
+  assert.equal(actual.found, false);
+  assert.equal(actual.categoryID, 'unknown');
+  assert.equal(actual.korean, '');
+});
+
+test('an opaque sign keeps a bounded uncertainty reason and no fake place type', async () => {
+  const candidate = result('韓貞仙', 'unknown', 'Hanjungsun', 'ハンジョンソン', {
+    businessName: '韓貞仙', uncertain: true,
+    uncertaintyReason: 'The business type cannot be confirmed from the name and the interior alone. '.repeat(5),
+    localized: {
+      en: { meaning: 'Hanjungsun', context: 'A name is visible.', placeType: 'unknown', evidence: '' },
+      ja: { meaning: 'ハンジョンソン', context: '名前は見えます。', placeType: '不明', evidence: '' }
+    }
+  });
+  const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(candidate) } });
+  const actual = await analyzer.analyze(input('beach'));
+  assert.equal(actual.found, true);
+  assert.equal(actual.categoryID, 'unknown');
+  assert.ok(actual.uncertaintyReason.length <= 180);
+  assert.equal(actual.localized.en.placeType, '');
+  assert.equal(actual.localized.ja.placeType, '');
+});
+
 test('a requested phrase is data, and the prompt tells the model to verify visibility', async () => {
   let payload;
   const analyzer = createVisionAnalyzer({ client: { createResponse: async value => { payload = value; return response(result('금연구역', 'safety', 'No smoking', '禁煙')); } } });

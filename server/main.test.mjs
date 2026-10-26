@@ -39,7 +39,8 @@ test('configured HTTP server returns an image analysis through the injected prov
     assert.equal(payload.store, false);
     assert.match(payload.input[0].content[1].image_url, /^data:image\/jpeg;base64,/);
     const value = calls === 1 ? answer : { visibleName: '금연구역', otherVisibleText: [],
-      categoryID: 'safety', categoryEvidence: '금연구역', uncertain: false };
+      categoryID: 'safety', categoryEvidence: '금연구역', uncertain: false,
+      multipleStorefronts: false, targetAmbiguous: false };
     return { ok: true, json: async () => ({ status: 'completed', output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] }) };
   };
   const server = createConfiguredServer({ ...base, AI_PROVIDER_API_KEY: 'provider-secret' }, { fetchImpl });

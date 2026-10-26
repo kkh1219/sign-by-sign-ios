@@ -230,7 +230,8 @@ struct CaptureDraftView: View {
                     }
                 }
             } else {
-                Text("capture.analysisNoSign")
+                Text(LocalizedStringKey(analysisResult.uncertaintyReason == "multiple_storefronts"
+                     ? "capture.analysisMultipleStorefronts" : "capture.analysisNoSign"))
                     .foregroundStyle(theme.reviewIcon.color)
                     .accessibilityIdentifier("capture.analysisNoSign")
             }
