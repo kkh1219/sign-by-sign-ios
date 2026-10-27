@@ -47,7 +47,7 @@
 | Must know | Transport | 3 | 출구, 환승, 버스 정류장 |
 | Must know | Restrooms | 1 | 화장실 |
 | Must know | Safety & rules | 3 | 출입 금지, 금연구역, 미끄럼 주의 |
-| Must know | Health | 1 | 약국 |
+| Must know | Medical | 1 | 약국 |
 | Explore more | Restaurants | 2 | 영업중, 칼국수 |
 | Explore more | Cafes | 2 | 포장 가능, 전통차 |
 | Explore more | Shopping | 4 | 할인, 계산대, 환전, 어시장 |
@@ -183,7 +183,7 @@ PersonalCard += { createdAt, imagePath }
 SignAnalysis {
   found: boolean,
   ko: string, localized[en|ja]: { meaning: string, context: string },
-  category: transport | restroom | safety | health | restaurant | cafe |
+  category: transport | restroom | safety | medical | restaurant | cafe |
             shopping | sights | stay | '',
   candidates: string[], uncertain: boolean, uncertainty: string
 }

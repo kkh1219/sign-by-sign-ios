@@ -47,6 +47,19 @@ test('contract: injected analyzer returns versioned matching ID and localized re
   });
 });
 
+test('contract: medical storefront category reaches the iPhone unchanged', async () => {
+  const medical = { ...result, korean: '약국', categoryID: 'medical',
+    localized: {
+      en: { meaning: 'Pharmacy', context: 'Buy medicine here.', placeType: 'Pharmacy', evidence: '약국 is printed on the sign.' },
+      ja: { meaning: '薬局', context: '薬を買えます。', placeType: '薬局', evidence: '看板に薬局と書かれています。' }
+    } };
+  await withServer({ analyzer: { analyze: async () => medical } }, async base => {
+    const response = await post(base);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).categoryID, 'medical');
+  });
+});
+
 test('validated on-device text candidates reach the visual verifier without being logged', async () => {
   const logs = [];
   await withServer({ logger: line => logs.push(line), analyzer: { analyze: async input => {

@@ -109,7 +109,7 @@ public struct URLSessionSignAnalyzer: SignAnalyzer, @unchecked Sendable {
         }
         let category: SignCategory?
         if dto.categoryID == "unknown" { category = nil }
-        else { category = SignCategory(rawValue: dto.categoryID) }
+        else { category = SignCategory(rawValue: dto.categoryID == "health" ? "medical" : dto.categoryID) }
         guard dto.categoryID == "unknown" || category != nil else {
             throw SignAnalysisError.invalidResponse
         }

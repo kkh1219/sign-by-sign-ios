@@ -40,6 +40,20 @@ final class URLSessionSignAnalyzerTests: XCTestCase {
         XCTAssertEqual(result.localized[.ja]?.meaning, "禁煙エリア")
     }
 
+    func testMedicalCategoryAndLegacyHealthResponseBothMapToMedical() async throws {
+        for categoryID in ["medical", "health"] {
+            let response = """
+            {"schemaVersion":1,"requestId":"\(id.uuidString)","found":true,"korean":"약국",\
+            "categoryID":"\(categoryID)","alternatives":[],"uncertain":false,"uncertaintyReason":"",\
+            "localized":{"en":{"meaning":"Pharmacy","context":"Buy medicine here."},\
+            "ja":{"meaning":"薬局","context":"薬を買えます。"}}}
+            """
+            MockURLProtocol.handler = { _ in (200, Data(response.utf8)) }
+            let result = try await adapter().analyze(request())
+            XCTAssertEqual(result.category, .medical)
+        }
+    }
+
     func testMismatchedIDAndUnknownCategoryAreRejected() async throws {
         for json in [
             "{\"schemaVersion\":1,\"requestId\":\"\(UUID())\",\"found\":false,\"korean\":\"\",\"categoryID\":\"unknown\",\"alternatives\":[],\"uncertain\":true,\"uncertaintyReason\":\"none\",\"localized\":{\"en\":{\"meaning\":\"\",\"context\":\"\"},\"ja\":{\"meaning\":\"\",\"context\":\"\"}}}",

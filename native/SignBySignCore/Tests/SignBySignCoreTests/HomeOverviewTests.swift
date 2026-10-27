@@ -13,7 +13,7 @@ final class HomeOverviewTests: XCTestCase {
         XCTAssertEqual(overview.selectedCount, 8)
         XCTAssertEqual(overview.categoryCount(.transport), 3)
         XCTAssertEqual(overview.categoryCount(.restrooms), 1)
-        XCTAssertEqual(overview.visibleCategories, [.transport, .restrooms, .safety, .health])
+        XCTAssertEqual(overview.visibleCategories, [.transport, .restrooms, .safety, .medical])
     }
 
     func testSeenAndReviewUseDistinctCurrentCardIDs() async throws {
@@ -149,7 +149,7 @@ private actor FixtureLearning: LearningRepository {
 private func fixtureCards() -> [SignCard] {
     let categories: [SignCategory] = [
         .transport, .transport, .transport, .restrooms,
-        .safety, .safety, .safety, .health,
+        .safety, .safety, .safety, .medical,
         .restaurants, .restaurants, .cafes, .cafes,
         .shopping, .shopping, .shopping, .shopping,
         .sights, .sights, .sights, .stay, .stay

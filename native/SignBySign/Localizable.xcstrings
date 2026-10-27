@@ -1153,18 +1153,18 @@
         }
       }
     },
-    "category.health" : {
+    "category.medical" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Health"
+            "value" : "Medical"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "薬・健康"
+            "value" : "医療・薬局"
           }
         }
       }

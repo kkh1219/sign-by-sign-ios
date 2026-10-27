@@ -379,7 +379,7 @@ struct CaptureDraftView: View {
         case .transport: "category.transport"
         case .restrooms: "category.restrooms"
         case .safety: "category.safety"
-        case .health: "category.health"
+        case .medical: "category.medical"
         case .amenities: "category.amenities"
         case .restaurants: "category.restaurants"
         case .cafes: "category.cafes"
@@ -633,7 +633,7 @@ private final class NearbyPlaceLookup: NSObject, ObservableObject, @preconcurren
         case .restaurant: .restaurants
         case .cafe: .cafes
         case .foodMarket, .store, .bakery: .shopping
-        case .pharmacy, .hospital: .health
+        case .pharmacy, .hospital: .medical
         case .hotel: .stay
         case .museum: .sights
         default: nil

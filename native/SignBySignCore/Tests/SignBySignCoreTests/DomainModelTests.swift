@@ -40,6 +40,13 @@ private func sampleCard() -> SignCard {
     #expect(TravelFocus.allSigns.rawValue == "all")
 }
 
+@Test func medicalCategoryLoadsLegacyHealthCardsWithoutLosingSavedSelections() throws {
+    #expect(SignCategory.medical.rawValue == "medical")
+    #expect(SignCategory.medical.group == .mustKnow)
+    #expect(try JSONDecoder().decode(SignCategory.self, from: Data("\"health\"".utf8)) == .medical)
+    #expect(String(decoding: try JSONEncoder().encode(SignCategory.medical), as: UTF8.self) == "\"medical\"")
+}
+
 @Test func sessionRejectsEmptyDuplicateAndInvalidPosition() {
     #expect(throws: SessionValidationError.emptyCards) {
         try StudySession(id: UUID(), mode: .general, cardIDs: [])

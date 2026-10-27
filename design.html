@@ -299,7 +299,7 @@
       {id:'transport', name:'Transport', icon:'🚇',group:'essential'},
       {id:'restroom', name:'Restrooms', icon:'🚻',group:'essential'},
       {id:'safety', name:'Safety & rules', icon:'🚭',group:'essential'},
-      {id:'health', name:'Health', icon:'💊',group:'essential'},
+      {id:'medical', name:'Medical', icon:'🏥',group:'essential'},
       {id:'restaurant', name:'Restaurants', icon:'🍽️',group:'explore'},
       {id:'cafe', name:'Cafes', icon:'☕',group:'explore'},
       {id:'shopping', name:'Shopping', icon:'🛍️',group:'explore'},
@@ -310,7 +310,7 @@
     const CARDS = [
       {id:'exit',cat:'transport',place:'Myeongdong · Seoul',ko:'출구',en:'Exit',note:'Follow this sign to leave a station or building.'},
       {id:'takeout',cat:'cafe',place:'Seongsu · Seoul',ko:'포장 가능',en:'Takeaway available',note:'You can order food or drinks to take away.'},
-      {id:'pharmacy',cat:'health',place:'Myeongdong · Seoul',ko:'약국',en:'Pharmacy',note:'Look for this word when you need medicine.'},
+      {id:'pharmacy',cat:'medical',place:'Myeongdong · Seoul',ko:'약국',en:'Pharmacy',note:'Look for this word when you need medicine.'},
       {id:'noentry',cat:'safety',place:'Bukchon · Seoul',ko:'출입 금지',en:'No entry',note:'Do not go through this entrance or into this area.'},
       {id:'sale',cat:'shopping',place:'Myeongdong · Seoul',ko:'할인',en:'Sale / discount',note:'A price reduction is available here.'},
       {id:'checkin',cat:'stay',place:'Haeundae · Busan',ko:'체크인',en:'Check-in',note:'Go here when you arrive at your hotel.'},
@@ -337,6 +337,8 @@
     try { data = {...defaults(),...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
     catch { data = defaults(); }
     if(!Array.isArray(data.personalCards)) data.personalCards=[];
+    if(data.category==='health') data.category='medical';
+    for(const card of data.personalCards) if(card && card.cat==='health') card.cat='medical';
     if(data.theme!=='dark')data.theme='light';
     const applyTheme = () => {
       document.documentElement.dataset.theme=data.theme;

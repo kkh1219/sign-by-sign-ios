@@ -19,7 +19,7 @@ public enum SignCategory: String, Codable, CaseIterable, Sendable {
     case transport
     case restrooms = "restroom"
     case safety
-    case health
+    case medical
     case amenities
     case restaurants = "restaurant"
     case cafes = "cafe"
@@ -29,9 +29,23 @@ public enum SignCategory: String, Codable, CaseIterable, Sendable {
 
     public var group: TravelFocus {
         switch self {
-        case .transport, .restrooms, .safety, .health: .mustKnow
+        case .transport, .restrooms, .safety, .medical: .mustKnow
         case .amenities, .restaurants, .cafes, .shopping, .sights, .stay: .exploreMore
         }
+    }
+
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer().decode(String.self)
+        guard let category = Self(rawValue: value == "health" ? "medical" : value) else {
+            throw DecodingError.dataCorruptedError(in: try decoder.singleValueContainer(),
+                                                   debugDescription: "Unknown sign category")
+        }
+        self = category
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
     }
 }
 

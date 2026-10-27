@@ -33,7 +33,9 @@ import SignBySignCore
     #expect(categoryCounts[.transport] == 23)
     #expect(categoryCounts[.restrooms] == 2)
     #expect(categoryCounts[.safety] == 22)
-    #expect(categoryCounts[.health] == 4)
+    #expect(categoryCounts[.medical] == 4)
+    #expect(Set(cards.filter { $0.category == .medical }.map(\.id)) ==
+            Set(["pharmacy", "emergency-room", "clinic", "aed"]))
     #expect(categoryCounts[.amenities] == 15)
     #expect(categoryCounts[.restaurants] == 23)
     #expect(categoryCounts[.cafes] == 5)

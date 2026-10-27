@@ -4,7 +4,7 @@ import { timingSafeEqual } from 'node:crypto';
 
 const MAX_IMAGE_BYTES = 6_000_000;
 const MAX_BODY_BYTES = MAX_IMAGE_BYTES + 16_384;
-const CATEGORIES = new Set(['transport', 'restroom', 'safety', 'health', 'amenities', 'restaurant', 'cafe', 'shopping', 'sights', 'stay', 'unknown']);
+const CATEGORIES = new Set(['transport', 'restroom', 'safety', 'medical', 'amenities', 'restaurant', 'cafe', 'shopping', 'sights', 'stay', 'unknown']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MESSAGES = {
   unauthorized: 'Authentication required.', rate_limited: 'Try again later.',

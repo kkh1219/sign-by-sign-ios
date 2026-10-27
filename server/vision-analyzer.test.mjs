@@ -86,6 +86,27 @@ test('a Latin-only storefront name can identify a photographed business', async 
   assert.deepEqual(await analyzer.analyze(input('hanbokrental')), candidate);
 });
 
+test('pharmacy and hospital signs use the medical category and a specific place type', async () => {
+  for (const [korean, en, ja] of [
+    ['은혜약국', 'Pharmacy', '薬局'], ['서울병원', 'Hospital', '病院']
+  ]) {
+    const candidate = result(korean, 'medical', en, ja, {
+      localized: {
+        en: { meaning: en, context: 'Seek medical care or medicine here.',
+          placeType: en, evidence: `The sign reads ${korean}.` },
+        ja: { meaning: ja, context: '診療や薬の購入に利用できます。',
+          placeType: ja, evidence: `看板に「${korean}」と書かれています。` }
+      }
+    });
+    let payload;
+    const analyzer = createVisionAnalyzer({ client: { createResponse: async value => {
+      payload = value; return response(candidate);
+    } } });
+    assert.deepEqual(await analyzer.analyze(input('pharmacy')), candidate);
+    assert.match(payload.instructions, /medical.*pharmacy.*hospital/is);
+  }
+});
+
 test('no readable Korean sign becomes an uncertain empty result', async () => {
   const noSign = result('', 'unknown', '', '', { found: false, uncertain: false });
   const analyzer = createVisionAnalyzer({ client: { createResponse: async () => response(noSign) } });

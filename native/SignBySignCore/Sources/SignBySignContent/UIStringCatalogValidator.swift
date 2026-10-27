@@ -16,7 +16,7 @@ public enum UIStringCatalogValidator {
         "tab.learn", "tab.capture", "tab.mySigns", "tab.review", "tab.settings",
         "home.headline", "home.subtitle", "home.practice", "home.signsCount",
         "focus.mustKnow", "focus.exploreMore", "focus.allSigns",
-        "category.transport", "category.restrooms", "category.safety", "category.health",
+        "category.transport", "category.restrooms", "category.safety", "category.medical",
         "category.amenities",
         "category.restaurants", "category.cafes", "category.shopping", "category.sights",
         "category.stay", "study.review", "study.listen", "study.zoom", "study.known",

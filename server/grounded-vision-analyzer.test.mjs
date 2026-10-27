@@ -61,6 +61,34 @@ test('matching printed name and independently supported category keep specific r
   assert.deepEqual(await analyzer.analyze({ ...input, visibleTexts: ['우대포', '참숯구이'] }), original);
 });
 
+test('printed pharmacy sign keeps a medical result after independent visual verification', async () => {
+  const original = answer('은혜약국', 'medical', 'Pharmacy', '은혜약국');
+  const analyzer = createGroundedVisionAnalyzer({
+    baseAnalyzer: { analyze: async () => original },
+    client: { createResponse: async payload => {
+      assert.match(payload.instructions, /약국.*medical/i);
+      return response({ visibleName: '은혜약국', otherVisibleText: [],
+        categoryID: 'medical', categoryEvidence: '약국', uncertain: false });
+    } }, model: 'test-model'
+  });
+  assert.deepEqual(await analyzer.analyze({ ...input, visibleTexts: ['은혜약국'] }), original);
+});
+
+test('printed drugstore with retail products is shopping even if first pass mistakes a cross for pharmacy', async () => {
+  const analyzer = createGroundedVisionAnalyzer({
+    baseAnalyzer: { analyze: async () => answer('드럭스토어', 'medical', 'Pharmacy') },
+    client: { createResponse: async () => response({ visibleName: '드럭스토어',
+      otherVisibleText: ['스킨케어', '메이크업', '건강기능식품'], categoryID: 'shopping',
+      categoryEvidence: '스킨케어, 메이크업, 건강기능식품', uncertain: false }) }, model: 'test-model'
+  });
+  const result = await analyzer.analyze(input);
+  assert.equal(result.categoryID, 'shopping');
+  assert.equal(result.uncertain, false);
+  assert.equal(result.localized.en.placeType, 'Drugstore');
+  assert.equal(result.localized.ja.placeType, 'ドラッグストア');
+  assert.doesNotMatch(JSON.stringify(result.localized), /Pharmacy|薬局/);
+});
+
 test('disagreeing or ungrounded categories are withheld instead of silently replaced', async () => {
   const original = answer('GS25', 'shopping', 'Convenience store');
   for (const categoryID of ['restaurant', 'unknown']) {

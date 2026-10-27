@@ -19,7 +19,7 @@
     },
     {
       "id": "pharmacy",
-      "categoryID": "health",
+      "categoryID": "medical",
       "korean": "약국",
       "photo": "pharmacy.jpg",
       "audio": "pharmacy.mp3",
@@ -248,7 +248,7 @@
     },
     {
       "id": "emergency-room",
-      "categoryID": "health",
+      "categoryID": "medical",
       "korean": "응급실",
       "photo": "emergency-room.jpg",
       "audio": null,
@@ -496,7 +496,7 @@
     },
     {
       "id": "clinic",
-      "categoryID": "health",
+      "categoryID": "medical",
       "korean": "진료소",
       "photo": "clinic.jpg",
       "audio": null,
@@ -816,7 +816,7 @@
     },
     {
       "id": "aed",
-      "categoryID": "health",
+      "categoryID": "medical",
       "korean": "자동심장충격기",
       "photo": "aed.jpg",
       "audio": null,
