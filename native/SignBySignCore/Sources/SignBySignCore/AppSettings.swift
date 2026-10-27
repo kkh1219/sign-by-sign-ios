@@ -22,6 +22,10 @@ public actor ChangeAppSettings {
         try await change { $0.appearance = appearance }
     }
 
+    public func setPalette(_ palette: ThemePalette) async throws -> AppPreferences {
+        try await change { $0.palette = palette }
+    }
+
     public func setAutoPlay(_ autoPlay: Bool) async throws -> AppPreferences {
         try await change { $0.autoPlay = autoPlay }
     }

@@ -46,6 +46,14 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    section("settings.palette") {
+                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                            paletteChoice("settings.palette.pink", palette: .pink)
+                            paletteChoice("settings.palette.mint", palette: .mint)
+                            paletteChoice("settings.palette.lemon", palette: .lemon)
+                            paletteChoice("settings.palette.sky", palette: .sky)
+                        }
+                    }
                     Toggle("settings.autoPlay", isOn: Binding(
                         get: { self.settings?.autoPlay ?? false },
                         set: { enabled in save { try await changeSettings.setAutoPlay(enabled) } }
@@ -142,6 +150,32 @@ struct SettingsView: View {
         .buttonStyle(SignPressStyle())
         .disabled(isSaving)
         .accessibilityIdentifier(id)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func paletteChoice(_ title: LocalizedStringKey, palette: ThemePalette) -> some View {
+        let selected = settings?.palette == palette
+        let swatch = SignTheme(appearance: .light, palette: palette).primaryStart.color
+        return Button {
+            save { try await changeSettings.setPalette(palette) }
+        } label: {
+            HStack(spacing: 10) {
+                Circle().fill(swatch).frame(width: 22, height: 22)
+                Text(title).font(SignType.label)
+                Spacer(minLength: 0)
+                if selected { Image(systemName: "checkmark.circle.fill") }
+            }
+            .padding(.horizontal, 12)
+            .frame(minHeight: 52)
+            .foregroundStyle(selected ? theme.selectedText.color : theme.ink.color)
+            .background(selected ? theme.selectedFill.color : theme.surface.color,
+                        in: RoundedRectangle(cornerRadius: 15))
+            .overlay(RoundedRectangle(cornerRadius: 15)
+                .strokeBorder(selected ? theme.selectedBorder.color : theme.cardBorder.color))
+        }
+        .buttonStyle(SignPressStyle())
+        .disabled(isSaving)
+        .accessibilityIdentifier("settings.palette.\(palette.rawValue)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

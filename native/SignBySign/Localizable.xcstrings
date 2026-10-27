@@ -3575,6 +3575,36 @@
         }
       }
     },
+    "settings.palette" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Color theme" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カラーテーマ" } }
+      }
+    },
+    "settings.palette.pink" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pink" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ピンク" } }
+      }
+    },
+    "settings.palette.mint" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Soft green" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "淡いグリーン" } }
+      }
+    },
+    "settings.palette.lemon" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Soft yellow" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "淡いイエロー" } }
+      }
+    },
+    "settings.palette.sky" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Soft blue" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "淡いブルー" } }
+      }
+    },
     "settings.theme" : {
       "localizations" : {
         "en" : {

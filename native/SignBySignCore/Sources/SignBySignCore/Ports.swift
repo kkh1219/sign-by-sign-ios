@@ -18,26 +18,44 @@ public struct LearningSnapshot: Codable, Equatable, Sendable {
 }
 
 public enum Appearance: String, Codable, Sendable { case light, dark }
+public enum ThemePalette: String, Codable, CaseIterable, Sendable { case pink, mint, lemon, sky }
 
 public struct AppPreferences: Codable, Equatable, Sendable {
     public var language: AppLanguage
     public var appearance: Appearance
+    public var palette: ThemePalette
     public var autoPlay: Bool
     public var completedOnboarding: Bool
     public var selectedFocus: TravelFocus
     public var selectedCategory: SignCategory?
 
     public init(
-        language: AppLanguage = .en, appearance: Appearance = .light,
+        language: AppLanguage = .en, appearance: Appearance = .light, palette: ThemePalette = .pink,
         autoPlay: Bool = false, completedOnboarding: Bool = false,
         selectedFocus: TravelFocus = .mustKnow, selectedCategory: SignCategory? = nil
     ) {
         self.language = language
         self.appearance = appearance
+        self.palette = palette
         self.autoPlay = autoPlay
         self.completedOnboarding = completedOnboarding
         self.selectedFocus = selectedFocus
         self.selectedCategory = selectedCategory
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case language, appearance, palette, autoPlay, completedOnboarding, selectedFocus, selectedCategory
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        language = try container.decode(AppLanguage.self, forKey: .language)
+        appearance = try container.decode(Appearance.self, forKey: .appearance)
+        palette = try container.decodeIfPresent(ThemePalette.self, forKey: .palette) ?? .pink
+        autoPlay = try container.decode(Bool.self, forKey: .autoPlay)
+        completedOnboarding = try container.decode(Bool.self, forKey: .completedOnboarding)
+        selectedFocus = try container.decode(TravelFocus.self, forKey: .selectedFocus)
+        selectedCategory = try container.decodeIfPresent(SignCategory.self, forKey: .selectedCategory)
     }
 }
 

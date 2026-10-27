@@ -21,6 +21,8 @@ public enum UIStringCatalogValidator {
         "category.restaurants", "category.cafes", "category.shopping", "category.sights",
         "category.stay", "study.review", "study.listen", "study.zoom", "study.known",
         "study.next", "study.finish", "settings.language", "settings.theme",
+        "settings.palette", "settings.palette.pink", "settings.palette.mint",
+        "settings.palette.lemon", "settings.palette.sky",
         "settings.autoPlay"
     ]
 

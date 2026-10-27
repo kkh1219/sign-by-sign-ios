@@ -33,6 +33,25 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertEqual(saved.appearance, .light)
     }
 
+    func testPaletteChangePersistsWithoutChangingAppearanceOrOtherSettings() async throws {
+        let repository = SettingsPreferences(.init(appearance: .dark, selectedCategory: .medical))
+        let updated = try await ChangeAppSettings(preferences: repository).setPalette(.mint)
+        XCTAssertEqual(updated.palette, .mint)
+        XCTAssertEqual(updated.appearance, .dark)
+        XCTAssertEqual(updated.selectedCategory, .medical)
+        let saved = await repository.load()
+        XCTAssertEqual(saved, updated)
+    }
+
+    func testPreferencesSavedBeforePalettesDefaultToPink() throws {
+        let existing = AppPreferences(appearance: .dark)
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(existing)) as? [String: Any])
+        json.removeValue(forKey: "palette")
+        let restored = try JSONDecoder().decode(AppPreferences.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(restored.palette, .pink)
+        XCTAssertEqual(restored.appearance, .dark)
+    }
+
     func testResetErasesOnlyLearningHistoryAndKeepsPersonalCards() async throws {
         let card = SignCard(id: "mine", korean: "내 간판", category: .shopping,
                             photo: .personal("mine.jpg"), audio: .synthesizedKorean,

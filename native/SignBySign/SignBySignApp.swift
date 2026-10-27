@@ -92,10 +92,11 @@ private struct LaunchView: View {
     @State private var failureKey: String?
     @State private var loadAttempt = 0
     @State private var appearance: Appearance = .light
+    @State private var palette: ThemePalette = .pink
     @State private var language: AppLanguage = .en
     @State private var isStarting = false
 
-    private var theme: SignTheme { SignTheme(appearance: appearance) }
+    private var theme: SignTheme { SignTheme(appearance: appearance, palette: palette) }
 
     var body: some View {
         Group {
@@ -125,6 +126,7 @@ private struct LaunchView: View {
                                  cleanupOrphanedPersonalPhotos: cleanupOrphanedPersonalPhotos,
                                  onSettingsChanged: { updated in
                                      appearance = updated.appearance
+                                     palette = updated.palette
                                      language = updated.language
                                  },
                                  loadHomeOverview: loadHomeOverview, selectHomeScope: selectHomeScope,
@@ -156,6 +158,7 @@ private struct LaunchView: View {
                 try? await cleanupOrphanedPersonalPhotos.execute()
                 let settings = try await loadAppSettings.execute()
                 appearance = settings.appearance
+                palette = settings.palette
                 language = settings.language
                 destination = loadedDestination
             } catch PersistenceError.corruptSnapshot {
